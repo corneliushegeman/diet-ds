@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="system" data-display="ledger" data-radius="soft" data-icon-family="rounded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Billfold</title>
+<link rel="stylesheet" href="../../../dist/diet.css">
+<style>
+  .js-shell { min-height: 100vh; }
+  @media (max-width: 767px) {
+    .js-shell { flex-direction: column; }
+    .js-pair { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<div class="h js-shell">
+
+  <nav class="v j-between hug bg-surface p-16">
+    <div class="v gap-32">
+      <div class="h px-12 pt-12">
+        <span class="display200">Billfold</span>
+      </div>
+
+      <div class="v gap-2">
+        <a class="row r-field py-8 px-12" href="#">
+          <span class="icon icon20">description</span>
+          <span class="ui16">Invoices</span>
+        </a>
+        <a class="row r-field py-8 px-12" href="#">
+          <span class="icon icon20">group</span>
+          <span class="ui16">Clients</span>
+        </a>
+        <a class="row r-field py-8 px-12" href="#">
+          <span class="icon icon20">bar_chart</span>
+          <span class="ui16">Reports</span>
+        </a>
+      </div>
+
+      <div class="v gap-8">
+        <span class="ui14 muted px-12">Settings</span>
+        <div class="v gap-2 js-nav">
+          <a class="row r-field py-8 px-12 bg-wash" href="#profile" aria-current="true">
+            <span class="icon icon20">storefront</span>
+            <span class="ui16">Business profile</span>
+          </a>
+          <a class="row r-field py-8 px-12" href="#invoices">
+            <span class="icon icon20">receipt_long</span>
+            <span class="ui16">Invoice defaults</span>
+          </a>
+          <a class="row r-field py-8 px-12" href="#payments">
+            <span class="icon icon20">account_balance</span>
+            <span class="ui16">Payment methods</span>
+          </a>
+          <a class="row r-field py-8 px-12" href="#reminders">
+            <span class="icon icon20">notifications</span>
+            <span class="ui16">Reminders</span>
+          </a>
+          <a class="row r-field py-8 px-12" href="#team">
+            <span class="icon icon20">badge</span>
+            <span class="ui16">Team</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row px-12">
+      <span class="holder holder32"><span class="ui12b">MV</span></span>
+      <div class="text">
+        <span class="ui14b">Maren Vos</span>
+        <span class="ui14 muted">Hollow Oak Studio</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="fill px-32 py-48">
+    <div class="v gap-48 content-768">
+
+      <header class="h j-between center gap-24">
+        <h1 class="display400">Settings</h1>
+        <button class="button primary" type="button">Save changes</button>
+      </header>
+
+      <section class="v gap-16" id="profile">
+        <h2 class="title20">Business profile</h2>
+        <div class="card divided">
+          <div class="h center gap-16 p-24">
+            <span class="holder holder64 square"><span class="icon">park</span></span>
+            <div class="v gap-8 fill">
+              <span class="ui16b">Logo</span>
+              <span class="ui14 muted">PNG or SVG, up to 2 MB</span>
+            </div>
+            <button class="button secondary s" type="button">Replace</button>
+          </div>
+
+          <div class="v gap-20 p-24">
+            <div class="h gap-16 js-pair">
+              <label class="v gap-8 fill">
+                <span class="ui14b">Business name</span>
+                <input class="field" value="Hollow Oak Studio">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">Your name</span>
+                <input class="field" value="Maren Vos">
+              </label>
+            </div>
+            <div class="h gap-16 js-pair">
+              <label class="v gap-8 fill">
+                <span class="ui14b">Billing email</span>
+                <input class="field" type="email" value="billing@hollowoak.studio">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">Phone</span>
+                <input class="field" type="tel" value="+31 20 794 5512">
+              </label>
+            </div>
+            <label class="v gap-8">
+              <span class="ui14b">Street address</span>
+              <input class="field" value="Lindengracht 214">
+            </label>
+            <div class="h gap-16 js-pair">
+              <label class="v gap-8 fill">
+                <span class="ui14b">Postcode</span>
+                <input class="field" value="1015 KN">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">City</span>
+                <input class="field" value="Amsterdam">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">Country</span>
+                <span class="z">
+                  <select class="field">
+                    <option selected>Netherlands</option>
+                    <option>Belgium</option>
+                    <option>Germany</option>
+                    <option>United Kingdom</option>
+                  </select>
+                  <span class="h place-right pr-12" style="pointer-events: none;"><span class="icon icon20 muted">expand_more</span></span>
+                </span>
+              </label>
+            </div>
+            <div class="h gap-16 js-pair">
+              <label class="v gap-8 fill">
+                <span class="ui14b">Tax ID</span>
+                <input class="field" value="NL004521876B01">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">Chamber of Commerce</span>
+                <input class="field" value="74120385">
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v gap-16" id="invoices">
+        <h2 class="title20">Invoice defaults</h2>
+        <div class="card divided">
+          <div class="h center gap-24 px-24 py-20 js-pair">
+            <span class="ui16b fill">Currency</span>
+            <span class="z fill">
+              <select class="field" aria-label="Currency">
+                <option selected>Euro (€)</option>
+                <option>US dollar ($)</option>
+                <option>British pound (£)</option>
+                <option>Swiss franc</option>
+              </select>
+              <span class="h place-right pr-12" style="pointer-events: none;"><span class="icon icon20 muted">expand_more</span></span>
+            </span>
+          </div>
+
+          <div class="h center gap-24 px-24 py-20 js-pair">
+            <span class="ui16b fill">Payment terms</span>
+            <div class="segmented fill js-seg" role="group" aria-label="Payment terms">
+              <button type="button" aria-pressed="false">On receipt</button>
+              <button type="button" aria-pressed="false">14 days</button>
+              <button type="button" aria-pressed="true">30 days</button>
+              <button type="button" aria-pressed="false">60 days</button>
+            </div>
+          </div>
+
+          <div class="h center gap-24 px-24 py-20 js-pair">
+            <div class="v gap-8 fill">
+              <span class="ui16b">Numbering</span>
+              <span class="ui14 muted">Next invoice HO-2026-0143</span>
+            </div>
+            <div class="h gap-12 fill">
+              <label class="v gap-8 fill">
+                <span class="ui14b">Prefix</span>
+                <input class="field" value="HO-2026-">
+              </label>
+              <label class="v gap-8 fill">
+                <span class="ui14b">Next number</span>
+                <input class="field" inputmode="numeric" value="0143">
+              </label>
+            </div>
+          </div>
+
+          <div class="h center gap-24 px-24 py-20 js-pair">
+            <span class="ui16b fill">Default tax rate</span>
+            <span class="z fill">
+              <select class="field" aria-label="Default tax rate">
+                <option selected>21%</option>
+                <option>9%</option>
+                <option>0% (reverse charge)</option>
+              </select>
+              <span class="h place-right pr-12" style="pointer-events: none;"><span class="icon icon20 muted">expand_more</span></span>
+            </span>
+          </div>
+
+          <div class="h center gap-24 px-24 py-20 js-pair">
+            <span class="ui16b fill">Invoice language</span>
+            <span class="z fill">
+              <select class="field" aria-label="Invoice language">
+                <option selected>English</option>
+                <option>Dutch</option>
+                <option>German</option>
+              </select>
+              <span class="h place-right pr-12" style="pointer-events: none;"><span class="icon icon20 muted">expand_more</span></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="v gap-16" id="payments">
+        <div class="h j-between center gap-16">
+          <h2 class="title20">Payment methods</h2>
+          <button class="button secondary s" type="button"><span class="icon">add</span>Add method</button>
+        </div>
+        <div class="card divided">
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="icon">account_balance</span></span>
+            <div class="text">
+              <span class="ui16b">Bank transfer</span>
+              <span class="ui14 muted">Account ending 1643 · default</span>
+            </div>
+            <button class="button secondary s" type="button">Edit</button>
+          </div>
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="icon">credit_card</span></span>
+            <div class="text">
+              <span class="ui16b">Cards via Stripe</span>
+              <span class="ui14 c-positive">Connected</span>
+            </div>
+            <button class="button secondary s" type="button">Manage</button>
+          </div>
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="icon">wallet</span></span>
+            <div class="text">
+              <span class="ui16b">PayPal</span>
+              <span class="ui14 muted">Not connected</span>
+            </div>
+            <button class="button secondary s" type="button">Connect</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="v gap-16" id="reminders">
+        <h2 class="title20">Email reminders</h2>
+        <div class="card divided">
+          <label class="row px-24 py-16">
+            <div class="text">
+              <span class="ui16b">Send reminders</span>
+              <span class="ui14 muted">Unpaid invoices only</span>
+            </div>
+            <input class="switch js-master" type="checkbox" checked>
+          </label>
+          <label class="row px-24 py-16">
+            <span class="ui16 fill">3 days before due</span>
+            <input class="switch js-step" type="checkbox" checked>
+          </label>
+          <label class="row px-24 py-16">
+            <span class="ui16 fill">On the due date</span>
+            <input class="switch js-step" type="checkbox" checked>
+          </label>
+          <label class="row px-24 py-16">
+            <span class="ui16 fill">7 days overdue</span>
+            <input class="switch js-step" type="checkbox" checked>
+          </label>
+          <label class="row px-24 py-16">
+            <span class="ui16 fill">14 days overdue</span>
+            <input class="switch js-step" type="checkbox">
+          </label>
+          <label class="row px-24 py-16">
+            <span class="ui16 fill">Copy me on every reminder</span>
+            <input class="switch" type="checkbox">
+          </label>
+          <div class="row px-24 py-16">
+            <div class="text">
+              <span class="ui16b">Reminder email</span>
+              <span class="ui14 muted lines-1">Invoice HO-2026-0139 is due on 12 December</span>
+            </div>
+            <button class="button secondary s" type="button">Edit</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="v gap-16" id="team">
+        <div class="h j-between center gap-16">
+          <h2 class="title20">Team</h2>
+          <button class="button secondary s" type="button"><span class="icon">person_add</span>Invite</button>
+        </div>
+        <div class="card divided">
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="ui14b">MV</span></span>
+            <div class="text">
+              <span class="ui16b">Maren Vos</span>
+              <span class="ui14 muted">maren@hollowoak.studio</span>
+            </div>
+            <span class="ui14 muted">Owner</span>
+            <button class="button tertiary s" type="button" aria-label="Options for Maren Vos" disabled><span class="icon">more_horiz</span></button>
+          </div>
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="ui14b">TL</span></span>
+            <div class="text">
+              <span class="ui16b">Tobias Lindqvist</span>
+              <span class="ui14 muted">tobias@hollowoak.studio</span>
+            </div>
+            <span class="ui14 muted">Admin</span>
+            <button class="button tertiary s" type="button" aria-label="Options for Tobias Lindqvist"><span class="icon">more_horiz</span></button>
+          </div>
+          <div class="row px-24 py-16">
+            <span class="holder holder40"><span class="ui14b">AK</span></span>
+            <div class="text">
+              <span class="ui16b">Amara Koné</span>
+              <span class="ui14 muted">Invited 2 December</span>
+            </div>
+            <span class="ui14 muted">Bookkeeper</span>
+            <button class="button tertiary s" type="button" aria-label="Options for Amara Koné"><span class="icon">more_horiz</span></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.js-seg').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  document.querySelectorAll('.js-nav a').forEach(function (a, _, all) {
+    a.addEventListener('click', function () {
+      all.forEach(function (x) { x.classList.remove('bg-wash'); x.removeAttribute('aria-current'); });
+      a.classList.add('bg-wash');
+      a.setAttribute('aria-current', 'true');
+    });
+  });
+
+  var master = document.querySelector('.js-master');
+  function syncSteps() {
+    document.querySelectorAll('.js-step').forEach(function (s) { s.disabled = !master.checked; });
+  }
+  master.addEventListener('change', syncSteps);
+  syncSteps();
+</script>
+</body>
+</html>

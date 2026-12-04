@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Settings · Ledgerly</title>
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --text-2: #5c5c57;
+    --text-3: #8a8a84;
+    --line: #e3e3df;
+    --line-strong: #cfcfca;
+    --accent: #2f5d50;
+    --accent-hover: #264c41;
+    --accent-soft: #e8efec;
+    --danger: #a33a2b;
+    --ok: #2f6b3a;
+    --ok-soft: #e7f1e8;
+    --warn-soft: #f6efdf;
+    --warn: #7a5a12;
+    --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 14px/1.5 var(--font);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* Top bar */
+  .topbar {
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 32px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--accent);
+    color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  }
+  .mainnav { display: flex; gap: 4px; }
+  .mainnav a {
+    color: var(--text-2); padding: 6px 12px; border-radius: 6px; font-weight: 500;
+  }
+  .mainnav a:hover { background: var(--bg); text-decoration: none; color: var(--text); }
+  .mainnav a.current { color: var(--text); background: var(--bg); }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    background: #dcd8cf; color: #3d3a33; flex: none;
+  }
+
+  /* Page layout */
+  .page {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 32px 32px 120px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+  }
+  .sidenav { position: sticky; top: 88px; align-self: start; }
+  .sidenav h1 { font-size: 22px; margin-bottom: 20px; }
+  .sidenav ul { list-style: none; margin: 0; padding: 0; }
+  .sidenav li a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 6px;
+    color: var(--text-2); font-weight: 500;
+  }
+  .sidenav li a:hover { background: #ecece8; color: var(--text); text-decoration: none; }
+  .sidenav li a.active { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+  .sidenav svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sidenav .sep { height: 1px; background: var(--line); margin: 16px 12px; }
+  .sidenav .meta { padding: 0 12px; font-size: 12px; color: var(--text-3); }
+
+  .content { min-width: 0; max-width: 900px; }
+
+  /* Section */
+  .section {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 72px;
+  }
+  .section:first-child { border-top: 0; padding-top: 0; }
+  .section-intro h2 { font-size: 16px; margin-bottom: 6px; }
+  .section-intro p { margin: 0; color: var(--text-2); font-size: 13px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .card-body { padding: 24px; }
+  .card + .card { margin-top: 16px; }
+  .card-head {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .card-head h3 { font-size: 14px; }
+  .card-head p { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
+
+  /* Forms */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid .full { grid-column: 1 / -1; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .field label, .field .label {
+    display: block; font-weight: 500; font-size: 13px; margin-bottom: 6px;
+  }
+  .field .hint { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+  .optional { color: var(--text-3); font-weight: 400; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], select, textarea {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color .12s, box-shadow .12s;
+  }
+  textarea { height: auto; min-height: 76px; padding: 8px 12px; resize: vertical; line-height: 1.5; }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235c5c57' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--text-3);
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, .15);
+  }
+  .input-group { display: flex; }
+  .input-group .addon {
+    display: flex; align-items: center; padding: 0 12px;
+    background: var(--bg); border: 1px solid var(--line-strong);
+    color: var(--text-2); font-size: 13px; white-space: nowrap;
+  }
+  .input-group .addon:first-child { border-right: 0; border-radius: 6px 0 0 6px; }
+  .input-group .addon:last-child { border-left: 0; border-radius: 0 6px 6px 0; }
+  .input-group input { border-radius: 0; }
+  .input-group input:first-child { border-radius: 6px 0 0 6px; }
+  .input-group .addon:first-child + input { border-radius: 0 6px 6px 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 34px; padding: 0 14px;
+    font: inherit; font-weight: 500; font-size: 13px;
+    border-radius: 6px; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--text);
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-ghost { border-color: transparent; background: transparent; color: var(--text-2); }
+  .btn-ghost:hover { background: var(--bg); color: var(--text); }
+  .btn-danger-text { border-color: transparent; background: transparent; color: var(--danger); }
+  .btn-danger-text:hover { background: #f7ebe8; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+  .btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Toggle */
+  .switch { position: relative; display: inline-block; width: 36px; height: 20px; flex: none; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+  .switch span {
+    position: absolute; inset: 0; border-radius: 999px;
+    background: var(--line-strong); transition: background .15s;
+  }
+  .switch span::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s;
+  }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::after { transform: translateX(16px); }
+  .switch input:focus-visible + span { box-shadow: 0 0 0 3px rgba(47, 93, 80, .25); }
+
+  /* Checkbox / radio */
+  .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .check input { margin: 3px 0 0; accent-color: var(--accent); width: 15px; height: 15px; flex: none; }
+  .check small { display: block; color: var(--text-3); font-size: 12px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+    background: var(--bg); color: var(--text-2); white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* Logo upload */
+  .logo-row { display: flex; align-items: center; gap: 20px; }
+  .logo-box {
+    width: 72px; height: 72px; border-radius: 8px;
+    background: #23443b; color: #f2efe6;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 22px; letter-spacing: -0.02em; flex: none;
+  }
+  .logo-row .actions { display: flex; gap: 8px; margin-bottom: 6px; }
+  .logo-row .hint { font-size: 12px; color: var(--text-3); }
+
+  /* Numbering preview */
+  .preview {
+    margin-top: 20px;
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .preview .label { font-size: 12px; color: var(--text-2); }
+  .preview code {
+    font: 600 15px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--text);
+  }
+  .preview .following { font-size: 12px; color: var(--text-3); }
+
+  /* Lists */
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .rows > li:first-child { border-top: 0; }
+  .rows .grow { flex: 1; min-width: 0; }
+  .rows .title { font-weight: 500; }
+  .rows .sub { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pm-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: grid; place-items: center; flex: none;
+    background: var(--bg); color: var(--text-2);
+  }
+  .pm-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .row-actions { display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--text-3); }
+
+  /* Reminder timeline */
+  .reminder-when {
+    width: 128px; flex: none;
+    font-size: 13px; font-weight: 500;
+  }
+  .reminder-when small { display: block; font-weight: 400; color: var(--text-3); font-size: 12px; }
+  .rows li.disabled .grow, .rows li.disabled .reminder-when { opacity: .5; }
+
+  /* Team table */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-size: 12px; font-weight: 500; color: var(--text-3);
+    padding: 10px 24px; border-bottom: 1px solid var(--line); background: #fbfbfa;
+  }
+  th:first-child { border-top-left-radius: var(--radius); }
+  th:last-child { border-top-right-radius: var(--radius); }
+  td { padding: 14px 24px; border-top: 1px solid var(--line); vertical-align: middle; }
+  tr:first-child td { border-top: 0; }
+  .person { display: flex; align-items: center; gap: 12px; }
+  .person .name { font-weight: 500; }
+  .person .email { font-size: 13px; color: var(--text-2); }
+  td select { height: 30px; width: 130px; font-size: 13px; }
+  .seat-note {
+    padding: 14px 24px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--text-2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Danger zone */
+  .danger-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .danger-row p { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
+
+  /* Save bar */
+  .savebar {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #1d1d1b; color: #f4f4f1;
+    border-radius: 10px;
+    padding: 10px 10px 10px 20px;
+    display: flex; align-items: center; gap: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    z-index: 30;
+    transition: opacity .15s, transform .15s;
+  }
+  .savebar.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
+  .savebar .msg { font-size: 13px; }
+  .savebar .btn-ghost { color: #c9c9c4; }
+  .savebar .btn-ghost:hover { background: #33332f; color: #fff; }
+  .savebar .btn-primary { background: #fff; border-color: #fff; color: #1d1d1b; }
+  .savebar .btn-primary:hover { background: #e9e9e5; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #1d1d1b; color: #fff; border-radius: 10px; padding: 12px 20px;
+    font-size: 13px; z-index: 31; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">L</div>Ledgerly</div>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#">Dashboard</a>
+    <a href="#">Invoices</a>
+    <a href="#">Clients</a>
+    <a href="#">Expenses</a>
+    <a href="#">Reports</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="btn btn-primary">
+      <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>New invoice
+    </button>
+    <div class="avatar" title="Mara Lindqvist">ML</div>
+  </div>
+</header>
+
+<div class="page">
+  <aside class="sidenav">
+    <h1>Settings</h1>
+    <ul>
+      <li><a href="#profile" class="active">
+        <svg viewBox="0 0 16 16"><path d="M2.5 13.5V5l5.5-3 5.5 3v8.5"/><path d="M6 13.5v-4h4v4"/></svg>Business profile</a></li>
+      <li><a href="#invoices">
+        <svg viewBox="0 0 16 16"><path d="M4 1.5h6l3 3v10H4z"/><path d="M6.5 8h4M6.5 11h4"/></svg>Invoice defaults</a></li>
+      <li><a href="#payments">
+        <svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13"/></svg>Payment methods</a></li>
+      <li><a href="#reminders">
+        <svg viewBox="0 0 16 16"><path d="M1.5 4l6.5 4.5L14.5 4"/><rect x="1.5" y="3" width="13" height="10" rx="1.5"/></svg>Email reminders</a></li>
+      <li><a href="#team">
+        <svg viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c.5-2.5 2.3-4 4.5-4s4 1.5 4.5 4"/><path d="M10.5 3.2a2.5 2.5 0 010 4.6M12 9.8c1.3.5 2.2 1.8 2.5 3.7"/></svg>Team</a></li>
+    </ul>
+    <div class="sep"></div>
+    <p class="meta">Plan: Studio · 3 of 5 seats<br><a href="#">Manage billing</a></p>
+  </aside>
+
+  <main class="content" id="settings-form">
+
+    <!-- Business profile -->
+    <section class="section" id="profile">
+      <div class="section-intro">
+        <h2>Business profile</h2>
+        <p>Shown at the top of every invoice and in emails to your clients.</p>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="logo-row" style="margin-bottom:24px">
+            <div class="logo-box">LS</div>
+            <div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button">Upload logo</button>
+                <button class="btn btn-sm btn-ghost" type="button">Remove</button>
+              </div>
+              <div class="hint">PNG or SVG, at least 256 × 256 px.</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="bname">Business name</label>
+              <input id="bname" type="text" value="Lindqvist Studio">
+            </div>
+            <div class="field">
+              <label for="lname">Legal name <span class="optional">(if different)</span></label>
+              <input id="lname" type="text" value="Mara Lindqvist">
+            </div>
+            <div class="field">
+              <label for="bemail">Billing email</label>
+              <input id="bemail" type="email" value="hello@lindqviststudio.com">
+              <div class="hint">Clients reply to this address.</div>
+            </div>
+            <div class="field">
+              <label for="bphone">Phone <span class="optional">(optional)</span></label>
+              <input id="bphone" type="tel" value="+31 6 2847 1190">
+            </div>
+            <div class="field full">
+              <label for="addr1">Address</label>
+              <input id="addr1" type="text" value="Westerstraat 118-2">
+            </div>
+            <div class="field full">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="zip">Postal code</label>
+                  <input id="zip" type="text" value="1015 MP">
+                </div>
+                <div class="field">
+                  <label for="city">City</label>
+                  <input id="city" type="text" value="Amsterdam">
+                </div>
+                <div class="field">
+                  <label for="country">Country</label>
+                  <select id="country">
+                    <option>Belgium</option>
+                    <option>Germany</option>
+                    <option selected>Netherlands</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="vat">VAT number</label>
+              <input id="vat" type="text" value="NL004829175B01">
+            </div>
+            <div class="field">
+              <label for="coc">Chamber of Commerce (KvK)</label>
+              <input id="coc" type="text" value="84120937">
+            </div>
+            <div class="field full">
+              <label for="web">Website <span class="optional">(optional)</span></label>
+              <div class="input-group">
+                <span class="addon">https://</span>
+                <input id="web" type="text" value="lindqviststudio.com">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invoice defaults -->
+    <section class="section" id="invoices">
+      <div class="section-intro">
+        <h2>Invoice defaults</h2>
+        <p>Applied to new invoices. You can still change any of these on a single invoice.</p>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-body">
+            <div class="grid">
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                  <option selected>EUR — Euro (€)</option>
+                  <option>USD — US dollar ($)</option>
+                  <option>GBP — British pound (£)</option>
+                  <option>SEK — Swedish krona (kr)</option>
+                  <option>CHF — Swiss franc</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="terms">Payment terms</label>
+                <select id="terms">
+                  <option>Due on receipt</option>
+                  <option>Net 7</option>
+                  <option selected>Net 14</option>
+                  <option>Net 30</option>
+                  <option>Net 60</option>
+                  <option>End of month</option>
+                </select>
+                <div class="hint">Invoices sent today would be due 18 Dec 2026.</div>
+              </div>
+              <div class="field">
+                <label for="tax">Default tax rate</label>
+                <select id="tax">
+                  <option>No tax</option>
+                  <option>9% — reduced</option>
+                  <option selected>21% — standard VAT</option>
+                  <option>0% — reverse charge (EU B2B)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lang">Invoice language</label>
+                <select id="lang">
+                  <option selected>English</option>
+                  <option>Dutch</option>
+                  <option>German</option>
+                  <option>Swedish</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Numbering</h3>
+              <p>Numbers must be sequential with no gaps for tax purposes.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid-3">
+              <div class="field">
+                <label for="prefix">Prefix</label>
+                <input id="prefix" type="text" value="LS-">
+              </div>
+              <div class="field">
+                <label for="nformat">Format</label>
+                <select id="nformat">
+                  <option value="plain">Number only</option>
+                  <option value="year" selected>Year + number</option>
+                  <option value="yearmonth">Year + month + number</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nextnum">Next number</label>
+                <input id="nextnum" type="number" value="42" min="1">
+              </div>
+            </div>
+            <div style="margin-top:20px; display:grid; gap:14px">
+              <label class="check">
+                <input type="checkbox" id="pad" checked>
+                <span>Pad with zeros to 4 digits</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="reset" checked>
+                <span>Restart at 1 each calendar year<small>The year in the number keeps every invoice unique.</small></span>
+              </label>
+            </div>
+            <div class="preview" aria-live="polite">
+              <div>
+                <div class="label">Next invoice number</div>
+                <code id="num-preview">LS-2026-0042</code>
+              </div>
+              <div class="following" id="num-following">then LS-2026-0043, LS-2026-0044…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="field">
+              <label for="notes">Default note to client</label>
+              <textarea id="notes">Thank you for working with me. Please include the invoice number with your payment.</textarea>
+            </div>
+            <div class="field" style="margin-top:20px">
+              <label for="footer">Footer <span class="optional">(small print)</span></label>
+              <textarea id="footer" style="min-height:56px">Lindqvist Studio · KvK 84120937 · VAT NL004829175B01</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment methods -->
+    <section class="section" id="payments">
+      <div class="section-intro">
+        <h2>Payment methods</h2>
+        <p>Choose how clients can pay. Methods that are on appear on the invoice and on its payment page.</p>
+      </div>
+      <div class="card">
+        <ul class="rows">
+          <li>
+            <div class="pm-icon"><svg viewBox="0 0 20 20"><path d="M2.5 8L10 3.5 17.5 8"/><path d="M4 8.5v6M8 8.5v6M12 8.5v6M16 8.5v6M2.5 16.5h15"/></svg></div>
+            <div class="grow">
+              <div class="title">Bank transfer</div>
+              <div class="sub">ING Bank · NL91 INGB 0006 •••• 5124 · BIC INGBNL2A</div>
+            </div>
+            <div class="row-actions">
+              <span class="badge ok"><span class="dot"></span>Connected</span>
+              <button class="btn btn-sm btn-ghost" type="button">Edit</button>
+              <label class="switch" title="Show on invoices"><input type="checkbox" checked aria-label="Show bank transfer on invoices"><span></span></label>
+            </div>
+          </li>
+          <li>
+            <div class="pm-icon"><svg viewBox="0 0 20 20"><rect x="2" y="4.5" width="16" height="11" rx="2"/><path d="M2 8h16M5 12.5h3"/></svg></div>
+            <div class="grow">
+              <div class="title">Cards, iDEAL &amp; Bancontact <span class="muted" style="font-weight:400">via Stripe</span></div>
+              <div class="sub">acct_1Q8x•••• · Payouts every 2 days · Fee 1.5% + €0.25 per card payment</div>
+            </div>
+            <div class="row-actions">
+              <span class="badge ok"><span class="dot"></span>Connected</span>
+              <button class="btn btn-sm btn-ghost" type="button">Manage</button>
+              <label class="switch"><input type="checkbox" checked aria-label="Show card payments on invoices"><span></span></label>
+            </div>
+          </li>
+          <li>
+            <div class="pm-icon"><svg viewBox="0 0 20 20"><path d="M6 17l1.5-10h5a3 3 0 010 6H9"/><path d="M4 14L5.8 3h5.5"/></svg></div>
+            <div class="grid grow" style="display:block">
+              <div class="title">PayPal</div>
+              <div class="sub">Let clients pay with a PayPal balance or card.</div>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button">Connect</button>
+            </div>
+          </li>
+          <li>
+            <div class="pm-icon"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M12.5 7.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 3.8 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.4-2.5-1.2M10 5v1.3M10 13.7V15"/></svg></div>
+            <div class="grow">
+              <div class="title">Wise</div>
+              <div class="sub">Receive USD, GBP and SEK with local account details.</div>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button">Connect</button>
+            </div>
+          </li>
+        </ul>
+        <div class="seat-note">
+          <label class="check" style="align-items:center">
+            <input type="checkbox" checked style="margin:0">
+            <span style="color:var(--text)">Pass card fees on to the client</span>
+          </label>
+          <span class="muted">Adds the Stripe fee as a separate line</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email reminders -->
+    <section class="section" id="reminders">
+      <div class="section-intro">
+        <h2>Email reminders</h2>
+        <p>Polite, automatic nudges for unpaid invoices. They stop as soon as an invoice is marked paid.</p>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Send automatic reminders</h3>
+              <p>Applies to all new invoices. You can switch them off for a client.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="reminders-on" checked aria-label="Send automatic reminders"><span></span></label>
+          </div>
+          <ul class="rows" id="reminder-list">
+            <li>
+              <div class="reminder-when">3 days before<small>due date</small></div>
+              <div class="grow">
+                <div class="title">Friendly heads-up</div>
+                <div class="sub">“Invoice {number} for {amount} is due on {due_date}.”</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-ghost" type="button">Edit email</button>
+                <label class="switch"><input type="checkbox" checked aria-label="3 days before due date"><span></span></label>
+              </div>
+            </li>
+            <li>
+              <div class="reminder-when">On the due date</div>
+              <div class="grow">
+                <div class="title">Due today</div>
+                <div class="sub">“Just a reminder that invoice {number} is due today.”</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-ghost" type="button">Edit email</button>
+                <label class="switch"><input type="checkbox" checked aria-label="On the due date"><span></span></label>
+              </div>
+            </li>
+            <li>
+              <div class="reminder-when">7 days after<small>due date</small></div>
+              <div class="grow">
+                <div class="title">Overdue</div>
+                <div class="sub">“Invoice {number} is now 7 days overdue. If you’ve already paid, thank you.”</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-ghost" type="button">Edit email</button>
+                <label class="switch"><input type="checkbox" checked aria-label="7 days after due date"><span></span></label>
+              </div>
+            </li>
+            <li class="disabled">
+              <div class="reminder-when">21 days after<small>due date</small></div>
+              <div class="grow">
+                <div class="title">Final notice</div>
+                <div class="sub">“Invoice {number} remains unpaid. Please arrange payment within 7 days.”</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-ghost" type="button">Edit email</button>
+                <label class="switch"><input type="checkbox" aria-label="21 days after due date"><span></span></label>
+              </div>
+            </li>
+          </ul>
+          <div class="seat-note">
+            <button class="btn btn-sm" type="button">
+              <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Add reminder
+            </button>
+            <span class="muted">Sent at 09:00 in the client’s time zone, on working days</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="grid">
+              <div class="field">
+                <label for="sender">Sender name</label>
+                <input id="sender" type="text" value="Mara at Lindqvist Studio">
+              </div>
+              <div class="field">
+                <label for="replyto">Reply-to address</label>
+                <input id="replyto" type="email" value="hello@lindqviststudio.com">
+              </div>
+              <div class="field full">
+                <label class="check">
+                  <input type="checkbox" checked>
+                  <span>Send me a copy of every reminder<small>Copies go to the billing email above.</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" id="team">
+      <div class="section-intro">
+        <h2>Team</h2>
+        <p>Invite an accountant or collaborators.</p>
+        <p style="margin-top:12px"><strong style="color:var(--text); font-weight:500">Admin</strong> — everything, including billing.<br>
+        <strong style="color:var(--text); font-weight:500">Member</strong> — create and send invoices.<br>
+        <strong style="color:var(--text); font-weight:500">Accountant</strong> — read-only, can export.</p>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Members</h3>
+              <p>3 of 5 seats used</p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button">
+              <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Invite member
+            </button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Role</th><th>Status</th><th style="width:60px"><span class="sr-only" style="position:absolute;left:-9999px">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="person">
+                    <div class="avatar">ML</div>
+                    <div><div class="name">Mara Lindqvist <span class="muted" style="font-weight:400">(you)</span></div><div class="email">mara@lindqviststudio.com</div></div>
+                  </div>
+                </td>
+                <td><span style="font-size:13px">Owner</span></td>
+                <td><span class="badge ok"><span class="dot"></span>Active</span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="person">
+                    <div class="avatar" style="background:#d6dfe6; color:#2c3d4a">JO</div>
+                    <div><div class="name">Jonas Okafor</div><div class="email">jonas@okafor-design.nl</div></div>
+                  </div>
+                </td>
+                <td>
+                  <select aria-label="Role for Jonas Okafor">
+                    <option>Admin</option>
+                    <option selected>Member</option>
+                    <option>Accountant</option>
+                  </select>
+                </td>
+                <td><span class="badge ok"><span class="dot"></span>Active</span></td>
+                <td><button class="btn btn-sm btn-ghost" type="button" aria-label="More actions for Jonas Okafor">•••</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="person">
+                    <div class="avatar" style="background:#ebe3d3; color:#5a4a2a">PB</div>
+                    <div><div class="name">Petra de Boer</div><div class="email">petra@deboer-administratie.nl</div></div>
+                  </div>
+                </td>
+                <td>
+                  <select aria-label="Role for Petra de Boer">
+                    <option>Admin</option>
+                    <option>Member</option>
+                    <option selected>Accountant</option>
+                  </select>
+                </td>
+                <td><span class="badge warn"><span class="dot"></span>Invited 2 Dec</span></td>
+                <td><button class="btn btn-sm btn-ghost" type="button">Resend</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="danger-row">
+              <div>
+                <div style="font-weight:500">Transfer ownership</div>
+                <p>Make another admin the owner of this business. You’ll become an admin.</p>
+              </div>
+              <button class="btn btn-sm" type="button">Transfer…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="savebar hidden" id="savebar" role="region" aria-label="Unsaved changes">
+  <span class="msg">You have unsaved changes</span>
+  <div style="display:flex; gap:6px">
+    <button class="btn btn-ghost" type="button" id="discard">Discard</button>
+    <button class="btn btn-primary" type="button" id="save">Save changes</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">Settings saved</div>
+
+<script>
+  // Invoice number preview
+  const prefix = document.getElementById('prefix');
+  const fmt = document.getElementById('nformat');
+  const next = document.getElementById('nextnum');
+  const pad = document.getElementById('pad');
+  function num(n) {
+    const s = pad.checked ? String(n).padStart(4, '0') : String(n);
+    const y = '2026', m = '12';
+    const mid = fmt.value === 'year' ? y + '-' : fmt.value === 'yearmonth' ? y + m + '-' : '';
+    return prefix.value + mid + s;
+  }
+  function updatePreview() {
+    const n = Math.max(1, parseInt(next.value, 10) || 1);
+    document.getElementById('num-preview').textContent = num(n);
+    document.getElementById('num-following').textContent = 'then ' + num(n + 1) + ', ' + num(n + 2) + '…';
+  }
+  [prefix, fmt, next, pad].forEach(el => el.addEventListener('input', updatePreview));
+  updatePreview();
+
+  // Reminder rows dim when switched off
+  document.querySelectorAll('#reminder-list .switch input').forEach(input => {
+    input.addEventListener('change', () => input.closest('li').classList.toggle('disabled', !input.checked));
+  });
+  const master = document.getElementById('reminders-on');
+  master.addEventListener('change', () => {
+    document.getElementById('reminder-list').style.opacity = master.checked ? '' : '.45';
+    document.getElementById('reminder-list').querySelectorAll('input, button').forEach(el => el.disabled = !master.checked);
+  });
+
+  // Save bar
+  const bar = document.getElementById('savebar');
+  const form = document.querySelector('.content');
+  const snapshot = () => [...form.querySelectorAll('input, select, textarea')].map(el => el.type === 'checkbox' ? el.checked : el.value);
+  let saved = snapshot();
+  const restore = vals => form.querySelectorAll('input, select, textarea').forEach((el, i) => {
+    if (el.type === 'checkbox') el.checked = vals[i]; else el.value = vals[i];
+  });
+  const check = () => {
+    const dirty = snapshot().some((v, i) => v !== saved[i]);
+    bar.classList.toggle('hidden', !dirty);
+  };
+  form.addEventListener('input', check);
+  form.addEventListener('change', check);
+  document.getElementById('discard').addEventListener('click', () => {
+    restore(saved);
+    document.querySelectorAll('#reminder-list li').forEach(li => {
+      const i = li.querySelector('.switch input'); li.classList.toggle('disabled', !i.checked);
+    });
+    master.dispatchEvent(new Event('change'));
+    updatePreview(); check();
+  });
+  document.getElementById('save').addEventListener('click', () => {
+    saved = snapshot(); check();
+    const t = document.getElementById('toast');
+    t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800);
+  });
+
+  // Highlight the section in view
+  const links = document.querySelectorAll('.sidenav a[href^="#"]');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  const setActive = () => {
+    let current = sections[0];
+    sections.forEach(s => { if (s.getBoundingClientRect().top < 160) current = s; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1];
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | C3 | Status colour marks a state. It is never decoration, a background for a section, or a brand. |
 | C4 | No gradients, except a scrim over a photo. |
 | C5 | Text colours: `text`, `text-muted` (secondary), `text-faint` (placeholder, hints), `text-off` (disabled). No others. |
+| C6 | Text fields are `input` (white in light mode) with a grey outline. Never a wash. |
 
 ## 3. Type
 

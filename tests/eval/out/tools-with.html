@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-mode="system" data-display="ledger" data-radius="soft" data-icon-family="rounded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elm Park tools</title>
+<link rel="stylesheet" href="../../../dist/diet.css">
+</head>
+<body>
+<!--
+  New, flagged: a bottom tab bar. The system has no navigation pattern, so it is
+  built from stacks and tokens: an h stack of three v stacks (icon over ui12 label),
+  on bg, separated from the page by the parent's line divider, pinned with
+  position: sticky. The current tab's icon is filled (.icon.on) and its label is
+  text; the others are text-muted.
+-->
+<div class="v divided" style="min-height: 100dvh">
+
+  <main class="v gap-32 px-20 pt-16 pb-20 fill content-640">
+
+    <div class="display300" role="heading" aria-level="1">Elm Park tools</div>
+
+    <input class="field" type="search" placeholder="Search tools" aria-label="Search tools">
+
+    <section class="v gap-12">
+      <div class="title20" role="heading" aria-level="2">Borrowed</div>
+      <div class="card divided">
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">handyman</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Cordless drill</span>
+            <span class="ui14 muted lines-1">From Priya, 14 Alder Road</span>
+          </span>
+          <span class="ui14 c-warning hug">Due tomorrow</span>
+        </a>
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">stairs</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Stepladder</span>
+            <span class="ui14 muted lines-1">From Ines, 3 Quarry Lane</span>
+          </span>
+          <span class="ui14 muted hug">Due 11 Dec</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="v gap-12">
+      <div class="h center j-between gap-12">
+        <div class="title20" role="heading" aria-level="2">Nearby</div>
+        <a class="button tertiary s" href="#" style="text-decoration: none"><span class="icon">map</span>Map</a>
+      </div>
+      <div class="card divided">
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">carpenter</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Tile saw</span>
+            <span class="ui14 muted lines-1">Tomasz, 80 m</span>
+          </span>
+          <span class="ui14 c-positive hug">Available</span>
+        </a>
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">stairs</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Extension ladder, 6 m</span>
+            <span class="ui14 muted lines-1">Kwame, 150 m</span>
+          </span>
+          <span class="ui14 c-positive hug">Available</span>
+        </a>
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">water_drop</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Pressure washer</span>
+            <span class="ui14 muted lines-1">Ines, 210 m</span>
+          </span>
+          <span class="ui14 muted hug">Out until 9 Dec</span>
+        </a>
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">hardware</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Orbital sander</span>
+            <span class="ui14 muted lines-1">Mira, 340 m</span>
+          </span>
+          <span class="ui14 c-positive hug">Available</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="v gap-12">
+      <div class="title20" role="heading" aria-level="2">Your tools</div>
+      <div class="card divided">
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">content_cut</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Hedge trimmer</span>
+            <span class="ui14 muted lines-1">With Sam until 8 Dec</span>
+          </span>
+          <span class="icon icon20 muted hug">chevron_right</span>
+        </a>
+        <a class="row" href="#">
+          <span class="holder holder40 square"><span class="icon">format_paint</span></span>
+          <span class="text">
+            <span class="ui16b lines-1">Wallpaper steamer</span>
+            <span class="ui14 muted lines-1">At home</span>
+          </span>
+          <span class="icon icon20 muted hug">chevron_right</span>
+        </a>
+      </div>
+      <a class="button primary l fill-w" href="#" style="text-decoration: none"><span class="icon">add</span>List a tool</a>
+    </section>
+
+  </main>
+
+  <nav class="bg-bg" style="position: sticky; bottom: 0" aria-label="Main">
+    <div class="h px-20 py-8 content-640">
+      <a class="v center gap-4 fill p-8 c-text" href="#" aria-current="page" style="text-decoration: none">
+        <span class="icon on">home</span>
+        <span class="ui12b">Home</span>
+      </a>
+      <a class="v center gap-4 fill p-8 c-text-muted" href="#" style="text-decoration: none">
+        <span class="icon">chat_bubble</span>
+        <span class="ui12">Messages</span>
+      </a>
+      <a class="v center gap-4 fill p-8 c-text-muted" href="#" style="text-decoration: none">
+        <span class="icon">person</span>
+        <span class="ui12">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+</div>
+</body>
+</html>

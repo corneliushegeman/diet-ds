@@ -154,7 +154,7 @@ a { color: var(--text); }
       <div class="node"><code>button</code><div class="h center gap-8 wrap"><button class="button primary s" type="button">Primary</button><button class="button secondary s" type="button">Secondary</button></div><span class="ui14 c-text-muted">One primary per region</span></div>
       <div class="node"><code>row</code><div class="row bg-bg r-field"><span class="icon">person</span><div class="text"><span class="ui16b">Account</span><span class="ui14 c-text-muted">Signed in</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div></div>
       <div class="node"><code>card</code><div class="card divided bg-bg"><div class="row"><div class="text"><span class="ui16b">Plan</span></div><span class="ui14 c-text-muted">Annual</span></div><div class="row"><div class="text"><span class="ui16b">Renews</span></div><span class="ui14 c-text-muted">Mar 2</span></div></div></div>
-      <div class="node"><code>field</code><input class="field" placeholder="Email" aria-label="Email" style="background:var(--bg)"></div>
+      <div class="node"><code>field</code><input class="field" placeholder="Email" aria-label="Email"></div>
       <div class="node"><code>segmented</code><div class="segmented" style="background:var(--bg)"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button></div></div>
       <div class="node"><code>switch</code><input type="checkbox" class="switch" checked aria-label="Example switch"></div>
       <div class="node"><code>tag</code><div class="h gap-8"><span class="tag" style="background:var(--bg)">Web</span></div><span class="ui14 c-text-muted">Real categories only</span></div>
@@ -215,14 +215,14 @@ a { color: var(--text); }
 
   // ---- settings
   const pageDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', tl: '#B5651D', td: '#D08A4E', display: 'gantry', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
+  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', tl: '#B5651D', td: '#D08A4E', display: 'banner', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
   const sel = $('s-display');
   for (const f of FACES) sel.add(new Option(f.name, f.key, false, f.key === st.display));
   const lum = h => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const onAccent = h => (lum(h) > 0.179 ? '#000000' : '#FFFFFF');
   function apply() {
     const face = FACES.find(f => f.key === st.display);
-    const hasDrawn = face.cuts.includes('drawn'), hasCaps = face.cuts.includes('caps');
+    const hasDrawn = face.cuts.includes('standard'), hasCaps = face.cuts.includes('caps');
     const hasItalic = face.cuts.some(c => c.endsWith('italic'));
     document.querySelector('#s-case [data-v="caps"]').disabled = !hasCaps;
     document.querySelector('#s-case [data-v="standard"]').disabled = !hasDrawn;
@@ -280,7 +280,7 @@ a { color: var(--text); }
   $('t-type').innerHTML = `<tr><th>Class</th><th>Sample</th><th>Size · weight · line</th><th>Use</th></tr>` + rows.map(r => `<tr><td><code>${r[0]}</code></td><td style="max-width:420px">${r[1]}</td><td class="ui14 c-text-muted">${r[2]}</td><td class="ui14 c-text-muted">${r[3]}</td></tr>`).join('');
 
   // ---- colour
-  const uses = { bg: 'The page', surface: 'Cards, panels', raised: 'Sheets, menus, dialogs', wash: 'Controls and fields on any surface', 'wash-strong': 'Pressed wash, switch track', line: 'Dividers inside a card', text: 'Primary text and icons', 'text-muted': 'Secondary text', 'text-faint': 'Placeholders, hints, chevrons', 'text-off': 'Disabled', accent: 'Primary button, selected, on', 'on-accent': 'Text on accent', positive: 'Success, on, connected', warning: 'Needs attention', negative: 'Errors, destructive', info: 'Neutral notices', scrim: 'Over photos, behind sheets' };
+  const uses = { bg: 'The page', input: 'Text fields', surface: 'Cards, panels', raised: 'Sheets, menus, dialogs', wash: 'Controls and fields on any surface', 'wash-strong': 'Pressed wash, switch track', line: 'Dividers inside a card', text: 'Primary text and icons', 'text-muted': 'Secondary text', 'text-faint': 'Placeholders, hints, chevrons', 'text-off': 'Disabled', accent: 'Primary button, selected, on', 'on-accent': 'Text on accent', positive: 'Success, on, connected', warning: 'Needs attention', negative: 'Errors, destructive', info: 'Neutral notices', scrim: 'Over photos, behind sheets' };
   $('t-colour').innerHTML = `<tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr>` + Object.keys(T.color.light).map(k => `<tr><td><code>${k}</code></td><td><div class="h center gap-8"><span class="swatch" style="background:linear-gradient(${T.color.light[k]},${T.color.light[k]}),${T.color.light.bg}"></span><span class="mono c-text-muted">${T.color.light[k]}</span></div></td><td><div class="h center gap-8"><span class="swatch" style="background:linear-gradient(${T.color.dark[k]},${T.color.dark[k]}),${T.color.dark.bg}"></span><span class="mono c-text-muted">${T.color.dark[k]}</span></div></td><td class="c-text-muted">${uses[k] || ''}</td></tr>`).join('');
 
   // ---- space
@@ -304,7 +304,7 @@ a { color: var(--text); }
   $('t-lint').innerHTML = [['1', 'S2', 'card inside a card'], ['3', 'V3', 'font set by style'], ['3', 'V3', 'letter spacing set by style'], ['3', 'T2', 'text-transform'], ['3', 'V1', 'colour literal #6d28d9'], ['6', 'T2', 'caps typed in: "FEATURES"'], ['7', 'V1', 'unknown class .fancy'], ['7', 'L2', 'margin (use the parent gap)'], ['8', 'U6', 'emoji'], ['8', 'U14', 'explaining or marketing copy'], ['8', 'U15', 'placeholder name'], ['10', 'S3', 'border'], ['10', 'S4', 'shadow (only .sheet has one)'], ['10', 'V1', 'colour literal rgba()']].map(r => `<span class="c-text-faint">line ${r[0].padEnd(3)}</span><span class="c-negative">${r[1].padEnd(4)}</span>${esc(r[2])}`).join('\n') + '\n\n<span class="c-text-muted">exit 1</span>';
 
   // ---- status
-  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display typeface is any typeface from the Crnl library'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Modes: system, light, dark, tinted light, tinted dark'], ['Decided', 'Accent: black and white unless you set a colour'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Gantry is the default display face'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Next', 'Test: the same screen designed with and without the rules'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
+  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display typeface: any of your 44 favourites, sports names replaced'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Modes: system, light, dark, tinted light, tinted dark'], ['Decided', 'Accent: black and white unless you set a colour'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Banner is the default display typeface'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Next', 'Test: the same screen designed with and without the rules'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
   $('t-status').innerHTML = status.map(s => `<div class="row"><span class="tag ${s[0] === 'Decided' ? 'you' : s[0] === 'Review' ? 'open' : 'mine'}" style="width:72px;justify-content:center;flex:none">${s[0]}</span><div class="text"><span class="ui16">${esc(s[1])}</span></div></div>`).join('');
 })();
 </script>

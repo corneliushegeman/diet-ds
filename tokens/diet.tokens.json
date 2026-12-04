@@ -5,7 +5,7 @@
   "settings": {
     "$comment": "Set once per document or app, never per element.",
     "mode": { "options": ["system", "light", "dark", "tinted-light", "tinted-dark"], "default": "system", "$comment": "system follows the device. tinted mixes the accent hue into bg, surface and raised (see tint)." },
-    "display": { "options": "fonts/display/catalog.json → families[].key", "default": "gantry" },
+    "display": { "options": "fonts/display/catalog.json → families[].key", "default": "banner" },
     "accent": { "options": ["mono", "custom"], "default": "mono", "$comment": "custom: the person sets --accent-light and --accent-dark on <html>; the tool sets --on-accent-light/-dark (black or white, whichever reads). Unset = black / white. An agent never picks it." },
     "displayCase": { "options": ["standard", "caps"], "default": "standard", "$comment": "caps only where the face has a caps cut; caps-only faces are always caps" },
     "displayStyle": { "options": ["regular", "italic"], "default": "regular", "$comment": "italic only where the face has an italic cut" },
@@ -22,6 +22,7 @@
     "$comment": "Monochrome. Colour only for status and for content (photos, a record's own colour).",
     "light": {
       "bg": "#FFFFFF",
+      "input": "#FFFFFF",
       "surface": "#F4F4F4",
       "raised": "#FFFFFF",
       "wash": "rgba(0,0,0,0.04)",
@@ -41,6 +42,7 @@
     },
     "dark": {
       "bg": "#111111",
+      "input": "#292929",
       "surface": "#1F1F1F",
       "raised": "#292929",
       "wash": "rgba(255,255,255,0.10)",

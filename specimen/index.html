@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="light" data-display="gantry" data-radius="soft" data-icon-family="rounded">
+<html lang="en" data-mode="light" data-display="banner" data-radius="soft" data-icon-family="rounded">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -93,8 +93,8 @@ document.querySelectorAll('[data-set] button').forEach(b => b.onclick = () => { 
 document.querySelectorAll('[data-icon] button').forEach(b => b.onclick = () => { state[b.parentNode.dataset.icon] = b.dataset.v; apply(); });
 iw.oninput = () => { state.weight = iw.value; apply(); };
 fetch('../fonts/display/catalog.json').then(r => r.json()).then(c => {
-  for (const f of c.families) display.add(new Option(f.name, f.key, false, f.key === (state.display || 'gantry')));
-}).catch(() => display.add(new Option('Gantry', 'gantry')));
+  for (const f of c.families) display.add(new Option(f.name, f.key, false, f.key === (state.display || 'banner')));
+}).catch(() => display.add(new Option('Banner', 'banner')));
 display.onchange = () => { state.display = display.value; apply(); };
 const roles = ['bg','surface','raised','wash','line','text','text-muted','text-faint','accent','positive','warning','negative','info'];
 swatches.innerHTML = roles.map(r => `<div class="v gap-4"><div class="r-field p-8" style="width:96px;height:64px;background:var(--${r});box-shadow:inset 0 0 0 1px var(--line)"></div><span class="ui12 c-text-muted">${r}</span></div>`).join('');

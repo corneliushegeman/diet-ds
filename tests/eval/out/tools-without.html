@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toolshed: Home</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --ink: #1f1d1a;
+    --ink-2: #5c574f;
+    --ink-3: #8a847a;
+    --line: #e6e1d8;
+    --accent: #2f6b4f;
+    --accent-ink: #ffffff;
+    --accent-soft: #e3efe8;
+    --warn: #a4471c;
+    --warn-soft: #fbe9df;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d4cb; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.35;
+  }
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    margin: 0 auto;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 96px;
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Status bar */
+  .status {
+    height: 47px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px 0 32px; font-size: 15px; font-weight: 600;
+  }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+
+  /* Header */
+  header { padding: 8px 20px 0; }
+  .topline { display: flex; align-items: center; justify-content: space-between; }
+  .place {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; color: var(--ink-2); font-weight: 500;
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #d8c7ad; color: #4a3b26; font-weight: 700; font-size: 15px;
+    display: grid; place-items: center;
+  }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin-top: 6px; font-weight: 700; }
+
+  .search {
+    margin-top: 14px; display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border-radius: 12px; height: 46px; padding: 0 14px;
+    box-shadow: 0 1px 2px rgba(31,29,26,.06);
+  }
+  .search input {
+    border: 0; outline: 0; background: transparent; flex: 1; font: inherit; font-size: 16px; color: var(--ink);
+  }
+  .search input::placeholder { color: var(--ink-3); }
+
+  section { margin-top: 26px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 0 20px; margin-bottom: 12px;
+  }
+  h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .sec-link { font-size: 14px; color: var(--accent); font-weight: 600; }
+
+  /* Borrowed */
+  .borrowed { padding: 0 20px; display: grid; gap: 10px; }
+  .loan {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 14px; display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
+    box-shadow: 0 1px 2px rgba(31,29,26,.06);
+  }
+  .thumb {
+    width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+    background: #efe9df;
+  }
+  .loan-title { font-size: 16px; font-weight: 600; }
+  .loan-meta { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .due {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+    font-size: 12.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .due.soon { background: var(--warn-soft); color: var(--warn); }
+  .loan-action {
+    font-size: 14px; font-weight: 600; padding: 9px 12px; border-radius: 10px;
+    background: #f0ece5; color: var(--ink);
+  }
+
+  /* Filters */
+  .chips { display: flex; gap: 8px; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; height: 34px; padding: 0 14px; border-radius: 999px;
+    background: var(--surface); font-size: 14px; font-weight: 500; color: var(--ink-2);
+    box-shadow: 0 1px 2px rgba(31,29,26,.06);
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* Nearby grid */
+  .nearby { margin-top: 14px; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tool {
+    background: var(--surface); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 1px 2px rgba(31,29,26,.06); display: flex; flex-direction: column;
+  }
+  .tool-img { height: 104px; display: grid; place-items: center; position: relative; }
+  .tool-img.c1 { background: #e9e2d4; }
+  .tool-img.c2 { background: #dfe7e1; }
+  .tool-img.c3 { background: #e6e0ea; }
+  .tool-img.c4 { background: #f0e3d6; }
+  .badge {
+    position: absolute; left: 8px; top: 8px; font-size: 11.5px; font-weight: 600;
+    background: rgba(255,255,255,.92); padding: 3px 7px; border-radius: 999px; color: var(--ink-2);
+  }
+  .badge.out { color: var(--ink-3); }
+  .tool-body { padding: 10px 12px 12px; }
+  .tool-name {
+    font-size: 15px; font-weight: 600;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tool-owner { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .tool-foot { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+
+  /* List your own */
+  .lend {
+    margin: 26px 20px 0; border-radius: 20px; padding: 18px;
+    background: var(--accent); color: var(--accent-ink);
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+  }
+  .lend h2 { font-size: 18px; color: #fff; }
+  .lend p { font-size: 14px; opacity: .88; margin-top: 4px; }
+  .lend-btn {
+    background: #fff; color: var(--accent); font-weight: 700; font-size: 15px;
+    padding: 12px 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .lend-stats { grid-column: 1 / -1; display: flex; gap: 16px; font-size: 13px; opacity: .88; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
+
+  /* Tab bar */
+  nav.tabs {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 84px;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 26px;
+  }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 500; color: var(--ink-3);
+  }
+  .tab[aria-current="page"] { color: var(--accent); }
+  .tab-add {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; margin: -14px auto 0;
+    box-shadow: 0 4px 12px rgba(47,107,79,.35);
+  }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1f1d1a"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1f1d1a"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1f1d1a"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1f1d1a"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2C13.3 1.5 10.8.5 8 .5S2.7 1.5.8 3.4L2 4.6c1.6-1.5 3.7-2.4 6-2.4Zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.2-1.2C11.5 4.5 9.8 3.8 8 3.8s-3.5.7-4.8 1.9l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c.5 0 1 .2 1.3.5L8 10.6 6.7 9.3c.3-.3.8-.5 1.3-.5Z" fill="#1f1d1a"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1f1d1a" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="#1f1d1a"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#1f1d1a" opacity=".4"/></svg>
+    </span>
+  </div>
+
+  <header>
+    <div class="topline">
+      <button class="place" aria-label="Change neighbourhood, currently Elm Park">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Elm Park · within 1 km
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <a class="avatar" href="#profile" aria-label="Your profile">MS</a>
+    </div>
+    <h1>Good morning, Maya</h1>
+
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a847a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="visually-hidden">Search tools</span>
+      <input type="search" placeholder="Search drills, ladders, saws…">
+    </label>
+  </header>
+
+  <!-- Borrowed -->
+  <section aria-labelledby="borrowed-h">
+    <div class="sec-head">
+      <h2 id="borrowed-h">You're borrowing</h2>
+      <a class="sec-link" href="#loans">All loans</a>
+    </div>
+    <div class="borrowed">
+      <article class="loan">
+        <div class="thumb" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 7 29M22 3l3 26M9.3 9h13.4M8.6 15h14.8M7.9 21h16.2"/></svg>
+        </div>
+        <div>
+          <div class="loan-title">Extension ladder, 4 m</div>
+          <div class="loan-meta">From Tom · 14 Birch Rd</div>
+          <span class="due soon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Due tomorrow, Sat 5 Dec
+          </span>
+        </div>
+        <button class="loan-action">Return</button>
+      </article>
+
+      <article class="loan">
+        <div class="thumb" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h15a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H5z"/><path d="M23 13h6M11 17l-2 10h6l1-10"/></svg>
+        </div>
+        <div>
+          <div class="loan-title">Cordless drill + bits</div>
+          <div class="loan-meta">From Priya · 3 Oak Close</div>
+          <span class="due">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Due Tue 8 Dec
+          </span>
+        </div>
+        <button class="loan-action">Extend</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Nearby -->
+  <section aria-labelledby="nearby-h">
+    <div class="sec-head">
+      <h2 id="nearby-h">Nearby to borrow</h2>
+      <a class="sec-link" href="#map">Map</a>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button class="chip" aria-pressed="true">All</button>
+      <button class="chip" aria-pressed="false">Power tools</button>
+      <button class="chip" aria-pressed="false">Ladders</button>
+      <button class="chip" aria-pressed="false">Garden</button>
+      <button class="chip" aria-pressed="false">Tiling</button>
+      <button class="chip" aria-pressed="false">Decorating</button>
+    </div>
+
+    <div class="nearby">
+      <a class="tool" href="#tile-saw">
+        <div class="tool-img c1">
+          <span class="badge">Free today</span>
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="30" width="40" height="8" rx="2"/><circle cx="24" cy="22" r="10"/><circle cx="24" cy="22" r="2"/><path d="M10 38v4M38 38v4"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Wet tile saw</div>
+          <div class="tool-owner">Dev · 5 min walk</div>
+          <div class="tool-foot">★ 4.9 · 23 loans</div>
+        </div>
+      </a>
+
+      <a class="tool" href="#sds-drill">
+        <div class="tool-img c2">
+          <span class="badge">Free today</span>
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h22a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4H6z"/><path d="M32 19h10M14 24l-3 16h9l2-16"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">SDS hammer drill</div>
+          <div class="tool-owner">Aisha · 8 min walk</div>
+          <div class="tool-foot">★ 4.8 · 41 loans</div>
+        </div>
+      </a>
+
+      <a class="tool" href="#step-ladder">
+        <div class="tool-img c3">
+          <span class="badge out">Back Mon</span>
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 8 42M18 6l10 36M18 6l14 36M12 28h12M14.5 19h7"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Step ladder, 6 tread</div>
+          <div class="tool-owner">Grace · 3 min walk</div>
+          <div class="tool-foot">★ 5.0 · 17 loans</div>
+        </div>
+      </a>
+
+      <a class="tool" href="#sander">
+        <div class="tool-img c4">
+          <span class="badge">Free today</span>
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#5c574f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="28" width="32" height="10" rx="3"/><path d="M16 28v-8a4 4 0 0 1 4-4h12l4 4v8M8 42h32"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-name">Orbital sander</div>
+          <div class="tool-owner">Luis · 11 min walk</div>
+          <div class="tool-foot">★ 4.7 · 9 loans</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- List your own -->
+  <section class="lend" aria-labelledby="lend-h">
+    <div>
+      <h2 id="lend-h">Got a tool sitting idle?</h2>
+      <p>List it in a minute. You choose who borrows it and for how long.</p>
+    </div>
+    <a class="lend-btn" href="#list">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      List a tool
+    </a>
+    <div class="lend-stats">
+      <span>You're lending 2 tools</span>
+      <span>·</span>
+      <span>Lent 14 times</span>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="#home" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>
+      Home
+    </a>
+    <a class="tab" href="#explore">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Explore
+    </a>
+    <a class="tab" href="#list" aria-label="List a tool">
+      <span class="tab-add">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+    </a>
+    <a class="tab" href="#loans">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>
+      Loans
+    </a>
+    <a class="tab" href="#messages">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      Messages
+    </a>
+  </nav>
+</div>
+</body>
+</html>

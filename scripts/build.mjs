@@ -71,13 +71,13 @@ w('');
 const lh = t.type.display.lineHeights;
 for (const f of cat.families) {
   const sel = f.key === t.settings.display.default ? `:root, :root[data-display="${f.key}"]` : `:root[data-display="${f.key}"]`;
-  const base = f.cuts.drawn ? 'drawn' : 'caps';
+  const base = f.cuts.standard ? 'standard' : 'caps';
   w(`${sel} {\n  --display-font: '${fam(f, base)}', 'Inter', sans-serif;\n  --display-weight: ${f.weight};\n  --display-tracking: ${f.letterSpacing}em;\n${Object.entries(f.sizes).map(([k, v]) => `  --display-${k}: ${v}px;`).join('\n')}\n}`);
   const d = `:root[data-display="${f.key}"]`, dd = f.key === t.settings.display.default ? `:root:not([data-display])` : null;
   const both = s => (dd ? `${d}${s}, ${dd}${s}` : `${d}${s}`);
-  if (f.cuts.caps && f.cuts.drawn) w(`${both('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
+  if (f.cuts.caps && f.cuts.standard) w(`${both('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
   if (f.cuts[base + '-italic']) w(`${both('[data-display-style="italic"]')} { --display-font: '${fam(f, base + '-italic')}', 'Inter', sans-serif; }`);
-  if (f.cuts.drawn && f.cuts['caps-italic']) w(`${both('[data-display-case="caps"][data-display-style="italic"]')} { --display-font: '${fam(f, 'caps-italic')}', 'Inter', sans-serif; }`);
+  if (f.cuts.standard && f.cuts['caps-italic']) w(`${both('[data-display-case="caps"][data-display-style="italic"]')} { --display-font: '${fam(f, 'caps-italic')}', 'Inter', sans-serif; }`);
 }
 w('');
 
@@ -117,7 +117,7 @@ w(`.row { display: flex; align-items: center; gap: var(--space-12); padding: var
 w(`.row > .text { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 1 0; min-width: 0; }`);
 w(`.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }`);
 w(`.card.divided > * + * { border-top: 1px solid var(--line); }`);
-w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--wash); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; width: 100%; outline: none; appearance: none; }`);
+w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; width: 100%; outline: none; appearance: none; }`);
 w(`.field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }`);
 w(`.segmented { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); gap: var(--space-2); }`);
 w(`.segmented > * { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text-muted); border-radius: var(--radius-control); font: ${t.type.ui.weights.bold} 14px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; cursor: pointer; padding: 0 var(--space-12); }`);

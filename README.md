@@ -7,7 +7,7 @@ will do.
 Early. Names will change; pin a commit.
 
 ```html
-<html data-mode="light" data-display="gantry" data-radius="soft" data-icon-family="rounded">
+<html data-mode="system" data-display="banner" data-radius="soft" data-icon-family="rounded">
 <link rel="stylesheet" href="dist/diet.css">
 ```
 
@@ -22,5 +22,5 @@ Early. Names will change; pin a commit.
 - `scripts/build.mjs`: writes `dist/diet.css` (`node scripts/build.mjs`).
 - `specimen/`: every token, live, with the settings as controls.
 
-Fonts: Inter, 145 display faces (from [Crnl](https://github.com/crnl-ui/crnl)) and
+Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and
 Material Symbols. All OFL or Apache 2.0; licences in `fonts/licenses/`. Code: MIT.

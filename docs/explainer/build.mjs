@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
 const tokens = JSON.parse(readFileSync(join(root, 'tokens/diet.tokens.json'), 'utf8'));
 const cat = JSON.parse(readFileSync(join(root, 'fonts/display/catalog.json'), 'utf8'));
-const keys = ['gantry', 'almanac', 'chronicle', 'dynasty', 'bulletin', 'landmark', 'a-game'];
+const keys = ['banner', 'almanac', 'pleats', 'slim-shake', 'surge', 'protein', 'mixtape'];
 const faces = keys.map(k => cat.families.find(f => f.key === k));
 
 const fontCss = faces.flatMap(f => Object.entries(f.cuts).map(([cut, c]) => `@font-face { font-family: 'Diet ${f.name} ${cut}'; src: url(data:font/woff2;base64,${readFileSync(join(root, 'fonts/display', c.file)).toString('base64')}) format('woff2'); font-display: block; }`)).join('\n');

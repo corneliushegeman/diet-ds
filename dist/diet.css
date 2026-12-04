@@ -5,375 +5,130 @@
 @font-face { font-family: 'Diet Symbols rounded'; src: url('../fonts/material-symbols-rounded.woff2') format('woff2'); font-weight: 100 700; font-display: block; }
 @font-face { font-family: 'Diet Symbols outlined'; src: url('../fonts/material-symbols-outlined.woff2') format('woff2'); font-weight: 100 700; font-display: block; }
 @font-face { font-family: 'Diet Symbols sharp'; src: url('../fonts/material-symbols-sharp.woff2') format('woff2'); font-weight: 100 700; font-display: block; }
-@font-face { font-family: 'Diet A-Game caps'; src: url('../fonts/display/a-game-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Almanac caps'; src: url('../fonts/display/almanac-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Almanac standard-italic'; src: url('../fonts/display/almanac-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Almanac caps-italic'; src: url('../fonts/display/almanac-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Almanac drawn'; src: url('../fonts/display/almanac-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Almanac drawn-italic'; src: url('../fonts/display/almanac-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Angular caps'; src: url('../fonts/display/angular-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Angular drawn'; src: url('../fonts/display/angular-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Annals caps'; src: url('../fonts/display/annals-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Almanac standard'; src: url('../fonts/display/almanac-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Almanac caps'; src: url('../fonts/display/almanac-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Annals standard-italic'; src: url('../fonts/display/annals-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Annals caps-italic'; src: url('../fonts/display/annals-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Annals drawn'; src: url('../fonts/display/annals-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Annals drawn-italic'; src: url('../fonts/display/annals-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Anthem caps'; src: url('../fonts/display/anthem-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Anthem caps-italic'; src: url('../fonts/display/anthem-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Anthem drawn'; src: url('../fonts/display/anthem-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Anthem drawn-italic'; src: url('../fonts/display/anthem-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Anvil drawn'; src: url('../fonts/display/anvil-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Archive caps'; src: url('../fonts/display/archive-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Archive caps-italic'; src: url('../fonts/display/archive-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Archive drawn'; src: url('../fonts/display/archive-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Archive drawn-italic'; src: url('../fonts/display/archive-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Atrium caps'; src: url('../fonts/display/atrium-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Atrium caps-italic'; src: url('../fonts/display/atrium-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Atrium drawn'; src: url('../fonts/display/atrium-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Atrium drawn-italic'; src: url('../fonts/display/atrium-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ballast caps'; src: url('../fonts/display/ballast-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ballast caps-italic'; src: url('../fonts/display/ballast-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ballast drawn'; src: url('../fonts/display/ballast-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ballast drawn-italic'; src: url('../fonts/display/ballast-drawn-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Annals standard'; src: url('../fonts/display/annals-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Annals caps'; src: url('../fonts/display/annals-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Anvil standard'; src: url('../fonts/display/anvil-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Banner standard'; src: url('../fonts/display/banner-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Banner caps'; src: url('../fonts/display/banner-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Banner drawn'; src: url('../fonts/display/banner-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Barrel drawn'; src: url('../fonts/display/barrel-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Beacon caps'; src: url('../fonts/display/beacon-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Beacon standard-italic'; src: url('../fonts/display/beacon-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Beacon caps-italic'; src: url('../fonts/display/beacon-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Beacon drawn'; src: url('../fonts/display/beacon-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Beacon drawn-italic'; src: url('../fonts/display/beacon-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Big Game drawn'; src: url('../fonts/display/big-game-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Big Impact caps'; src: url('../fonts/display/big-impact-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bleacher caps'; src: url('../fonts/display/bleacher-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bleacher drawn'; src: url('../fonts/display/bleacher-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Blimp caps'; src: url('../fonts/display/blimp-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Blimp drawn'; src: url('../fonts/display/blimp-drawn.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Beacon standard'; src: url('../fonts/display/beacon-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Beacon caps'; src: url('../fonts/display/beacon-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Bollard standard'; src: url('../fonts/display/bollard-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Bollard caps'; src: url('../fonts/display/bollard-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bollard drawn'; src: url('../fonts/display/bollard-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Boulevard caps'; src: url('../fonts/display/boulevard-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Boulevard caps-italic'; src: url('../fonts/display/boulevard-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Boulevard drawn'; src: url('../fonts/display/boulevard-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Boulevard drawn-italic'; src: url('../fonts/display/boulevard-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Box caps'; src: url('../fonts/display/box-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Box drawn'; src: url('../fonts/display/box-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Brash drawn'; src: url('../fonts/display/brash-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Brats caps'; src: url('../fonts/display/brats-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Brats drawn'; src: url('../fonts/display/brats-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Broadcast caps'; src: url('../fonts/display/broadcast-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Broadcast caps-italic'; src: url('../fonts/display/broadcast-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Broadcast drawn'; src: url('../fonts/display/broadcast-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Broadcast drawn-italic'; src: url('../fonts/display/broadcast-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Buddy drawn'; src: url('../fonts/display/buddy-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulletin caps'; src: url('../fonts/display/bulletin-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulletin caps-italic'; src: url('../fonts/display/bulletin-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulletin drawn'; src: url('../fonts/display/bulletin-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulletin drawn-italic'; src: url('../fonts/display/bulletin-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulwark caps'; src: url('../fonts/display/bulwark-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Bulwark standard-italic'; src: url('../fonts/display/bulwark-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Bulwark caps-italic'; src: url('../fonts/display/bulwark-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulwark drawn'; src: url('../fonts/display/bulwark-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bulwark drawn-italic'; src: url('../fonts/display/bulwark-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bunker caps'; src: url('../fonts/display/bunker-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Bunker drawn'; src: url('../fonts/display/bunker-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Cadence caps'; src: url('../fonts/display/cadence-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Cadence drawn'; src: url('../fonts/display/cadence-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chassis caps'; src: url('../fonts/display/chassis-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Bulwark standard'; src: url('../fonts/display/bulwark-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Bulwark caps'; src: url('../fonts/display/bulwark-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Cassette standard-italic'; src: url('../fonts/display/cassette-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Cassette caps-italic'; src: url('../fonts/display/cassette-caps-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Cassette standard'; src: url('../fonts/display/cassette-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Cassette caps'; src: url('../fonts/display/cassette-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chassis standard-italic'; src: url('../fonts/display/chassis-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Chassis caps-italic'; src: url('../fonts/display/chassis-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chassis drawn'; src: url('../fonts/display/chassis-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chassis drawn-italic'; src: url('../fonts/display/chassis-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chewy caps'; src: url('../fonts/display/chewy-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chewy caps-italic'; src: url('../fonts/display/chewy-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chewy drawn'; src: url('../fonts/display/chewy-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chewy drawn-italic'; src: url('../fonts/display/chewy-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chisel caps'; src: url('../fonts/display/chisel-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chassis standard'; src: url('../fonts/display/chassis-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chassis caps'; src: url('../fonts/display/chassis-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chisel standard-italic'; src: url('../fonts/display/chisel-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Chisel caps-italic'; src: url('../fonts/display/chisel-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chisel drawn'; src: url('../fonts/display/chisel-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chisel drawn-italic'; src: url('../fonts/display/chisel-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chorus caps'; src: url('../fonts/display/chorus-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chorus drawn'; src: url('../fonts/display/chorus-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chronicle drawn'; src: url('../fonts/display/chronicle-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Chronicle drawn-italic'; src: url('../fonts/display/chronicle-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Circle drawn'; src: url('../fonts/display/circle-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Circuit caps'; src: url('../fonts/display/circuit-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Circuit caps-italic'; src: url('../fonts/display/circuit-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Circuit drawn'; src: url('../fonts/display/circuit-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Circuit drawn-italic'; src: url('../fonts/display/circuit-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Citadel caps'; src: url('../fonts/display/citadel-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Citadel caps-italic'; src: url('../fonts/display/citadel-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Citadel drawn'; src: url('../fonts/display/citadel-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Citadel drawn-italic'; src: url('../fonts/display/citadel-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Citrus drawn'; src: url('../fonts/display/citrus-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Coach caps'; src: url('../fonts/display/coach-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Coach drawn'; src: url('../fonts/display/coach-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Collegiate Slab caps'; src: url('../fonts/display/collegiate-slab-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Collegiate Slab drawn'; src: url('../fonts/display/collegiate-slab-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Commentator caps'; src: url('../fonts/display/commentator-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chisel standard'; src: url('../fonts/display/chisel-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chisel caps'; src: url('../fonts/display/chisel-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chronicle standard-italic'; src: url('../fonts/display/chronicle-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Chronicle standard'; src: url('../fonts/display/chronicle-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Circle standard'; src: url('../fonts/display/circle-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Cornerstone standard'; src: url('../fonts/display/cornerstone-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Cornerstone caps'; src: url('../fonts/display/cornerstone-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Cornerstone drawn'; src: url('../fonts/display/cornerstone-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Corridor caps'; src: url('../fonts/display/corridor-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Corridor drawn'; src: url('../fonts/display/corridor-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Depot caps'; src: url('../fonts/display/depot-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Depot caps-italic'; src: url('../fonts/display/depot-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Depot drawn'; src: url('../fonts/display/depot-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Depot drawn-italic'; src: url('../fonts/display/depot-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Diamond caps'; src: url('../fonts/display/diamond-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Diamond caps-italic'; src: url('../fonts/display/diamond-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Diamond drawn'; src: url('../fonts/display/diamond-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Diamond drawn-italic'; src: url('../fonts/display/diamond-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dust caps'; src: url('../fonts/display/dust-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dust drawn'; src: url('../fonts/display/dust-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynamite caps'; src: url('../fonts/display/dynamite-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynamite drawn'; src: url('../fonts/display/dynamite-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynamo drawn'; src: url('../fonts/display/dynamo-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynamo drawn-italic'; src: url('../fonts/display/dynamo-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynasty caps'; src: url('../fonts/display/dynasty-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynasty caps-italic'; src: url('../fonts/display/dynasty-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynasty drawn'; src: url('../fonts/display/dynasty-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Dynasty drawn-italic'; src: url('../fonts/display/dynasty-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Esteemed drawn'; src: url('../fonts/display/esteemed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Fastback caps'; src: url('../fonts/display/fastback-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Fastback drawn'; src: url('../fonts/display/fastback-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Flag caps'; src: url('../fonts/display/flag-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Flag drawn'; src: url('../fonts/display/flag-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Floodlight caps'; src: url('../fonts/display/floodlight-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Floodlight caps-italic'; src: url('../fonts/display/floodlight-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Floodlight drawn'; src: url('../fonts/display/floodlight-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Floodlight drawn-italic'; src: url('../fonts/display/floodlight-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Flow drawn'; src: url('../fonts/display/flow-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge caps'; src: url('../fonts/display/forge-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge caps-italic'; src: url('../fonts/display/forge-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge drawn'; src: url('../fonts/display/forge-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge drawn-italic'; src: url('../fonts/display/forge-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Condensed caps'; src: url('../fonts/display/forge-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Condensed caps-italic'; src: url('../fonts/display/forge-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Condensed drawn'; src: url('../fonts/display/forge-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Condensed drawn-italic'; src: url('../fonts/display/forge-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Extra Condensed caps'; src: url('../fonts/display/forge-extra-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Extra Condensed caps-italic'; src: url('../fonts/display/forge-extra-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Extra Condensed drawn'; src: url('../fonts/display/forge-extra-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Forge Extra Condensed drawn-italic'; src: url('../fonts/display/forge-extra-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Esteemed standard'; src: url('../fonts/display/esteemed-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Founders standard'; src: url('../fonts/display/founders-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Founders caps'; src: url('../fonts/display/founders-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Founders drawn'; src: url('../fonts/display/founders-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Foundry caps'; src: url('../fonts/display/foundry-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Foundry standard-italic'; src: url('../fonts/display/foundry-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Foundry caps-italic'; src: url('../fonts/display/foundry-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Foundry drawn'; src: url('../fonts/display/foundry-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Foundry drawn-italic'; src: url('../fonts/display/foundry-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gantry caps'; src: url('../fonts/display/gantry-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gantry drawn'; src: url('../fonts/display/gantry-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gantry SC drawn'; src: url('../fonts/display/gantry-sc-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gateway Condensed caps'; src: url('../fonts/display/gateway-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gateway Condensed drawn'; src: url('../fonts/display/gateway-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gateway Semi Expanded caps'; src: url('../fonts/display/gateway-semi-expanded-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gateway Semi Expanded drawn'; src: url('../fonts/display/gateway-semi-expanded-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gazette caps'; src: url('../fonts/display/gazette-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gazette caps-italic'; src: url('../fonts/display/gazette-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gazette drawn'; src: url('../fonts/display/gazette-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gazette drawn-italic'; src: url('../fonts/display/gazette-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand caps'; src: url('../fonts/display/grandstand-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand caps-italic'; src: url('../fonts/display/grandstand-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand drawn'; src: url('../fonts/display/grandstand-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand drawn-italic'; src: url('../fonts/display/grandstand-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Condensed caps'; src: url('../fonts/display/grandstand-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Condensed caps-italic'; src: url('../fonts/display/grandstand-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Condensed drawn'; src: url('../fonts/display/grandstand-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Condensed drawn-italic'; src: url('../fonts/display/grandstand-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Extra Condensed caps'; src: url('../fonts/display/grandstand-extra-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Extra Condensed caps-italic'; src: url('../fonts/display/grandstand-extra-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Extra Condensed drawn'; src: url('../fonts/display/grandstand-extra-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Grandstand Extra Condensed drawn-italic'; src: url('../fonts/display/grandstand-extra-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron caps'; src: url('../fonts/display/gridiron-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron caps-italic'; src: url('../fonts/display/gridiron-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron drawn'; src: url('../fonts/display/gridiron-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron drawn-italic'; src: url('../fonts/display/gridiron-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron Condensed caps'; src: url('../fonts/display/gridiron-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron Condensed drawn'; src: url('../fonts/display/gridiron-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron Semi Condensed caps'; src: url('../fonts/display/gridiron-semi-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Gridiron Semi Condensed drawn'; src: url('../fonts/display/gridiron-semi-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Guard caps'; src: url('../fonts/display/guard-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Guard drawn'; src: url('../fonts/display/guard-drawn.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Foundry standard'; src: url('../fonts/display/foundry-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Foundry caps'; src: url('../fonts/display/foundry-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Herald standard'; src: url('../fonts/display/herald-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Herald caps'; src: url('../fonts/display/herald-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Herald drawn'; src: url('../fonts/display/herald-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Heritage caps'; src: url('../fonts/display/heritage-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Heritage standard-italic'; src: url('../fonts/display/heritage-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Heritage caps-italic'; src: url('../fonts/display/heritage-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Heritage drawn'; src: url('../fonts/display/heritage-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Heritage drawn-italic'; src: url('../fonts/display/heritage-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Horsecollar caps'; src: url('../fonts/display/horsecollar-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Horsecollar drawn'; src: url('../fonts/display/horsecollar-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Huddle caps'; src: url('../fonts/display/huddle-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Huddle drawn'; src: url('../fonts/display/huddle-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Human drawn'; src: url('../fonts/display/human-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Hustle caps'; src: url('../fonts/display/hustle-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Hustle drawn'; src: url('../fonts/display/hustle-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Jumbo caps'; src: url('../fonts/display/jumbo-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Jumbo drawn'; src: url('../fonts/display/jumbo-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Jumbotron caps'; src: url('../fonts/display/jumbotron-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Jumbotron drawn'; src: url('../fonts/display/jumbotron-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Keystone SC caps'; src: url('../fonts/display/keystone-sc-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Keystone SC drawn'; src: url('../fonts/display/keystone-sc-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Landmark caps'; src: url('../fonts/display/landmark-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Landmark drawn'; src: url('../fonts/display/landmark-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Lantern drawn'; src: url('../fonts/display/lantern-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Lantern drawn-italic'; src: url('../fonts/display/lantern-drawn-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Heritage standard'; src: url('../fonts/display/heritage-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Heritage caps'; src: url('../fonts/display/heritage-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Jerky standard'; src: url('../fonts/display/jerky-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Jerky caps'; src: url('../fonts/display/jerky-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Laurel standard'; src: url('../fonts/display/laurel-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Laurel caps'; src: url('../fonts/display/laurel-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Laurel drawn'; src: url('../fonts/display/laurel-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ledger caps'; src: url('../fonts/display/ledger-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Ledger standard-italic'; src: url('../fonts/display/ledger-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Ledger caps-italic'; src: url('../fonts/display/ledger-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ledger drawn'; src: url('../fonts/display/ledger-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ledger drawn-italic'; src: url('../fonts/display/ledger-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Legacy caps'; src: url('../fonts/display/legacy-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Legacy caps-italic'; src: url('../fonts/display/legacy-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Legacy drawn'; src: url('../fonts/display/legacy-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Legacy drawn-italic'; src: url('../fonts/display/legacy-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Lights caps'; src: url('../fonts/display/lights-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Lights drawn'; src: url('../fonts/display/lights-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Map drawn'; src: url('../fonts/display/map-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Marker caps'; src: url('../fonts/display/marker-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Marker drawn'; src: url('../fonts/display/marker-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Marquee caps'; src: url('../fonts/display/marquee-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Marquee drawn'; src: url('../fonts/display/marquee-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Meister drawn'; src: url('../fonts/display/meister-drawn.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Ledger standard'; src: url('../fonts/display/ledger-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Ledger caps'; src: url('../fonts/display/ledger-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Minivan standard'; src: url('../fonts/display/minivan-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Minivan caps'; src: url('../fonts/display/minivan-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Mixtape standard-italic'; src: url('../fonts/display/mixtape-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Mixtape caps-italic'; src: url('../fonts/display/mixtape-caps-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Mixtape standard'; src: url('../fonts/display/mixtape-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Mixtape caps'; src: url('../fonts/display/mixtape-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Mod standard'; src: url('../fonts/display/mod-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Mod caps'; src: url('../fonts/display/mod-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Mod drawn'; src: url('../fonts/display/mod-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Monolith drawn'; src: url('../fonts/display/monolith-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Montana caps'; src: url('../fonts/display/montana-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Montana caps-italic'; src: url('../fonts/display/montana-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Montana drawn'; src: url('../fonts/display/montana-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Montana drawn-italic'; src: url('../fonts/display/montana-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Noise caps'; src: url('../fonts/display/noise-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Overspray caps'; src: url('../fonts/display/overspray-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Overspray drawn'; src: url('../fonts/display/overspray-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Panorama caps'; src: url('../fonts/display/panorama-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Panorama standard-italic'; src: url('../fonts/display/panorama-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Panorama caps-italic'; src: url('../fonts/display/panorama-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Panorama drawn'; src: url('../fonts/display/panorama-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Panorama drawn-italic'; src: url('../fonts/display/panorama-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pennant caps'; src: url('../fonts/display/pennant-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pennant caps-italic'; src: url('../fonts/display/pennant-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pennant drawn'; src: url('../fonts/display/pennant-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pennant drawn-italic'; src: url('../fonts/display/pennant-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Piston caps'; src: url('../fonts/display/piston-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Piston caps-italic'; src: url('../fonts/display/piston-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Piston drawn'; src: url('../fonts/display/piston-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Piston drawn-italic'; src: url('../fonts/display/piston-drawn-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Panorama standard'; src: url('../fonts/display/panorama-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Panorama caps'; src: url('../fonts/display/panorama-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Placard standard'; src: url('../fonts/display/placard-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Placard caps'; src: url('../fonts/display/placard-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Placard drawn'; src: url('../fonts/display/placard-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Playbill caps'; src: url('../fonts/display/playbill-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Playbill caps-italic'; src: url('../fonts/display/playbill-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Playbill drawn'; src: url('../fonts/display/playbill-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Playbill drawn-italic'; src: url('../fonts/display/playbill-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Precinct caps'; src: url('../fonts/display/precinct-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Pleats standard-italic'; src: url('../fonts/display/pleats-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Pleats caps-italic'; src: url('../fonts/display/pleats-caps-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Pleats standard'; src: url('../fonts/display/pleats-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Pleats caps'; src: url('../fonts/display/pleats-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Pocket Pet standard'; src: url('../fonts/display/pocket-pet-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Precinct standard-italic'; src: url('../fonts/display/precinct-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Precinct caps-italic'; src: url('../fonts/display/precinct-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Precinct drawn'; src: url('../fonts/display/precinct-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Precinct drawn-italic'; src: url('../fonts/display/precinct-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pylon caps'; src: url('../fonts/display/pylon-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Pylon drawn'; src: url('../fonts/display/pylon-drawn.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Precinct standard'; src: url('../fonts/display/precinct-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Precinct caps'; src: url('../fonts/display/precinct-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Protein standard'; src: url('../fonts/display/protein-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Quarry standard'; src: url('../fonts/display/quarry-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Quarry caps'; src: url('../fonts/display/quarry-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Quarry drawn'; src: url('../fonts/display/quarry-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Rampart drawn'; src: url('../fonts/display/rampart-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Record caps'; src: url('../fonts/display/record-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Record standard-italic'; src: url('../fonts/display/record-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Record caps-italic'; src: url('../fonts/display/record-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Record drawn'; src: url('../fonts/display/record-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Record drawn-italic'; src: url('../fonts/display/record-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Redshirt caps'; src: url('../fonts/display/redshirt-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Redshirt caps-italic'; src: url('../fonts/display/redshirt-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Redshirt drawn'; src: url('../fonts/display/redshirt-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Redshirt drawn-italic'; src: url('../fonts/display/redshirt-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Regent SC caps'; src: url('../fonts/display/regent-sc-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Regent SC drawn'; src: url('../fonts/display/regent-sc-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Register caps'; src: url('../fonts/display/register-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Register drawn'; src: url('../fonts/display/register-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Relay caps'; src: url('../fonts/display/relay-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Relay drawn'; src: url('../fonts/display/relay-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Riff caps'; src: url('../fonts/display/riff-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Record standard'; src: url('../fonts/display/record-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Record caps'; src: url('../fonts/display/record-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Riff standard-italic'; src: url('../fonts/display/riff-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Riff caps-italic'; src: url('../fonts/display/riff-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Riff drawn'; src: url('../fonts/display/riff-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Riff drawn-italic'; src: url('../fonts/display/riff-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Rookie drawn'; src: url('../fonts/display/rookie-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Roundhouse caps'; src: url('../fonts/display/roundhouse-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Roundhouse caps-italic'; src: url('../fonts/display/roundhouse-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Roundhouse drawn'; src: url('../fonts/display/roundhouse-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Roundhouse drawn-italic'; src: url('../fonts/display/roundhouse-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Score caps'; src: url('../fonts/display/score-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Score drawn'; src: url('../fonts/display/score-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Scoreline caps'; src: url('../fonts/display/scoreline-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Scoreline drawn'; src: url('../fonts/display/scoreline-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Scribe drawn'; src: url('../fonts/display/scribe-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Signbrush caps'; src: url('../fonts/display/signbrush-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Skyline caps'; src: url('../fonts/display/skyline-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Riff standard'; src: url('../fonts/display/riff-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Riff caps'; src: url('../fonts/display/riff-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Scrunchie standard'; src: url('../fonts/display/scrunchie-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Scrunchie caps'; src: url('../fonts/display/scrunchie-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Shoulder Pad standard'; src: url('../fonts/display/shoulder-pad-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Shoulder Pad caps'; src: url('../fonts/display/shoulder-pad-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Skyline standard-italic'; src: url('../fonts/display/skyline-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Skyline caps-italic'; src: url('../fonts/display/skyline-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Skyline drawn'; src: url('../fonts/display/skyline-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Skyline drawn-italic'; src: url('../fonts/display/skyline-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Spire caps'; src: url('../fonts/display/spire-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Spire drawn'; src: url('../fonts/display/spire-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Sprint caps'; src: url('../fonts/display/sprint-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Sprint caps-italic'; src: url('../fonts/display/sprint-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Sprint drawn'; src: url('../fonts/display/sprint-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Sprint drawn-italic'; src: url('../fonts/display/sprint-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Stanchion drawn'; src: url('../fonts/display/stanchion-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Standard caps'; src: url('../fonts/display/standard-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Standard caps-italic'; src: url('../fonts/display/standard-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Standard drawn'; src: url('../fonts/display/standard-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Standard drawn-italic'; src: url('../fonts/display/standard-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Steward caps'; src: url('../fonts/display/steward-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Skyline standard'; src: url('../fonts/display/skyline-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Skyline caps'; src: url('../fonts/display/skyline-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim Shake standard-italic'; src: url('../fonts/display/slim-shake-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim Shake caps-italic'; src: url('../fonts/display/slim-shake-caps-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim Shake standard'; src: url('../fonts/display/slim-shake-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim Shake caps'; src: url('../fonts/display/slim-shake-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Steward standard-italic'; src: url('../fonts/display/steward-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Steward caps-italic'; src: url('../fonts/display/steward-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Steward drawn'; src: url('../fonts/display/steward-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Steward drawn-italic'; src: url('../fonts/display/steward-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Strike caps'; src: url('../fonts/display/strike-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Strike drawn'; src: url('../fonts/display/strike-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Super drawn'; src: url('../fonts/display/super-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tally caps'; src: url('../fonts/display/tally-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tally drawn'; src: url('../fonts/display/tally-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Telemetry caps'; src: url('../fonts/display/telemetry-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Telemetry drawn'; src: url('../fonts/display/telemetry-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ticker caps'; src: url('../fonts/display/ticker-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Ticker drawn'; src: url('../fonts/display/ticker-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Torque caps'; src: url('../fonts/display/torque-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Steward standard'; src: url('../fonts/display/steward-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Steward caps'; src: url('../fonts/display/steward-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Surge caps'; src: url('../fonts/display/surge-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Torque standard-italic'; src: url('../fonts/display/torque-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Torque caps-italic'; src: url('../fonts/display/torque-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Torque drawn'; src: url('../fonts/display/torque-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Torque drawn-italic'; src: url('../fonts/display/torque-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit caps'; src: url('../fonts/display/transit-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Torque standard'; src: url('../fonts/display/torque-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Torque caps'; src: url('../fonts/display/torque-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Transit standard-italic'; src: url('../fonts/display/transit-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Transit caps-italic'; src: url('../fonts/display/transit-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit drawn'; src: url('../fonts/display/transit-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit drawn-italic'; src: url('../fonts/display/transit-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Condensed caps'; src: url('../fonts/display/transit-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Condensed caps-italic'; src: url('../fonts/display/transit-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Condensed drawn'; src: url('../fonts/display/transit-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Condensed drawn-italic'; src: url('../fonts/display/transit-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Semi Condensed caps'; src: url('../fonts/display/transit-semi-condensed-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Semi Condensed caps-italic'; src: url('../fonts/display/transit-semi-condensed-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Semi Condensed drawn'; src: url('../fonts/display/transit-semi-condensed-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Transit Semi Condensed drawn-italic'; src: url('../fonts/display/transit-semi-condensed-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Trestle caps'; src: url('../fonts/display/trestle-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Trestle drawn'; src: url('../fonts/display/trestle-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Triple caps'; src: url('../fonts/display/triple-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Trophy caps'; src: url('../fonts/display/trophy-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Trophy drawn'; src: url('../fonts/display/trophy-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tunnel caps'; src: url('../fonts/display/tunnel-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tunnel caps-italic'; src: url('../fonts/display/tunnel-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tunnel drawn'; src: url('../fonts/display/tunnel-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Tunnel drawn-italic'; src: url('../fonts/display/tunnel-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Turf caps'; src: url('../fonts/display/turf-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Turf drawn'; src: url('../fonts/display/turf-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Turnstile drawn'; src: url('../fonts/display/turnstile-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Varsity caps'; src: url('../fonts/display/varsity-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Varsity caps-italic'; src: url('../fonts/display/varsity-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Varsity SC caps'; src: url('../fonts/display/varsity-sc-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Varsity SC caps-italic'; src: url('../fonts/display/varsity-sc-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Vector caps'; src: url('../fonts/display/vector-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Transit standard'; src: url('../fonts/display/transit-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Transit caps'; src: url('../fonts/display/transit-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Vector standard-italic'; src: url('../fonts/display/vector-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Vector caps-italic'; src: url('../fonts/display/vector-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Vector drawn'; src: url('../fonts/display/vector-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Vector drawn-italic'; src: url('../fonts/display/vector-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Voltage caps'; src: url('../fonts/display/voltage-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Voltage caps-italic'; src: url('../fonts/display/voltage-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Voltage drawn'; src: url('../fonts/display/voltage-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Voltage drawn-italic'; src: url('../fonts/display/voltage-drawn-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Weightshift drawn'; src: url('../fonts/display/weightshift-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Wideout caps'; src: url('../fonts/display/wideout-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Wideout drawn'; src: url('../fonts/display/wideout-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Woah drawn'; src: url('../fonts/display/woah-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Woolie drawn'; src: url('../fonts/display/woolie-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Wrap caps'; src: url('../fonts/display/wrap-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Wrap drawn'; src: url('../fonts/display/wrap-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Yearbook caps'; src: url('../fonts/display/yearbook-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Yearbook caps-italic'; src: url('../fonts/display/yearbook-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Yearbook drawn'; src: url('../fonts/display/yearbook-drawn.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Yearbook drawn-italic'; src: url('../fonts/display/yearbook-drawn-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Vector standard'; src: url('../fonts/display/vector-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Vector caps'; src: url('../fonts/display/vector-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Windbreaker standard'; src: url('../fonts/display/windbreaker-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Woolie standard'; src: url('../fonts/display/woolie-standard.woff2') format('woff2'); font-display: swap; }
 
 :root {
   --space-0: 0px;
@@ -414,6 +169,7 @@
 :root, [data-mode="system"], [data-mode="light"] {
   color-scheme: light;
   --bg: #FFFFFF;
+  --input: #FFFFFF;
   --surface: #F4F4F4;
   --raised: #FFFFFF;
   --wash: rgba(0,0,0,0.04);
@@ -435,6 +191,7 @@
 [data-mode="dark"] {
   color-scheme: dark;
   --bg: #111111;
+  --input: #292929;
   --surface: #1F1F1F;
   --raised: #292929;
   --wash: rgba(255,255,255,0.10);
@@ -457,6 +214,7 @@
 :root:not([data-mode]), [data-mode="system"] {
   color-scheme: dark;
   --bg: #111111;
+  --input: #292929;
   --surface: #1F1F1F;
   --raised: #292929;
   --wash: rgba(255,255,255,0.10);
@@ -479,6 +237,7 @@
 [data-mode="tinted-light"] {
   color-scheme: light;
   --bg: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 4%, #FFFFFF);
+  --input: #FFFFFF;
   --surface: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 10%, #F4F4F4);
   --raised: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 2%, #FFFFFF);
   --wash: rgba(0,0,0,0.04);
@@ -500,6 +259,7 @@
 [data-mode="tinted-dark"] {
   color-scheme: dark;
   --bg: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 10%, #111111);
+  --input: #292929;
   --surface: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 16%, #1F1F1F);
   --raised: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 20%, #292929);
   --wash: rgba(255,255,255,0.10);
@@ -550,22 +310,8 @@
 [data-icon-family="outlined"] { --icon-font: 'Diet Symbols outlined'; }
 [data-icon-family="sharp"] { --icon-font: 'Diet Symbols sharp'; }
 
-:root[data-display="a-game"] {
-  --display-font: 'Diet A-Game caps', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
 :root[data-display="almanac"] {
-  --display-font: 'Diet Almanac drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Almanac standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: 0.005em;
   --display-100: 19px;
@@ -579,25 +325,10 @@
   --display-900: 74px;
 }
 :root[data-display="almanac"][data-display-case="caps"] { --display-font: 'Diet Almanac caps', 'Inter', sans-serif; }
-:root[data-display="almanac"][data-display-style="italic"] { --display-font: 'Diet Almanac drawn-italic', 'Inter', sans-serif; }
+:root[data-display="almanac"][data-display-style="italic"] { --display-font: 'Diet Almanac standard-italic', 'Inter', sans-serif; }
 :root[data-display="almanac"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Almanac caps-italic', 'Inter', sans-serif; }
-:root[data-display="angular"] {
-  --display-font: 'Diet Angular drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.05em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="angular"][data-display-case="caps"] { --display-font: 'Diet Angular caps', 'Inter', sans-serif; }
 :root[data-display="annals"] {
-  --display-font: 'Diet Annals drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Annals standard', 'Inter', sans-serif;
   --display-weight: 700;
   --display-tracking: 0.013em;
   --display-100: 20px;
@@ -611,27 +342,10 @@
   --display-900: 76px;
 }
 :root[data-display="annals"][data-display-case="caps"] { --display-font: 'Diet Annals caps', 'Inter', sans-serif; }
-:root[data-display="annals"][data-display-style="italic"] { --display-font: 'Diet Annals drawn-italic', 'Inter', sans-serif; }
+:root[data-display="annals"][data-display-style="italic"] { --display-font: 'Diet Annals standard-italic', 'Inter', sans-serif; }
 :root[data-display="annals"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Annals caps-italic', 'Inter', sans-serif; }
-:root[data-display="anthem"] {
-  --display-font: 'Diet Anthem drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.04em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 25px;
-  --display-400: 32px;
-  --display-500: 39px;
-  --display-600: 46px;
-  --display-700: 54px;
-  --display-800: 61px;
-  --display-900: 68px;
-}
-:root[data-display="anthem"][data-display-case="caps"] { --display-font: 'Diet Anthem caps', 'Inter', sans-serif; }
-:root[data-display="anthem"][data-display-style="italic"] { --display-font: 'Diet Anthem drawn-italic', 'Inter', sans-serif; }
-:root[data-display="anthem"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Anthem caps-italic', 'Inter', sans-serif; }
 :root[data-display="anvil"] {
-  --display-font: 'Diet Anvil drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Anvil standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: 0.02em;
   --display-100: 16px;
@@ -644,59 +358,8 @@
   --display-800: 55px;
   --display-900: 62px;
 }
-:root[data-display="archive"] {
-  --display-font: 'Diet Archive drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.01em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="archive"][data-display-case="caps"] { --display-font: 'Diet Archive caps', 'Inter', sans-serif; }
-:root[data-display="archive"][data-display-style="italic"] { --display-font: 'Diet Archive drawn-italic', 'Inter', sans-serif; }
-:root[data-display="archive"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Archive caps-italic', 'Inter', sans-serif; }
-:root[data-display="atrium"] {
-  --display-font: 'Diet Atrium drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: -0.04em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 42px;
-  --display-600: 50px;
-  --display-700: 58px;
-  --display-800: 65px;
-  --display-900: 73px;
-}
-:root[data-display="atrium"][data-display-case="caps"] { --display-font: 'Diet Atrium caps', 'Inter', sans-serif; }
-:root[data-display="atrium"][data-display-style="italic"] { --display-font: 'Diet Atrium drawn-italic', 'Inter', sans-serif; }
-:root[data-display="atrium"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Atrium caps-italic', 'Inter', sans-serif; }
-:root[data-display="ballast"] {
-  --display-font: 'Diet Ballast drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: 0em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="ballast"][data-display-case="caps"] { --display-font: 'Diet Ballast caps', 'Inter', sans-serif; }
-:root[data-display="ballast"][data-display-style="italic"] { --display-font: 'Diet Ballast drawn-italic', 'Inter', sans-serif; }
-:root[data-display="ballast"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Ballast caps-italic', 'Inter', sans-serif; }
-:root[data-display="banner"] {
-  --display-font: 'Diet Banner drawn', 'Inter', sans-serif;
+:root, :root[data-display="banner"] {
+  --display-font: 'Diet Banner standard', 'Inter', sans-serif;
   --display-weight: 700;
   --display-tracking: -0.01em;
   --display-100: 19px;
@@ -709,23 +372,9 @@
   --display-800: 66px;
   --display-900: 74px;
 }
-:root[data-display="banner"][data-display-case="caps"] { --display-font: 'Diet Banner caps', 'Inter', sans-serif; }
-:root[data-display="barrel"] {
-  --display-font: 'Diet Barrel drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
+:root[data-display="banner"][data-display-case="caps"], :root:not([data-display])[data-display-case="caps"] { --display-font: 'Diet Banner caps', 'Inter', sans-serif; }
 :root[data-display="beacon"] {
-  --display-font: 'Diet Beacon drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Beacon standard', 'Inter', sans-serif;
   --display-weight: 1000;
   --display-tracking: 0em;
   --display-100: 20px;
@@ -739,68 +388,10 @@
   --display-900: 76px;
 }
 :root[data-display="beacon"][data-display-case="caps"] { --display-font: 'Diet Beacon caps', 'Inter', sans-serif; }
-:root[data-display="beacon"][data-display-style="italic"] { --display-font: 'Diet Beacon drawn-italic', 'Inter', sans-serif; }
+:root[data-display="beacon"][data-display-style="italic"] { --display-font: 'Diet Beacon standard-italic', 'Inter', sans-serif; }
 :root[data-display="beacon"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Beacon caps-italic', 'Inter', sans-serif; }
-:root[data-display="big-game"] {
-  --display-font: 'Diet Big Game drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.05em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="big-impact"] {
-  --display-font: 'Diet Big Impact caps', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.01em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="bleacher"] {
-  --display-font: 'Diet Bleacher drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="bleacher"][data-display-case="caps"] { --display-font: 'Diet Bleacher caps', 'Inter', sans-serif; }
-:root[data-display="blimp"] {
-  --display-font: 'Diet Blimp drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.005em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 34px;
-  --display-500: 42px;
-  --display-600: 49px;
-  --display-700: 57px;
-  --display-800: 64px;
-  --display-900: 72px;
-}
-:root[data-display="blimp"][data-display-case="caps"] { --display-font: 'Diet Blimp caps', 'Inter', sans-serif; }
 :root[data-display="bollard"] {
-  --display-font: 'Diet Bollard drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Bollard standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: 0.005em;
   --display-100: 18px;
@@ -814,117 +405,8 @@
   --display-900: 68px;
 }
 :root[data-display="bollard"][data-display-case="caps"] { --display-font: 'Diet Bollard caps', 'Inter', sans-serif; }
-:root[data-display="boulevard"] {
-  --display-font: 'Diet Boulevard drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="boulevard"][data-display-case="caps"] { --display-font: 'Diet Boulevard caps', 'Inter', sans-serif; }
-:root[data-display="boulevard"][data-display-style="italic"] { --display-font: 'Diet Boulevard drawn-italic', 'Inter', sans-serif; }
-:root[data-display="boulevard"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Boulevard caps-italic', 'Inter', sans-serif; }
-:root[data-display="box"] {
-  --display-font: 'Diet Box drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.045em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="box"][data-display-case="caps"] { --display-font: 'Diet Box caps', 'Inter', sans-serif; }
-:root[data-display="brash"] {
-  --display-font: 'Diet Brash drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.055em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="brats"] {
-  --display-font: 'Diet Brats drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="brats"][data-display-case="caps"] { --display-font: 'Diet Brats caps', 'Inter', sans-serif; }
-:root[data-display="broadcast"] {
-  --display-font: 'Diet Broadcast drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.025em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="broadcast"][data-display-case="caps"] { --display-font: 'Diet Broadcast caps', 'Inter', sans-serif; }
-:root[data-display="broadcast"][data-display-style="italic"] { --display-font: 'Diet Broadcast drawn-italic', 'Inter', sans-serif; }
-:root[data-display="broadcast"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Broadcast caps-italic', 'Inter', sans-serif; }
-:root[data-display="buddy"] {
-  --display-font: 'Diet Buddy drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.025em;
-  --display-100: 17px;
-  --display-200: 20px;
-  --display-300: 24px;
-  --display-400: 30px;
-  --display-500: 37px;
-  --display-600: 44px;
-  --display-700: 51px;
-  --display-800: 57px;
-  --display-900: 64px;
-}
-:root[data-display="bulletin"] {
-  --display-font: 'Diet Bulletin drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.005em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="bulletin"][data-display-case="caps"] { --display-font: 'Diet Bulletin caps', 'Inter', sans-serif; }
-:root[data-display="bulletin"][data-display-style="italic"] { --display-font: 'Diet Bulletin drawn-italic', 'Inter', sans-serif; }
-:root[data-display="bulletin"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Bulletin caps-italic', 'Inter', sans-serif; }
 :root[data-display="bulwark"] {
-  --display-font: 'Diet Bulwark drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Bulwark standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.035em;
   --display-100: 17px;
@@ -938,27 +420,12 @@
   --display-900: 64px;
 }
 :root[data-display="bulwark"][data-display-case="caps"] { --display-font: 'Diet Bulwark caps', 'Inter', sans-serif; }
-:root[data-display="bulwark"][data-display-style="italic"] { --display-font: 'Diet Bulwark drawn-italic', 'Inter', sans-serif; }
+:root[data-display="bulwark"][data-display-style="italic"] { --display-font: 'Diet Bulwark standard-italic', 'Inter', sans-serif; }
 :root[data-display="bulwark"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Bulwark caps-italic', 'Inter', sans-serif; }
-:root[data-display="bunker"] {
-  --display-font: 'Diet Bunker drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.01em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="bunker"][data-display-case="caps"] { --display-font: 'Diet Bunker caps', 'Inter', sans-serif; }
-:root[data-display="cadence"] {
-  --display-font: 'Diet Cadence drawn', 'Inter', sans-serif;
+:root[data-display="cassette"] {
+  --display-font: 'Diet Cassette standard', 'Inter', sans-serif;
   --display-weight: 800;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.025em;
   --display-100: 20px;
   --display-200: 24px;
   --display-300: 28px;
@@ -969,9 +436,11 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="cadence"][data-display-case="caps"] { --display-font: 'Diet Cadence caps', 'Inter', sans-serif; }
+:root[data-display="cassette"][data-display-case="caps"] { --display-font: 'Diet Cassette caps', 'Inter', sans-serif; }
+:root[data-display="cassette"][data-display-style="italic"] { --display-font: 'Diet Cassette standard-italic', 'Inter', sans-serif; }
+:root[data-display="cassette"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Cassette caps-italic', 'Inter', sans-serif; }
 :root[data-display="chassis"] {
-  --display-font: 'Diet Chassis drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Chassis standard', 'Inter', sans-serif;
   --display-weight: 1000;
   --display-tracking: -0.01em;
   --display-100: 20px;
@@ -985,27 +454,10 @@
   --display-900: 76px;
 }
 :root[data-display="chassis"][data-display-case="caps"] { --display-font: 'Diet Chassis caps', 'Inter', sans-serif; }
-:root[data-display="chassis"][data-display-style="italic"] { --display-font: 'Diet Chassis drawn-italic', 'Inter', sans-serif; }
+:root[data-display="chassis"][data-display-style="italic"] { --display-font: 'Diet Chassis standard-italic', 'Inter', sans-serif; }
 :root[data-display="chassis"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Chassis caps-italic', 'Inter', sans-serif; }
-:root[data-display="chewy"] {
-  --display-font: 'Diet Chewy drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="chewy"][data-display-case="caps"] { --display-font: 'Diet Chewy caps', 'Inter', sans-serif; }
-:root[data-display="chewy"][data-display-style="italic"] { --display-font: 'Diet Chewy drawn-italic', 'Inter', sans-serif; }
-:root[data-display="chewy"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Chewy caps-italic', 'Inter', sans-serif; }
 :root[data-display="chisel"] {
-  --display-font: 'Diet Chisel drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Chisel standard', 'Inter', sans-serif;
   --display-weight: 700;
   --display-tracking: -0.025em;
   --display-100: 20px;
@@ -1019,25 +471,10 @@
   --display-900: 76px;
 }
 :root[data-display="chisel"][data-display-case="caps"] { --display-font: 'Diet Chisel caps', 'Inter', sans-serif; }
-:root[data-display="chisel"][data-display-style="italic"] { --display-font: 'Diet Chisel drawn-italic', 'Inter', sans-serif; }
+:root[data-display="chisel"][data-display-style="italic"] { --display-font: 'Diet Chisel standard-italic', 'Inter', sans-serif; }
 :root[data-display="chisel"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Chisel caps-italic', 'Inter', sans-serif; }
-:root[data-display="chorus"] {
-  --display-font: 'Diet Chorus drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: 0.015em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="chorus"][data-display-case="caps"] { --display-font: 'Diet Chorus caps', 'Inter', sans-serif; }
 :root[data-display="chronicle"] {
-  --display-font: 'Diet Chronicle drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Chronicle standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: 0em;
   --display-100: 19px;
@@ -1050,9 +487,9 @@
   --display-800: 66px;
   --display-900: 74px;
 }
-:root[data-display="chronicle"][data-display-style="italic"] { --display-font: 'Diet Chronicle drawn-italic', 'Inter', sans-serif; }
+:root[data-display="chronicle"][data-display-style="italic"] { --display-font: 'Diet Chronicle standard-italic', 'Inter', sans-serif; }
 :root[data-display="circle"] {
-  --display-font: 'Diet Circle drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Circle standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: -0.005em;
   --display-100: 13px;
@@ -1065,100 +502,8 @@
   --display-800: 45px;
   --display-900: 50px;
 }
-:root[data-display="circuit"] {
-  --display-font: 'Diet Circuit drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.02em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="circuit"][data-display-case="caps"] { --display-font: 'Diet Circuit caps', 'Inter', sans-serif; }
-:root[data-display="circuit"][data-display-style="italic"] { --display-font: 'Diet Circuit drawn-italic', 'Inter', sans-serif; }
-:root[data-display="circuit"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Circuit caps-italic', 'Inter', sans-serif; }
-:root[data-display="citadel"] {
-  --display-font: 'Diet Citadel drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: 0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="citadel"][data-display-case="caps"] { --display-font: 'Diet Citadel caps', 'Inter', sans-serif; }
-:root[data-display="citadel"][data-display-style="italic"] { --display-font: 'Diet Citadel drawn-italic', 'Inter', sans-serif; }
-:root[data-display="citadel"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Citadel caps-italic', 'Inter', sans-serif; }
-:root[data-display="citrus"] {
-  --display-font: 'Diet Citrus drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.055em;
-  --display-100: 18px;
-  --display-200: 21px;
-  --display-300: 25px;
-  --display-400: 32px;
-  --display-500: 39px;
-  --display-600: 47px;
-  --display-700: 54px;
-  --display-800: 61px;
-  --display-900: 68px;
-}
-:root[data-display="coach"] {
-  --display-font: 'Diet Coach drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="coach"][data-display-case="caps"] { --display-font: 'Diet Coach caps', 'Inter', sans-serif; }
-:root[data-display="collegiate-slab"] {
-  --display-font: 'Diet Collegiate Slab drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="collegiate-slab"][data-display-case="caps"] { --display-font: 'Diet Collegiate Slab caps', 'Inter', sans-serif; }
-:root[data-display="commentator"] {
-  --display-font: 'Diet Commentator caps', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
 :root[data-display="cornerstone"] {
-  --display-font: 'Diet Cornerstone drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Cornerstone standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.015em;
   --display-100: 17px;
@@ -1172,119 +517,8 @@
   --display-900: 64px;
 }
 :root[data-display="cornerstone"][data-display-case="caps"] { --display-font: 'Diet Cornerstone caps', 'Inter', sans-serif; }
-:root[data-display="corridor"] {
-  --display-font: 'Diet Corridor drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="corridor"][data-display-case="caps"] { --display-font: 'Diet Corridor caps', 'Inter', sans-serif; }
-:root[data-display="depot"] {
-  --display-font: 'Diet Depot drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.04em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="depot"][data-display-case="caps"] { --display-font: 'Diet Depot caps', 'Inter', sans-serif; }
-:root[data-display="depot"][data-display-style="italic"] { --display-font: 'Diet Depot drawn-italic', 'Inter', sans-serif; }
-:root[data-display="depot"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Depot caps-italic', 'Inter', sans-serif; }
-:root[data-display="diamond"] {
-  --display-font: 'Diet Diamond drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.045em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="diamond"][data-display-case="caps"] { --display-font: 'Diet Diamond caps', 'Inter', sans-serif; }
-:root[data-display="diamond"][data-display-style="italic"] { --display-font: 'Diet Diamond drawn-italic', 'Inter', sans-serif; }
-:root[data-display="diamond"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Diamond caps-italic', 'Inter', sans-serif; }
-:root[data-display="dust"] {
-  --display-font: 'Diet Dust drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.005em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="dust"][data-display-case="caps"] { --display-font: 'Diet Dust caps', 'Inter', sans-serif; }
-:root[data-display="dynamite"] {
-  --display-font: 'Diet Dynamite drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.02em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 34px;
-  --display-500: 42px;
-  --display-600: 49px;
-  --display-700: 57px;
-  --display-800: 64px;
-  --display-900: 72px;
-}
-:root[data-display="dynamite"][data-display-case="caps"] { --display-font: 'Diet Dynamite caps', 'Inter', sans-serif; }
-:root[data-display="dynamo"] {
-  --display-font: 'Diet Dynamo drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="dynamo"][data-display-style="italic"] { --display-font: 'Diet Dynamo drawn-italic', 'Inter', sans-serif; }
-:root[data-display="dynasty"] {
-  --display-font: 'Diet Dynasty drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.01em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="dynasty"][data-display-case="caps"] { --display-font: 'Diet Dynasty caps', 'Inter', sans-serif; }
-:root[data-display="dynasty"][data-display-style="italic"] { --display-font: 'Diet Dynasty drawn-italic', 'Inter', sans-serif; }
-:root[data-display="dynasty"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Dynasty caps-italic', 'Inter', sans-serif; }
 :root[data-display="esteemed"] {
-  --display-font: 'Diet Esteemed drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Esteemed standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: -0.02em;
   --display-100: 20px;
@@ -1297,120 +531,8 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="fastback"] {
-  --display-font: 'Diet Fastback drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="fastback"][data-display-case="caps"] { --display-font: 'Diet Fastback caps', 'Inter', sans-serif; }
-:root[data-display="flag"] {
-  --display-font: 'Diet Flag drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 34px;
-  --display-500: 42px;
-  --display-600: 49px;
-  --display-700: 57px;
-  --display-800: 64px;
-  --display-900: 72px;
-}
-:root[data-display="flag"][data-display-case="caps"] { --display-font: 'Diet Flag caps', 'Inter', sans-serif; }
-:root[data-display="floodlight"] {
-  --display-font: 'Diet Floodlight drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 16px;
-  --display-200: 20px;
-  --display-300: 23px;
-  --display-400: 29px;
-  --display-500: 36px;
-  --display-600: 42px;
-  --display-700: 49px;
-  --display-800: 55px;
-  --display-900: 62px;
-}
-:root[data-display="floodlight"][data-display-case="caps"] { --display-font: 'Diet Floodlight caps', 'Inter', sans-serif; }
-:root[data-display="floodlight"][data-display-style="italic"] { --display-font: 'Diet Floodlight drawn-italic', 'Inter', sans-serif; }
-:root[data-display="floodlight"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Floodlight caps-italic', 'Inter', sans-serif; }
-:root[data-display="flow"] {
-  --display-font: 'Diet Flow drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="forge"] {
-  --display-font: 'Diet Forge drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="forge"][data-display-case="caps"] { --display-font: 'Diet Forge caps', 'Inter', sans-serif; }
-:root[data-display="forge"][data-display-style="italic"] { --display-font: 'Diet Forge drawn-italic', 'Inter', sans-serif; }
-:root[data-display="forge"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Forge caps-italic', 'Inter', sans-serif; }
-:root[data-display="forge-condensed"] {
-  --display-font: 'Diet Forge Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="forge-condensed"][data-display-case="caps"] { --display-font: 'Diet Forge Condensed caps', 'Inter', sans-serif; }
-:root[data-display="forge-condensed"][data-display-style="italic"] { --display-font: 'Diet Forge Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="forge-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Forge Condensed caps-italic', 'Inter', sans-serif; }
-:root[data-display="forge-extra-condensed"] {
-  --display-font: 'Diet Forge Extra Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="forge-extra-condensed"][data-display-case="caps"] { --display-font: 'Diet Forge Extra Condensed caps', 'Inter', sans-serif; }
-:root[data-display="forge-extra-condensed"][data-display-style="italic"] { --display-font: 'Diet Forge Extra Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="forge-extra-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Forge Extra Condensed caps-italic', 'Inter', sans-serif; }
 :root[data-display="founders"] {
-  --display-font: 'Diet Founders drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Founders standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: 0em;
   --display-100: 17px;
@@ -1425,7 +547,7 @@
 }
 :root[data-display="founders"][data-display-case="caps"] { --display-font: 'Diet Founders caps', 'Inter', sans-serif; }
 :root[data-display="foundry"] {
-  --display-font: 'Diet Foundry drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Foundry standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.005em;
   --display-100: 18px;
@@ -1439,199 +561,10 @@
   --display-900: 70px;
 }
 :root[data-display="foundry"][data-display-case="caps"] { --display-font: 'Diet Foundry caps', 'Inter', sans-serif; }
-:root[data-display="foundry"][data-display-style="italic"] { --display-font: 'Diet Foundry drawn-italic', 'Inter', sans-serif; }
+:root[data-display="foundry"][data-display-style="italic"] { --display-font: 'Diet Foundry standard-italic', 'Inter', sans-serif; }
 :root[data-display="foundry"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Foundry caps-italic', 'Inter', sans-serif; }
-:root, :root[data-display="gantry"] {
-  --display-font: 'Diet Gantry drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="gantry"][data-display-case="caps"], :root:not([data-display])[data-display-case="caps"] { --display-font: 'Diet Gantry caps', 'Inter', sans-serif; }
-:root[data-display="gantry-sc"] {
-  --display-font: 'Diet Gantry SC drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="gateway-condensed"] {
-  --display-font: 'Diet Gateway Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.01em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="gateway-condensed"][data-display-case="caps"] { --display-font: 'Diet Gateway Condensed caps', 'Inter', sans-serif; }
-:root[data-display="gateway-semi-expanded"] {
-  --display-font: 'Diet Gateway Semi Expanded drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.005em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="gateway-semi-expanded"][data-display-case="caps"] { --display-font: 'Diet Gateway Semi Expanded caps', 'Inter', sans-serif; }
-:root[data-display="gazette"] {
-  --display-font: 'Diet Gazette drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.015em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="gazette"][data-display-case="caps"] { --display-font: 'Diet Gazette caps', 'Inter', sans-serif; }
-:root[data-display="gazette"][data-display-style="italic"] { --display-font: 'Diet Gazette drawn-italic', 'Inter', sans-serif; }
-:root[data-display="gazette"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Gazette caps-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand"] {
-  --display-font: 'Diet Grandstand drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: -0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="grandstand"][data-display-case="caps"] { --display-font: 'Diet Grandstand caps', 'Inter', sans-serif; }
-:root[data-display="grandstand"][data-display-style="italic"] { --display-font: 'Diet Grandstand drawn-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Grandstand caps-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand-condensed"] {
-  --display-font: 'Diet Grandstand Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="grandstand-condensed"][data-display-case="caps"] { --display-font: 'Diet Grandstand Condensed caps', 'Inter', sans-serif; }
-:root[data-display="grandstand-condensed"][data-display-style="italic"] { --display-font: 'Diet Grandstand Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Grandstand Condensed caps-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand-extra-condensed"] {
-  --display-font: 'Diet Grandstand Extra Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: 0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="grandstand-extra-condensed"][data-display-case="caps"] { --display-font: 'Diet Grandstand Extra Condensed caps', 'Inter', sans-serif; }
-:root[data-display="grandstand-extra-condensed"][data-display-style="italic"] { --display-font: 'Diet Grandstand Extra Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="grandstand-extra-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Grandstand Extra Condensed caps-italic', 'Inter', sans-serif; }
-:root[data-display="gridiron"] {
-  --display-font: 'Diet Gridiron drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.015em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="gridiron"][data-display-case="caps"] { --display-font: 'Diet Gridiron caps', 'Inter', sans-serif; }
-:root[data-display="gridiron"][data-display-style="italic"] { --display-font: 'Diet Gridiron drawn-italic', 'Inter', sans-serif; }
-:root[data-display="gridiron"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Gridiron caps-italic', 'Inter', sans-serif; }
-:root[data-display="gridiron-condensed"] {
-  --display-font: 'Diet Gridiron Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="gridiron-condensed"][data-display-case="caps"] { --display-font: 'Diet Gridiron Condensed caps', 'Inter', sans-serif; }
-:root[data-display="gridiron-semi-condensed"] {
-  --display-font: 'Diet Gridiron Semi Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="gridiron-semi-condensed"][data-display-case="caps"] { --display-font: 'Diet Gridiron Semi Condensed caps', 'Inter', sans-serif; }
-:root[data-display="guard"] {
-  --display-font: 'Diet Guard drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="guard"][data-display-case="caps"] { --display-font: 'Diet Guard caps', 'Inter', sans-serif; }
 :root[data-display="herald"] {
-  --display-font: 'Diet Herald drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Herald standard', 'Inter', sans-serif;
   --display-weight: 800;
   --display-tracking: 0em;
   --display-100: 18px;
@@ -1646,7 +579,7 @@
 }
 :root[data-display="herald"][data-display-case="caps"] { --display-font: 'Diet Herald caps', 'Inter', sans-serif; }
 :root[data-display="heritage"] {
-  --display-font: 'Diet Heritage drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Heritage standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: 0em;
   --display-100: 20px;
@@ -1660,99 +593,10 @@
   --display-900: 76px;
 }
 :root[data-display="heritage"][data-display-case="caps"] { --display-font: 'Diet Heritage caps', 'Inter', sans-serif; }
-:root[data-display="heritage"][data-display-style="italic"] { --display-font: 'Diet Heritage drawn-italic', 'Inter', sans-serif; }
+:root[data-display="heritage"][data-display-style="italic"] { --display-font: 'Diet Heritage standard-italic', 'Inter', sans-serif; }
 :root[data-display="heritage"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Heritage caps-italic', 'Inter', sans-serif; }
-:root[data-display="horsecollar"] {
-  --display-font: 'Diet Horsecollar drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.005em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="horsecollar"][data-display-case="caps"] { --display-font: 'Diet Horsecollar caps', 'Inter', sans-serif; }
-:root[data-display="huddle"] {
-  --display-font: 'Diet Huddle drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.035em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="huddle"][data-display-case="caps"] { --display-font: 'Diet Huddle caps', 'Inter', sans-serif; }
-:root[data-display="human"] {
-  --display-font: 'Diet Human drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="hustle"] {
-  --display-font: 'Diet Hustle drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="hustle"][data-display-case="caps"] { --display-font: 'Diet Hustle caps', 'Inter', sans-serif; }
-:root[data-display="jumbo"] {
-  --display-font: 'Diet Jumbo drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.04em;
-  --display-100: 16px;
-  --display-200: 19px;
-  --display-300: 22px;
-  --display-400: 28px;
-  --display-500: 35px;
-  --display-600: 41px;
-  --display-700: 47px;
-  --display-800: 54px;
-  --display-900: 60px;
-}
-:root[data-display="jumbo"][data-display-case="caps"] { --display-font: 'Diet Jumbo caps', 'Inter', sans-serif; }
-:root[data-display="jumbotron"] {
-  --display-font: 'Diet Jumbotron drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.035em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="jumbotron"][data-display-case="caps"] { --display-font: 'Diet Jumbotron caps', 'Inter', sans-serif; }
-:root[data-display="keystone-sc"] {
-  --display-font: 'Diet Keystone SC drawn', 'Inter', sans-serif;
+:root[data-display="jerky"] {
+  --display-font: 'Diet Jerky standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: -0.02em;
   --display-100: 15px;
@@ -1765,39 +609,9 @@
   --display-800: 50px;
   --display-900: 56px;
 }
-:root[data-display="keystone-sc"][data-display-case="caps"] { --display-font: 'Diet Keystone SC caps', 'Inter', sans-serif; }
-:root[data-display="landmark"] {
-  --display-font: 'Diet Landmark drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="landmark"][data-display-case="caps"] { --display-font: 'Diet Landmark caps', 'Inter', sans-serif; }
-:root[data-display="lantern"] {
-  --display-font: 'Diet Lantern drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="lantern"][data-display-style="italic"] { --display-font: 'Diet Lantern drawn-italic', 'Inter', sans-serif; }
+:root[data-display="jerky"][data-display-case="caps"] { --display-font: 'Diet Jerky caps', 'Inter', sans-serif; }
 :root[data-display="laurel"] {
-  --display-font: 'Diet Laurel drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Laurel standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.015em;
   --display-100: 17px;
@@ -1812,7 +626,7 @@
 }
 :root[data-display="laurel"][data-display-case="caps"] { --display-font: 'Diet Laurel caps', 'Inter', sans-serif; }
 :root[data-display="ledger"] {
-  --display-font: 'Diet Ledger drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Ledger standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.01em;
   --display-100: 20px;
@@ -1826,12 +640,12 @@
   --display-900: 76px;
 }
 :root[data-display="ledger"][data-display-case="caps"] { --display-font: 'Diet Ledger caps', 'Inter', sans-serif; }
-:root[data-display="ledger"][data-display-style="italic"] { --display-font: 'Diet Ledger drawn-italic', 'Inter', sans-serif; }
+:root[data-display="ledger"][data-display-style="italic"] { --display-font: 'Diet Ledger standard-italic', 'Inter', sans-serif; }
 :root[data-display="ledger"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Ledger caps-italic', 'Inter', sans-serif; }
-:root[data-display="legacy"] {
-  --display-font: 'Diet Legacy drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.01em;
+:root[data-display="minivan"] {
+  --display-font: 'Diet Minivan standard', 'Inter', sans-serif;
+  --display-weight: 900;
+  --display-tracking: 0em;
   --display-100: 20px;
   --display-200: 24px;
   --display-300: 28px;
@@ -1842,28 +656,11 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="legacy"][data-display-case="caps"] { --display-font: 'Diet Legacy caps', 'Inter', sans-serif; }
-:root[data-display="legacy"][data-display-style="italic"] { --display-font: 'Diet Legacy drawn-italic', 'Inter', sans-serif; }
-:root[data-display="legacy"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Legacy caps-italic', 'Inter', sans-serif; }
-:root[data-display="lights"] {
-  --display-font: 'Diet Lights drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="lights"][data-display-case="caps"] { --display-font: 'Diet Lights caps', 'Inter', sans-serif; }
-:root[data-display="map"] {
-  --display-font: 'Diet Map drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.01em;
+:root[data-display="minivan"][data-display-case="caps"] { --display-font: 'Diet Minivan caps', 'Inter', sans-serif; }
+:root[data-display="mixtape"] {
+  --display-font: 'Diet Mixtape standard', 'Inter', sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.025em;
   --display-100: 20px;
   --display-200: 24px;
   --display-300: 28px;
@@ -1874,52 +671,11 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="marker"] {
-  --display-font: 'Diet Marker drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="marker"][data-display-case="caps"] { --display-font: 'Diet Marker caps', 'Inter', sans-serif; }
-:root[data-display="marquee"] {
-  --display-font: 'Diet Marquee drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.04em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="marquee"][data-display-case="caps"] { --display-font: 'Diet Marquee caps', 'Inter', sans-serif; }
-:root[data-display="meister"] {
-  --display-font: 'Diet Meister drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
+:root[data-display="mixtape"][data-display-case="caps"] { --display-font: 'Diet Mixtape caps', 'Inter', sans-serif; }
+:root[data-display="mixtape"][data-display-style="italic"] { --display-font: 'Diet Mixtape standard-italic', 'Inter', sans-serif; }
+:root[data-display="mixtape"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Mixtape caps-italic', 'Inter', sans-serif; }
 :root[data-display="mod"] {
-  --display-font: 'Diet Mod drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Mod standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: -0.015em;
   --display-100: 16px;
@@ -1933,68 +689,8 @@
   --display-900: 60px;
 }
 :root[data-display="mod"][data-display-case="caps"] { --display-font: 'Diet Mod caps', 'Inter', sans-serif; }
-:root[data-display="monolith"] {
-  --display-font: 'Diet Monolith drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 18px;
-  --display-200: 21px;
-  --display-300: 25px;
-  --display-400: 32px;
-  --display-500: 39px;
-  --display-600: 47px;
-  --display-700: 54px;
-  --display-800: 61px;
-  --display-900: 68px;
-}
-:root[data-display="montana"] {
-  --display-font: 'Diet Montana drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.02em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="montana"][data-display-case="caps"] { --display-font: 'Diet Montana caps', 'Inter', sans-serif; }
-:root[data-display="montana"][data-display-style="italic"] { --display-font: 'Diet Montana drawn-italic', 'Inter', sans-serif; }
-:root[data-display="montana"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Montana caps-italic', 'Inter', sans-serif; }
-:root[data-display="noise"] {
-  --display-font: 'Diet Noise caps', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.03em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="overspray"] {
-  --display-font: 'Diet Overspray drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="overspray"][data-display-case="caps"] { --display-font: 'Diet Overspray caps', 'Inter', sans-serif; }
 :root[data-display="panorama"] {
-  --display-font: 'Diet Panorama drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Panorama standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: 0.005em;
   --display-100: 18px;
@@ -2008,44 +704,10 @@
   --display-900: 70px;
 }
 :root[data-display="panorama"][data-display-case="caps"] { --display-font: 'Diet Panorama caps', 'Inter', sans-serif; }
-:root[data-display="panorama"][data-display-style="italic"] { --display-font: 'Diet Panorama drawn-italic', 'Inter', sans-serif; }
+:root[data-display="panorama"][data-display-style="italic"] { --display-font: 'Diet Panorama standard-italic', 'Inter', sans-serif; }
 :root[data-display="panorama"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Panorama caps-italic', 'Inter', sans-serif; }
-:root[data-display="pennant"] {
-  --display-font: 'Diet Pennant drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.02em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="pennant"][data-display-case="caps"] { --display-font: 'Diet Pennant caps', 'Inter', sans-serif; }
-:root[data-display="pennant"][data-display-style="italic"] { --display-font: 'Diet Pennant drawn-italic', 'Inter', sans-serif; }
-:root[data-display="pennant"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Pennant caps-italic', 'Inter', sans-serif; }
-:root[data-display="piston"] {
-  --display-font: 'Diet Piston drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.025em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="piston"][data-display-case="caps"] { --display-font: 'Diet Piston caps', 'Inter', sans-serif; }
-:root[data-display="piston"][data-display-style="italic"] { --display-font: 'Diet Piston drawn-italic', 'Inter', sans-serif; }
-:root[data-display="piston"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Piston caps-italic', 'Inter', sans-serif; }
 :root[data-display="placard"] {
-  --display-font: 'Diet Placard drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Placard standard', 'Inter', sans-serif;
   --display-weight: 700;
   --display-tracking: 0em;
   --display-100: 20px;
@@ -2059,25 +721,39 @@
   --display-900: 76px;
 }
 :root[data-display="placard"][data-display-case="caps"] { --display-font: 'Diet Placard caps', 'Inter', sans-serif; }
-:root[data-display="playbill"] {
-  --display-font: 'Diet Playbill drawn', 'Inter', sans-serif;
-  --display-weight: 400;
+:root[data-display="pleats"] {
+  --display-font: 'Diet Pleats standard', 'Inter', sans-serif;
+  --display-weight: 900;
   --display-tracking: -0.01em;
-  --display-100: 17px;
-  --display-200: 20px;
-  --display-300: 24px;
-  --display-400: 30px;
-  --display-500: 37px;
-  --display-600: 44px;
-  --display-700: 51px;
-  --display-800: 57px;
-  --display-900: 64px;
+  --display-100: 18px;
+  --display-200: 22px;
+  --display-300: 26px;
+  --display-400: 33px;
+  --display-500: 41px;
+  --display-600: 48px;
+  --display-700: 55px;
+  --display-800: 63px;
+  --display-900: 70px;
 }
-:root[data-display="playbill"][data-display-case="caps"] { --display-font: 'Diet Playbill caps', 'Inter', sans-serif; }
-:root[data-display="playbill"][data-display-style="italic"] { --display-font: 'Diet Playbill drawn-italic', 'Inter', sans-serif; }
-:root[data-display="playbill"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Playbill caps-italic', 'Inter', sans-serif; }
+:root[data-display="pleats"][data-display-case="caps"] { --display-font: 'Diet Pleats caps', 'Inter', sans-serif; }
+:root[data-display="pleats"][data-display-style="italic"] { --display-font: 'Diet Pleats standard-italic', 'Inter', sans-serif; }
+:root[data-display="pleats"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Pleats caps-italic', 'Inter', sans-serif; }
+:root[data-display="pocket-pet"] {
+  --display-font: 'Diet Pocket Pet standard', 'Inter', sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.04em;
+  --display-100: 20px;
+  --display-200: 24px;
+  --display-300: 28px;
+  --display-400: 36px;
+  --display-500: 44px;
+  --display-600: 52px;
+  --display-700: 60px;
+  --display-800: 68px;
+  --display-900: 76px;
+}
 :root[data-display="precinct"] {
-  --display-font: 'Diet Precinct drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Precinct standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.015em;
   --display-100: 19px;
@@ -2091,25 +767,24 @@
   --display-900: 72px;
 }
 :root[data-display="precinct"][data-display-case="caps"] { --display-font: 'Diet Precinct caps', 'Inter', sans-serif; }
-:root[data-display="precinct"][data-display-style="italic"] { --display-font: 'Diet Precinct drawn-italic', 'Inter', sans-serif; }
+:root[data-display="precinct"][data-display-style="italic"] { --display-font: 'Diet Precinct standard-italic', 'Inter', sans-serif; }
 :root[data-display="precinct"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Precinct caps-italic', 'Inter', sans-serif; }
-:root[data-display="pylon"] {
-  --display-font: 'Diet Pylon drawn', 'Inter', sans-serif;
+:root[data-display="protein"] {
+  --display-font: 'Diet Protein standard', 'Inter', sans-serif;
   --display-weight: 400;
-  --display-tracking: 0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
+  --display-tracking: 0.011em;
+  --display-100: 17px;
+  --display-200: 21px;
+  --display-300: 24px;
+  --display-400: 31px;
+  --display-500: 38px;
+  --display-600: 45px;
+  --display-700: 52px;
+  --display-800: 59px;
+  --display-900: 66px;
 }
-:root[data-display="pylon"][data-display-case="caps"] { --display-font: 'Diet Pylon caps', 'Inter', sans-serif; }
 :root[data-display="quarry"] {
-  --display-font: 'Diet Quarry drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Quarry standard', 'Inter', sans-serif;
   --display-weight: 700;
   --display-tracking: -0.02em;
   --display-100: 19px;
@@ -2123,22 +798,8 @@
   --display-900: 72px;
 }
 :root[data-display="quarry"][data-display-case="caps"] { --display-font: 'Diet Quarry caps', 'Inter', sans-serif; }
-:root[data-display="rampart"] {
-  --display-font: 'Diet Rampart drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 13px;
-  --display-200: 16px;
-  --display-300: 18px;
-  --display-400: 24px;
-  --display-500: 29px;
-  --display-600: 34px;
-  --display-700: 39px;
-  --display-800: 45px;
-  --display-900: 50px;
-}
 :root[data-display="record"] {
-  --display-font: 'Diet Record drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Record standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.002em;
   --display-100: 19px;
@@ -2152,72 +813,10 @@
   --display-900: 74px;
 }
 :root[data-display="record"][data-display-case="caps"] { --display-font: 'Diet Record caps', 'Inter', sans-serif; }
-:root[data-display="record"][data-display-style="italic"] { --display-font: 'Diet Record drawn-italic', 'Inter', sans-serif; }
+:root[data-display="record"][data-display-style="italic"] { --display-font: 'Diet Record standard-italic', 'Inter', sans-serif; }
 :root[data-display="record"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Record caps-italic', 'Inter', sans-serif; }
-:root[data-display="redshirt"] {
-  --display-font: 'Diet Redshirt drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.011em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="redshirt"][data-display-case="caps"] { --display-font: 'Diet Redshirt caps', 'Inter', sans-serif; }
-:root[data-display="redshirt"][data-display-style="italic"] { --display-font: 'Diet Redshirt drawn-italic', 'Inter', sans-serif; }
-:root[data-display="redshirt"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Redshirt caps-italic', 'Inter', sans-serif; }
-:root[data-display="regent-sc"] {
-  --display-font: 'Diet Regent SC drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: -0.025em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="regent-sc"][data-display-case="caps"] { --display-font: 'Diet Regent SC caps', 'Inter', sans-serif; }
-:root[data-display="register"] {
-  --display-font: 'Diet Register drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="register"][data-display-case="caps"] { --display-font: 'Diet Register caps', 'Inter', sans-serif; }
-:root[data-display="relay"] {
-  --display-font: 'Diet Relay drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="relay"][data-display-case="caps"] { --display-font: 'Diet Relay caps', 'Inter', sans-serif; }
 :root[data-display="riff"] {
-  --display-font: 'Diet Riff drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Riff standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.005em;
   --display-100: 19px;
@@ -2231,12 +830,12 @@
   --display-900: 72px;
 }
 :root[data-display="riff"][data-display-case="caps"] { --display-font: 'Diet Riff caps', 'Inter', sans-serif; }
-:root[data-display="riff"][data-display-style="italic"] { --display-font: 'Diet Riff drawn-italic', 'Inter', sans-serif; }
+:root[data-display="riff"][data-display-style="italic"] { --display-font: 'Diet Riff standard-italic', 'Inter', sans-serif; }
 :root[data-display="riff"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Riff caps-italic', 'Inter', sans-serif; }
-:root[data-display="rookie"] {
-  --display-font: 'Diet Rookie drawn', 'Inter', sans-serif;
+:root[data-display="scrunchie"] {
+  --display-font: 'Diet Scrunchie standard', 'Inter', sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.04em;
+  --display-tracking: 0.015em;
   --display-100: 20px;
   --display-200: 24px;
   --display-300: 28px;
@@ -2247,10 +846,11 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="roundhouse"] {
-  --display-font: 'Diet Roundhouse drawn', 'Inter', sans-serif;
-  --display-weight: 1000;
-  --display-tracking: 0em;
+:root[data-display="scrunchie"][data-display-case="caps"] { --display-font: 'Diet Scrunchie caps', 'Inter', sans-serif; }
+:root[data-display="shoulder-pad"] {
+  --display-font: 'Diet Shoulder Pad standard', 'Inter', sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.005em;
   --display-100: 18px;
   --display-200: 22px;
   --display-300: 26px;
@@ -2261,69 +861,9 @@
   --display-800: 63px;
   --display-900: 70px;
 }
-:root[data-display="roundhouse"][data-display-case="caps"] { --display-font: 'Diet Roundhouse caps', 'Inter', sans-serif; }
-:root[data-display="roundhouse"][data-display-style="italic"] { --display-font: 'Diet Roundhouse drawn-italic', 'Inter', sans-serif; }
-:root[data-display="roundhouse"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Roundhouse caps-italic', 'Inter', sans-serif; }
-:root[data-display="score"] {
-  --display-font: 'Diet Score drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="score"][data-display-case="caps"] { --display-font: 'Diet Score caps', 'Inter', sans-serif; }
-:root[data-display="scoreline"] {
-  --display-font: 'Diet Scoreline drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.01em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="scoreline"][data-display-case="caps"] { --display-font: 'Diet Scoreline caps', 'Inter', sans-serif; }
-:root[data-display="scribe"] {
-  --display-font: 'Diet Scribe drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="signbrush"] {
-  --display-font: 'Diet Signbrush caps', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
+:root[data-display="shoulder-pad"][data-display-case="caps"] { --display-font: 'Diet Shoulder Pad caps', 'Inter', sans-serif; }
 :root[data-display="skyline"] {
-  --display-font: 'Diet Skyline drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Skyline standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.01em;
   --display-100: 16px;
@@ -2337,56 +877,10 @@
   --display-900: 60px;
 }
 :root[data-display="skyline"][data-display-case="caps"] { --display-font: 'Diet Skyline caps', 'Inter', sans-serif; }
-:root[data-display="skyline"][data-display-style="italic"] { --display-font: 'Diet Skyline drawn-italic', 'Inter', sans-serif; }
+:root[data-display="skyline"][data-display-style="italic"] { --display-font: 'Diet Skyline standard-italic', 'Inter', sans-serif; }
 :root[data-display="skyline"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Skyline caps-italic', 'Inter', sans-serif; }
-:root[data-display="spire"] {
-  --display-font: 'Diet Spire drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: 0em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="spire"][data-display-case="caps"] { --display-font: 'Diet Spire caps', 'Inter', sans-serif; }
-:root[data-display="sprint"] {
-  --display-font: 'Diet Sprint drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.03em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="sprint"][data-display-case="caps"] { --display-font: 'Diet Sprint caps', 'Inter', sans-serif; }
-:root[data-display="sprint"][data-display-style="italic"] { --display-font: 'Diet Sprint drawn-italic', 'Inter', sans-serif; }
-:root[data-display="sprint"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Sprint caps-italic', 'Inter', sans-serif; }
-:root[data-display="stanchion"] {
-  --display-font: 'Diet Stanchion drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.03em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="standard"] {
-  --display-font: 'Diet Standard drawn', 'Inter', sans-serif;
+:root[data-display="slim-shake"] {
+  --display-font: 'Diet Slim Shake standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.02em;
   --display-100: 20px;
@@ -2399,11 +893,11 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="standard"][data-display-case="caps"] { --display-font: 'Diet Standard caps', 'Inter', sans-serif; }
-:root[data-display="standard"][data-display-style="italic"] { --display-font: 'Diet Standard drawn-italic', 'Inter', sans-serif; }
-:root[data-display="standard"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Standard caps-italic', 'Inter', sans-serif; }
+:root[data-display="slim-shake"][data-display-case="caps"] { --display-font: 'Diet Slim Shake caps', 'Inter', sans-serif; }
+:root[data-display="slim-shake"][data-display-style="italic"] { --display-font: 'Diet Slim Shake standard-italic', 'Inter', sans-serif; }
+:root[data-display="slim-shake"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Slim Shake caps-italic', 'Inter', sans-serif; }
 :root[data-display="steward"] {
-  --display-font: 'Diet Steward drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Steward standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.005em;
   --display-100: 19px;
@@ -2417,11 +911,11 @@
   --display-900: 74px;
 }
 :root[data-display="steward"][data-display-case="caps"] { --display-font: 'Diet Steward caps', 'Inter', sans-serif; }
-:root[data-display="steward"][data-display-style="italic"] { --display-font: 'Diet Steward drawn-italic', 'Inter', sans-serif; }
+:root[data-display="steward"][data-display-style="italic"] { --display-font: 'Diet Steward standard-italic', 'Inter', sans-serif; }
 :root[data-display="steward"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Steward caps-italic', 'Inter', sans-serif; }
-:root[data-display="strike"] {
-  --display-font: 'Diet Strike drawn', 'Inter', sans-serif;
-  --display-weight: 400;
+:root[data-display="surge"] {
+  --display-font: 'Diet Surge caps', 'Inter', sans-serif;
+  --display-weight: 900;
   --display-tracking: 0em;
   --display-100: 20px;
   --display-200: 24px;
@@ -2433,68 +927,8 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="strike"][data-display-case="caps"] { --display-font: 'Diet Strike caps', 'Inter', sans-serif; }
-:root[data-display="super"] {
-  --display-font: 'Diet Super drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.02em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="tally"] {
-  --display-font: 'Diet Tally drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="tally"][data-display-case="caps"] { --display-font: 'Diet Tally caps', 'Inter', sans-serif; }
-:root[data-display="telemetry"] {
-  --display-font: 'Diet Telemetry drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.015em;
-  --display-100: 17px;
-  --display-200: 20px;
-  --display-300: 24px;
-  --display-400: 30px;
-  --display-500: 37px;
-  --display-600: 44px;
-  --display-700: 51px;
-  --display-800: 57px;
-  --display-900: 64px;
-}
-:root[data-display="telemetry"][data-display-case="caps"] { --display-font: 'Diet Telemetry caps', 'Inter', sans-serif; }
-:root[data-display="ticker"] {
-  --display-font: 'Diet Ticker drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.035em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="ticker"][data-display-case="caps"] { --display-font: 'Diet Ticker caps', 'Inter', sans-serif; }
 :root[data-display="torque"] {
-  --display-font: 'Diet Torque drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Torque standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.005em;
   --display-100: 17px;
@@ -2508,181 +942,27 @@
   --display-900: 66px;
 }
 :root[data-display="torque"][data-display-case="caps"] { --display-font: 'Diet Torque caps', 'Inter', sans-serif; }
-:root[data-display="torque"][data-display-style="italic"] { --display-font: 'Diet Torque drawn-italic', 'Inter', sans-serif; }
+:root[data-display="torque"][data-display-style="italic"] { --display-font: 'Diet Torque standard-italic', 'Inter', sans-serif; }
 :root[data-display="torque"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Torque caps-italic', 'Inter', sans-serif; }
 :root[data-display="transit"] {
-  --display-font: 'Diet Transit drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Transit standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.005em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
+  --display-100: 20px;
+  --display-200: 24px;
+  --display-300: 28px;
+  --display-400: 36px;
+  --display-500: 44px;
+  --display-600: 52px;
+  --display-700: 60px;
+  --display-800: 68px;
+  --display-900: 76px;
 }
 :root[data-display="transit"][data-display-case="caps"] { --display-font: 'Diet Transit caps', 'Inter', sans-serif; }
-:root[data-display="transit"][data-display-style="italic"] { --display-font: 'Diet Transit drawn-italic', 'Inter', sans-serif; }
+:root[data-display="transit"][data-display-style="italic"] { --display-font: 'Diet Transit standard-italic', 'Inter', sans-serif; }
 :root[data-display="transit"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Transit caps-italic', 'Inter', sans-serif; }
-:root[data-display="transit-condensed"] {
-  --display-font: 'Diet Transit Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="transit-condensed"][data-display-case="caps"] { --display-font: 'Diet Transit Condensed caps', 'Inter', sans-serif; }
-:root[data-display="transit-condensed"][data-display-style="italic"] { --display-font: 'Diet Transit Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="transit-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Transit Condensed caps-italic', 'Inter', sans-serif; }
-:root[data-display="transit-semi-condensed"] {
-  --display-font: 'Diet Transit Semi Condensed drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="transit-semi-condensed"][data-display-case="caps"] { --display-font: 'Diet Transit Semi Condensed caps', 'Inter', sans-serif; }
-:root[data-display="transit-semi-condensed"][data-display-style="italic"] { --display-font: 'Diet Transit Semi Condensed drawn-italic', 'Inter', sans-serif; }
-:root[data-display="transit-semi-condensed"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Transit Semi Condensed caps-italic', 'Inter', sans-serif; }
-:root[data-display="trestle"] {
-  --display-font: 'Diet Trestle drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: 0em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="trestle"][data-display-case="caps"] { --display-font: 'Diet Trestle caps', 'Inter', sans-serif; }
-:root[data-display="triple"] {
-  --display-font: 'Diet Triple caps', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.015em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="trophy"] {
-  --display-font: 'Diet Trophy drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0em;
-  --display-100: 15px;
-  --display-200: 18px;
-  --display-300: 21px;
-  --display-400: 27px;
-  --display-500: 34px;
-  --display-600: 40px;
-  --display-700: 46px;
-  --display-800: 52px;
-  --display-900: 58px;
-}
-:root[data-display="trophy"][data-display-case="caps"] { --display-font: 'Diet Trophy caps', 'Inter', sans-serif; }
-:root[data-display="tunnel"] {
-  --display-font: 'Diet Tunnel drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.005em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 34px;
-  --display-500: 42px;
-  --display-600: 49px;
-  --display-700: 57px;
-  --display-800: 64px;
-  --display-900: 72px;
-}
-:root[data-display="tunnel"][data-display-case="caps"] { --display-font: 'Diet Tunnel caps', 'Inter', sans-serif; }
-:root[data-display="tunnel"][data-display-style="italic"] { --display-font: 'Diet Tunnel drawn-italic', 'Inter', sans-serif; }
-:root[data-display="tunnel"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Tunnel caps-italic', 'Inter', sans-serif; }
-:root[data-display="turf"] {
-  --display-font: 'Diet Turf drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.05em;
-  --display-100: 18px;
-  --display-200: 21px;
-  --display-300: 25px;
-  --display-400: 32px;
-  --display-500: 39px;
-  --display-600: 47px;
-  --display-700: 54px;
-  --display-800: 61px;
-  --display-900: 68px;
-}
-:root[data-display="turf"][data-display-case="caps"] { --display-font: 'Diet Turf caps', 'Inter', sans-serif; }
-:root[data-display="turnstile"] {
-  --display-font: 'Diet Turnstile drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0.04em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="varsity"] {
-  --display-font: 'Diet Varsity caps', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.025em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="varsity"][data-display-style="italic"] { --display-font: 'Diet Varsity caps-italic', 'Inter', sans-serif; }
-:root[data-display="varsity-sc"] {
-  --display-font: 'Diet Varsity SC caps', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="varsity-sc"][data-display-style="italic"] { --display-font: 'Diet Varsity SC caps-italic', 'Inter', sans-serif; }
 :root[data-display="vector"] {
-  --display-font: 'Diet Vector drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Vector standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.01em;
   --display-100: 19px;
@@ -2696,70 +976,24 @@
   --display-900: 74px;
 }
 :root[data-display="vector"][data-display-case="caps"] { --display-font: 'Diet Vector caps', 'Inter', sans-serif; }
-:root[data-display="vector"][data-display-style="italic"] { --display-font: 'Diet Vector drawn-italic', 'Inter', sans-serif; }
+:root[data-display="vector"][data-display-style="italic"] { --display-font: 'Diet Vector standard-italic', 'Inter', sans-serif; }
 :root[data-display="vector"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Vector caps-italic', 'Inter', sans-serif; }
-:root[data-display="voltage"] {
-  --display-font: 'Diet Voltage drawn', 'Inter', sans-serif;
-  --display-weight: 900;
-  --display-tracking: -0.015em;
-  --display-100: 19px;
-  --display-200: 23px;
-  --display-300: 27px;
-  --display-400: 35px;
-  --display-500: 43px;
-  --display-600: 51px;
-  --display-700: 58px;
-  --display-800: 66px;
-  --display-900: 74px;
-}
-:root[data-display="voltage"][data-display-case="caps"] { --display-font: 'Diet Voltage caps', 'Inter', sans-serif; }
-:root[data-display="voltage"][data-display-style="italic"] { --display-font: 'Diet Voltage drawn-italic', 'Inter', sans-serif; }
-:root[data-display="voltage"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Voltage caps-italic', 'Inter', sans-serif; }
-:root[data-display="weightshift"] {
-  --display-font: 'Diet Weightshift drawn', 'Inter', sans-serif;
+:root[data-display="windbreaker"] {
+  --display-font: 'Diet Windbreaker standard', 'Inter', sans-serif;
   --display-weight: 400;
-  --display-tracking: 0.011em;
-  --display-100: 17px;
-  --display-200: 21px;
-  --display-300: 24px;
-  --display-400: 31px;
-  --display-500: 38px;
-  --display-600: 45px;
-  --display-700: 52px;
-  --display-800: 59px;
-  --display-900: 66px;
-}
-:root[data-display="wideout"] {
-  --display-font: 'Diet Wideout drawn', 'Inter', sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.025em;
-  --display-100: 18px;
-  --display-200: 22px;
-  --display-300: 26px;
-  --display-400: 33px;
-  --display-500: 41px;
-  --display-600: 48px;
-  --display-700: 55px;
-  --display-800: 63px;
-  --display-900: 70px;
-}
-:root[data-display="wideout"][data-display-case="caps"] { --display-font: 'Diet Wideout caps', 'Inter', sans-serif; }
-:root[data-display="woah"] {
-  --display-font: 'Diet Woah drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.045em;
-  --display-100: 18px;
-  --display-200: 21px;
-  --display-300: 25px;
-  --display-400: 32px;
-  --display-500: 39px;
-  --display-600: 47px;
-  --display-700: 54px;
-  --display-800: 61px;
-  --display-900: 68px;
+  --display-tracking: 0.03em;
+  --display-100: 20px;
+  --display-200: 24px;
+  --display-300: 28px;
+  --display-400: 36px;
+  --display-500: 44px;
+  --display-600: 52px;
+  --display-700: 60px;
+  --display-800: 68px;
+  --display-900: 76px;
 }
 :root[data-display="woolie"] {
-  --display-font: 'Diet Woolie drawn', 'Inter', sans-serif;
+  --display-font: 'Diet Woolie standard', 'Inter', sans-serif;
   --display-weight: 400;
   --display-tracking: -0.05em;
   --display-100: 17px;
@@ -2772,38 +1006,6 @@
   --display-800: 59px;
   --display-900: 66px;
 }
-:root[data-display="wrap"] {
-  --display-font: 'Diet Wrap drawn', 'Inter', sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.001em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="wrap"][data-display-case="caps"] { --display-font: 'Diet Wrap caps', 'Inter', sans-serif; }
-:root[data-display="yearbook"] {
-  --display-font: 'Diet Yearbook drawn', 'Inter', sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.005em;
-  --display-100: 20px;
-  --display-200: 24px;
-  --display-300: 28px;
-  --display-400: 36px;
-  --display-500: 44px;
-  --display-600: 52px;
-  --display-700: 60px;
-  --display-800: 68px;
-  --display-900: 76px;
-}
-:root[data-display="yearbook"][data-display-case="caps"] { --display-font: 'Diet Yearbook caps', 'Inter', sans-serif; }
-:root[data-display="yearbook"][data-display-style="italic"] { --display-font: 'Diet Yearbook drawn-italic', 'Inter', sans-serif; }
-:root[data-display="yearbook"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Yearbook caps-italic', 'Inter', sans-serif; }
 
 html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
 body { margin: 0; }
@@ -2857,7 +1059,7 @@ input, select, textarea, button { accent-color: var(--accent); }
 .row > .text { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 1 0; min-width: 0; }
 .card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }
 .card.divided > * + * { border-top: 1px solid var(--line); }
-.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--wash); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: -0.02em; width: 100%; outline: none; appearance: none; }
+.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: -0.02em; width: 100%; outline: none; appearance: none; }
 .field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }
 .segmented { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); gap: var(--space-2); }
 .segmented > * { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text-muted); border-radius: var(--radius-control); font: 600 14px/1 var(--ui-font); letter-spacing: -0.02em; cursor: pointer; padding: 0 var(--space-12); }
