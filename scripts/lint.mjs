@@ -74,7 +74,7 @@ for (const file of process.argv.slice(2)) {
   }
 
   // W10/W11: a paragraph straight after a heading or a title/display element.
-  for (const m of src.matchAll(/<\/h[1-6]>\s*<p\b|class="[^"]*\b(title|display)\d+[^"]*"[^>]*>[^<]*<\/\w+>\s*<p\b/gi)) add(m.index, 'W11', 'paragraph under a heading (tagline or intro)');
+  for (const m of src.matchAll(/<\/h[1-6]>\s*<p\b|class="[^"]*\b(title|display)\d+[^"]*"[^>]*>[^<]*<\/\w+>\s*<p\b/gi)) warn(m.index, 'W10', 'line under a heading: keep only if it is a fact the heading lacks');
 
   // visible text
   const text = src.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');

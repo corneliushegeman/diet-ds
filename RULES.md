@@ -137,8 +137,8 @@ Never:
 
 | Id | Never |
 |---|---|
-| W10 | A tagline or summary under a title. The title stands alone. |
-| W11 | An intro paragraph under a section heading. |
+| W10 | A line under a title that talks at the reader or describes the thing ("A design system written for agents"). A line under a title is fine when it is a fact the title lacks: "The Knot" over "Wedding budget tool", a date, a count, a status. |
+| W11 | An intro paragraph under a section heading. A heading over its content needs nothing between them. |
 | W12 | Text about the page itself: "Below", "Here you can", "This section shows", "Try it", "Learn more". |
 | W13 | Lists of three for rhythm: "fast, simple and powerful", "one X, two Y, and a Z". |
 | W14 | Praise words: simple, powerful, seamless, beautiful, clean, effortless, intuitive, robust. |
