@@ -129,6 +129,9 @@ w(`.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width:
 w(`.switch:checked { background: var(--accent); } .switch:checked::after { transform: translateX(20px); background: var(--on-accent); }`);
 w(`.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--space-8); border-radius: var(--radius-field); background: var(--wash); font: ${t.type.ui.weights.bold} 12px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; color: var(--text); }`);
 w(`.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }`);
+w(`.tile { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none; }`);
+w(`.tile > .media { aspect-ratio: 4 / 3; background: var(--wash); display: flex; align-items: center; justify-content: center; } .tile > .media > img { width: 100%; height: 100%; object-fit: cover; display: block; }`);
+w(`.tile > .text { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); }`);
 w(`.holder { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--wash); color: var(--text); }`);
 w(`.holder.square { border-radius: var(--radius-field); } .holder > .icon { font-size: 20px; }`);
 for (const v of t.size.holder.sizes) w(`.holder${v} { width: ${v}px; height: ${v}px; } .holder${v} > .icon { font-size: ${v / 2}px; }`);
@@ -137,6 +140,7 @@ w('');
 // Layout: one class per Diet Layout property, so a document and its HTML say the same thing.
 w(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
 w(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
+w(`.v > *, .h > * { flex-shrink: 0; }`);
 w(`.wrap { flex-wrap: wrap; } .fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
 w(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
 w(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
@@ -147,6 +151,7 @@ for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); 
 for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent']) w(`.bg-${c} { background: var(--${c}); }`);
 for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
 w(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
+w(`.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }`);
 w(`.fill-h { align-self: stretch; } .r-full { border-radius: 999px; }`);
 for (const v of t.space) w(`.pt-${v} { padding-top: ${v}px; } .pr-${v} { padding-right: ${v}px; } .pb-${v} { padding-bottom: ${v}px; } .pl-${v} { padding-left: ${v}px; }`);
 const places = { 'top-left': ['start', 'start'], top: ['center', 'start'], 'top-right': ['end', 'start'], left: ['start', 'center'], center: ['center', 'center'], right: ['end', 'center'], 'bottom-left': ['start', 'end'], bottom: ['center', 'end'], 'bottom-right': ['end', 'end'], fill: ['stretch', 'stretch'] };

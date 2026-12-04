@@ -73,6 +73,8 @@ SwiftUI stacks.
 | L5 | Things in a set (a grid, a list) have the same parts. If one has a price, all do. |
 | L6 | Rows never stretch taller than their content to match a neighbour. |
 | L7 | Width comes from the container: `fill`, or a content width token. Never a fixed phone width on the web. |
+| L8 | Choose the layout by what the content is for. Things to browse and pick from (nearby items, products, photos, places) go in a `grid` of `tile`s. Things to manage, scan or act on in order (what you borrowed, settings, messages) go in `row`s. A screen made only of stacked row cards is wrong when any of it is for browsing. |
+| L9 | Vary the shape of a screen's sections: no more than two sections in a row with the same layout. |
 
 ## 6. Shapes you have learned and must not use
 
@@ -110,6 +112,7 @@ you can edit like any other. In HTML it is one class on the outer element.
 | An action | `button`: `primary` (one per region), `secondary`, `tertiary`; sizes `s` `m` `l` |
 | A line in a list | `row`: leading (icon or image) · text pair · trailing (value, chevron, switch) |
 | A group of rows or content | `card` with `row`s divided by `line`, or spaced by gap 8 |
+| Things to browse | `grid` (2–4 columns) of `tile`s: a media area (image, or an icon on `wash`) over a text pair |
 | Text entry | `field` |
 | One of a few options | `segmented` |
 | On/off | `switch` |
