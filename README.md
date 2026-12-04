@@ -1,0 +1,26 @@
+# Diet DS
+
+A small design system written for agents first. One token file, a short list of
+rules that can each be checked, and nothing to choose between where one answer
+will do.
+
+Early. Names will change; pin a commit.
+
+```html
+<html data-mode="light" data-display="gantry" data-radius="soft" data-icon-family="rounded">
+<link rel="stylesheet" href="dist/diet.css">
+```
+
+| Setting | On `<html>` | Values |
+|---|---|---|
+| Mode | `data-mode` | `light` `dark` |
+| Display face | `data-display` | any key in `fonts/display/catalog.json` |
+| Corners | `data-radius` | `square` `tight` `soft` `round` |
+| Icons | `data-icon-family`, `--icon-weight`, `--icon-fill`, `--icon-grade` | `rounded` `outlined` `sharp`, 100–700, 0/1, -25/0/200 |
+
+- `tokens/diet.tokens.json`: every value. Everything else is generated from it.
+- `scripts/build.mjs`: writes `dist/diet.css` (`node scripts/build.mjs`).
+- `specimen/`: every token, live, with the settings as controls.
+
+Fonts: Inter, 145 display faces (from [Crnl](https://github.com/crnl-ui/crnl)) and
+Material Symbols. All OFL or Apache 2.0; licences in `fonts/licenses/`. Code: MIT.
