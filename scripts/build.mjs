@@ -63,7 +63,8 @@ w('');
 // Base
 w(`html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }`);
 w(`body { margin: 0; }`);
-w(`* { box-sizing: border-box; }\n`);
+w(`* { box-sizing: border-box; }`);
+w(`input, select, textarea, button { accent-color: var(--accent); }\n`);
 
 // Text styles
 w(`/* Text: one class per style. Add .para for text that wraps. */`);
@@ -83,6 +84,46 @@ w(`.icon { font-family: var(--icon-font); font-weight: normal; font-style: norma
 w(`  font-variation-settings: 'FILL' var(--icon-fill), 'wght' var(--icon-weight), 'GRAD' var(--icon-grade), 'opsz' 24; font-size: var(--icon-24); width: 1em; height: 1em; overflow: hidden; }`);
 for (const v of t.size.icon) w(`.icon${v} { font-size: ${v}px; font-variation-settings: 'FILL' var(--icon-fill), 'wght' var(--icon-weight), 'GRAD' var(--icon-grade), 'opsz' ${Math.min(48, Math.max(20, v))}; }`);
 w(`.icon.on, [aria-selected="true"] > .icon, [aria-pressed="true"] > .icon { --icon-fill: 1; }\n`);
+
+// Layout: one class per Diet Layout property, so a document and its HTML say the same thing.
+w(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
+w(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
+w(`.wrap { flex-wrap: wrap; } .fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
+w(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
+w(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
+for (const v of t.space) {
+  w(`.gap-${v} { gap: ${v}px; } .p-${v} { padding: ${v}px; } .px-${v} { padding-left: ${v}px; padding-right: ${v}px; } .py-${v} { padding-top: ${v}px; padding-bottom: ${v}px; }`);
+}
+for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); }`);
+for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent']) w(`.bg-${c} { background: var(--${c}); }`);
+for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
+w(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
+for (const v of t.layout.content) w(`.content-${v} { width: 100%; max-width: ${v}px; margin-inline: auto; }`);
+w('');
+
+// Patterns: recipes of the above, one class on the outer element.
+w(`/* Patterns. RULES §7. */`);
+w(`.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--control-m); padding: 0 var(--space-24); border-radius: var(--radius-control); border: 0; font: ${t.type.ui.weights.bold} 14px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; cursor: pointer; transition: transform 90ms cubic-bezier(0.4,0,0.2,1); white-space: nowrap; }`);
+w(`.button.s { height: var(--control-s); padding: 0 var(--space-16); } .button.l { height: var(--control-l); padding: 0 var(--space-32); font-size: 16px; }`);
+w(`.button.primary { background: var(--accent); color: var(--on-accent); } .button.secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); } .button.tertiary { background: transparent; color: var(--text); padding: 0 var(--space-8); }`);
+w(`.button:active { transform: scale(var(--press-m)); } .button.s:active { transform: scale(var(--press-s)); } .button:disabled { opacity: var(--opacity-disabled); cursor: default; transform: none; }`);
+w(`.button .icon { font-size: 20px; }`);
+w(`.row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); min-height: var(--touch); color: inherit; text-decoration: none; }`);
+w(`.row > .text { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 1 0; min-width: 0; }`);
+w(`.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }`);
+w(`.card.divided > * + * { border-top: 1px solid var(--line); }`);
+w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--wash); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; width: 100%; outline: none; appearance: none; }`);
+w(`.field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); }`);
+w(`.segmented { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); gap: var(--space-2); }`);
+w(`.segmented > * { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text-muted); border-radius: var(--radius-control); font: ${t.type.ui.weights.bold} 14px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; cursor: pointer; padding: 0 var(--space-12); }`);
+w(`.segmented > [aria-pressed="true"], .segmented > [aria-selected="true"] { background: var(--raised); color: var(--text); }`);
+w(`[data-mode="dark"] .segmented > [aria-pressed="true"], [data-mode="dark"] .segmented > [aria-selected="true"] { background: var(--wash-strong); }`);
+w(`.switch { appearance: none; width: 52px; height: 32px; border-radius: 999px; background: var(--wash-strong); position: relative; cursor: pointer; flex: none; margin: 0; transition: background 120ms; }`);
+w(`.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); transition: transform 160ms cubic-bezier(0.2,0,0,1); }`);
+w(`.switch:checked { background: var(--accent); } .switch:checked::after { transform: translateX(20px); background: var(--on-accent); }`);
+w(`.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--space-8); border-radius: var(--radius-field); background: var(--wash); font: ${t.type.ui.weights.bold} 12px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; color: var(--text); }`);
+w(`.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }`);
+w('');
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/diet.css'), out.join('\n') + '\n');

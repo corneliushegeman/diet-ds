@@ -5,102 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diet DS specimen</title>
 <link rel="stylesheet" href="../dist/diet.css">
-<style>
-/* Specimen layout only. Tokens only, no literals. */
-.page { display: flex; min-height: 100vh; }
-.side { width: 280px; flex: none; background: var(--surface); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-20); position: sticky; top: 0; height: 100vh; overflow: auto; }
-.main { flex: 1; padding: var(--space-48); display: flex; flex-direction: column; gap: var(--space-64); }
-.v { display: flex; flex-direction: column; }
-.h { display: flex; flex-direction: row; align-items: center; }
-.g4 { gap: var(--space-4); } .g8 { gap: var(--space-8); } .g12 { gap: var(--space-12); } .g16 { gap: var(--space-16); } .g24 { gap: var(--space-24); } .g32 { gap: var(--space-32); }
-.wrap { flex-wrap: wrap; }
-.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--wash); border: 0; padding: 0 var(--space-12); color: var(--text); width: 100%; appearance: none; }
-.seg { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); }
-.seg button { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text); border-radius: var(--radius-control); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--raised); }
-.btn { height: var(--control-m); padding: 0 var(--space-24); border-radius: var(--radius-control); border: 0; display: inline-flex; align-items: center; gap: var(--space-8); cursor: pointer; }
-.btn.s { height: var(--control-s); padding: 0 var(--space-16); }
-.btn.l { height: var(--control-l); padding: 0 var(--space-32); }
-.btn.primary { background: var(--accent); color: var(--on-accent); }
-.btn.secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-.btn.tertiary { background: transparent; color: var(--text); padding: 0 var(--space-8); }
-.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; }
-.card > * + * { border-top: 1px solid var(--line); }
-.pad16 { padding: var(--space-16); } .pad20 { padding: var(--space-20); }
-.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); padding: var(--space-24); }
-.sw { width: 96px; height: 64px; border-radius: var(--radius-field); padding: var(--space-8); display: flex; align-items: flex-end; }
-.tag { height: 24px; padding: 0 var(--space-8); border-radius: var(--radius-field); background: var(--wash); display: inline-flex; align-items: center; }
-.row { padding: var(--space-12) var(--space-16); }
-.grow { flex: 1; min-width: 0; }
-input[type=range] { width: 100%; accent-color: var(--accent); }
-</style>
 </head>
 <body>
-<div class="page">
-  <aside class="side">
+<div class="h start" style="min-height:100vh">
+  <aside class="v gap-20 p-24 bg-surface hug" style="width:280px;position:sticky;top:0;height:100vh;overflow:auto">
     <div class="title20">Diet DS</div>
-    <label class="v g8"><span class="ui14 muted">Mode</span>
-      <div class="seg" data-set="mode"><button class="ui14b" data-v="light">Light</button><button class="ui14b" data-v="dark">Dark</button></div></label>
-    <label class="v g8"><span class="ui14 muted">Display face</span><select class="field ui14" id="display"></select></label>
-    <label class="v g8"><span class="ui14 muted">Corners</span>
-      <div class="seg" data-set="radius"><button class="ui14b" data-v="square">Square</button><button class="ui14b" data-v="tight">Tight</button><button class="ui14b" data-v="soft">Soft</button><button class="ui14b" data-v="round">Round</button></div></label>
-    <label class="v g8"><span class="ui14 muted">Icons</span>
-      <div class="seg" data-set="iconFamily"><button class="ui14b" data-v="rounded">Rounded</button><button class="ui14b" data-v="outlined">Outlined</button><button class="ui14b" data-v="sharp">Sharp</button></div></label>
-    <label class="v g8"><span class="h"><span class="ui14 muted grow">Icon weight</span><span class="ui14" id="wv">400</span></span><input type="range" min="100" max="700" step="100" value="400" id="iw"></label>
-    <label class="v g8"><span class="ui14 muted">Icon fill</span>
-      <div class="seg" data-icon="fill"><button class="ui14b" data-v="0">Empty</button><button class="ui14b" data-v="1">Filled</button></div></label>
-    <label class="v g8"><span class="ui14 muted">Icon grade</span>
-      <div class="seg" data-icon="grade"><button class="ui14b" data-v="-25">Low</button><button class="ui14b" data-v="0">Normal</button><button class="ui14b" data-v="200">High</button></div></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Mode</span>
+      <div class="segmented" data-set="mode"><button class="ui14b" data-v="light">Light</button><button class="ui14b" data-v="dark">Dark</button></div></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Display face</span><select class="field" id="display"></select></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Corners</span>
+      <div class="segmented" data-set="radius"><button class="ui14b" data-v="square">Square</button><button class="ui14b" data-v="tight">Tight</button><button class="ui14b" data-v="soft">Soft</button><button class="ui14b" data-v="round">Round</button></div></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Icons</span>
+      <div class="segmented" data-set="iconFamily"><button class="ui14b" data-v="rounded">Rounded</button><button class="ui14b" data-v="outlined">Outlined</button><button class="ui14b" data-v="sharp">Sharp</button></div></label>
+    <label class="v gap-8"><span class="h"><span class="ui14 c-text-muted fill">Icon weight</span><span class="ui14" id="wv">400</span></span><input type="range" min="100" max="700" step="100" value="400" id="iw"></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Icon fill</span>
+      <div class="segmented" data-icon="fill"><button class="ui14b" data-v="0">Empty</button><button class="ui14b" data-v="1">Filled</button></div></label>
+    <label class="v gap-8"><span class="ui14 c-text-muted">Icon grade</span>
+      <div class="segmented" data-icon="grade"><button class="ui14b" data-v="-25">Low</button><button class="ui14b" data-v="0">Normal</button><button class="ui14b" data-v="200">High</button></div></label>
   </aside>
 
-  <main class="main">
-    <section class="v g24">
+  <main class="v gap-64 p-48 fill">
+    <section class="v gap-24">
       <div class="display700">Season tickets</div>
-      <div class="v g12">
+      <div class="v gap-12">
         <div class="display500">Display 500</div>
         <div class="display300">Display 300</div>
         <div class="display100">Display 100</div>
       </div>
     </section>
 
-    <section class="v g16">
+    <section class="v gap-16">
       <div class="title40">Title 40</div><div class="title32">Title 32</div><div class="title24">Title 24</div><div class="title20">Title 20</div>
-      <div class="h g24 wrap"><span class="ui20b">ui20b</span><span class="ui18b">ui18b</span><span class="ui16b">ui16b</span><span class="ui14b">ui14b</span><span class="ui12b">ui12b</span></div>
-      <div class="h g24 wrap"><span class="ui20">ui20</span><span class="ui18">ui18</span><span class="ui16">ui16</span><span class="ui14">ui14</span><span class="ui12">ui12</span></div>
-      <p class="ui16 para muted" style="max-width:560px;margin:0">ui16 para muted. Wrapping text takes a 1.5 line height; one-line text sits at 100 %. Gray text is regular weight.</p>
+      <div class="h gap-24 wrap"><span class="ui20b">ui20b</span><span class="ui18b">ui18b</span><span class="ui16b">ui16b</span><span class="ui14b">ui14b</span><span class="ui12b">ui12b</span></div>
+      <div class="h gap-24 wrap"><span class="ui20">ui20</span><span class="ui18">ui18</span><span class="ui16">ui16</span><span class="ui14">ui14</span><span class="ui12">ui12</span></div>
+      <p class="ui16 para c-text-muted" style="max-width:560px">ui16 para muted. Wrapping text takes a 1.5 line height; one-line text sits at 100 %. Gray text is regular weight.</p>
     </section>
 
-    <section class="v g12">
+    <section class="v gap-12">
       <div class="title20">Colour</div>
-      <div class="h g8 wrap" id="swatches"></div>
+      <div class="h gap-8 wrap" id="swatches"></div>
     </section>
 
-    <section class="h g32 wrap" style="align-items:flex-start">
-      <div class="card v" style="width:360px">
-        <div class="pad20 v g8"><div class="title20">Closed card</div><div class="ui14 muted">Fill, no border, no shadow</div></div>
-        <div class="row h g12"><span class="icon icon24">event</span><div class="v g4 grow"><span class="ui16b">Saturday</span><span class="ui14 muted">Doors 7 pm</span></div><span class="icon icon20 faint">chevron_right</span></div>
-        <div class="row h g12"><span class="icon icon24">location_on</span><div class="v g4 grow"><span class="ui16b">Moda Center</span><span class="ui14 muted">Section 104</span></div><span class="icon icon20 faint">chevron_right</span></div>
-        <div class="pad20 h g8"><button class="btn primary ui14b">Buy</button><button class="btn secondary ui14b">Details</button></div>
+    <section class="h start gap-32 wrap">
+      <div class="card divided" style="width:360px">
+        <div class="v gap-8 p-20"><div class="title20">Closed card</div><div class="ui14 c-text-muted">Fill, no border, no shadow</div></div>
+        <div class="row"><span class="icon icon24">event</span><div class="text"><span class="ui16b">Saturday</span><span class="ui14 c-text-muted">Doors 7 pm</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
+        <div class="row"><span class="icon icon24">location_on</span><div class="text"><span class="ui16b">Moda Center</span><span class="ui14 c-text-muted">Section 104</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
+        <div class="h gap-8 p-20"><button class="button primary">Buy</button><button class="button secondary">Details</button></div>
       </div>
-      <div class="v g16" style="width:320px">
-        <input class="field ui16" placeholder="Search">
-        <div class="h g8 wrap"><span class="tag ui12b">Web</span><span class="tag ui12b">UI/UX</span><span class="tag ui12b">In house</span></div>
-        <div class="h g8 wrap"><button class="btn primary l ui16b">Large</button><button class="btn primary ui14b">Medium</button><button class="btn primary s ui14b">Small</button></div>
-        <div class="h g8 wrap"><button class="btn secondary ui14b"><span class="icon icon20">add</span>Add</button><button class="btn tertiary ui14b">Cancel</button></div>
+      <div class="v gap-16" style="width:320px">
+        <input class="field" placeholder="Search">
+        <div class="h gap-8 wrap"><span class="tag">Web</span><span class="tag">UI/UX</span><span class="tag">In house</span></div>
+        <div class="h center gap-8 wrap"><button class="button primary l">Large</button><button class="button primary">Medium</button><button class="button primary s">Small</button></div>
+        <div class="h center gap-8 wrap"><button class="button secondary"><span class="icon icon20">add</span>Add</button><button class="button tertiary">Cancel</button></div>
       </div>
-      <div class="sheet v g16" style="width:320px">
+      <div class="sheet" style="width:320px">
         <div class="title20">Sheet</div>
-        <div class="ui14 muted para">The only surface with a shadow.</div>
-        <div class="h g8"><button class="btn primary ui14b grow" style="justify-content:center">Done</button></div>
+        <div class="ui14 c-text-muted para">The only surface with a shadow.</div>
+        <div class="h gap-8"><button class="button primary fill">Done</button></div>
       </div>
     </section>
 
-    <section class="v g16">
+    <section class="v gap-16">
       <div class="title20">Icons</div>
-      <div class="h g24 wrap" id="icons"></div>
-      <div class="h g24 wrap">
-        <button class="btn tertiary ui14b" aria-pressed="true"><span class="icon icon24">home</span>Selected</button>
-        <button class="btn tertiary ui14b" aria-pressed="false"><span class="icon icon24">home</span>Not selected</button>
+      <div class="h gap-24 wrap" id="icons"></div>
+      <div class="h gap-24 wrap">
+        <button class="button tertiary" aria-pressed="true"><span class="icon icon24">home</span>Selected</button>
+        <button class="button tertiary" aria-pressed="false"><span class="icon icon24">home</span>Not selected</button>
       </div>
     </section>
   </main>
@@ -126,7 +97,7 @@ fetch('../fonts/display/catalog.json').then(r => r.json()).then(c => {
 }).catch(() => display.add(new Option('Gantry', 'gantry')));
 display.onchange = () => { state.display = display.value; apply(); };
 const roles = ['bg','surface','raised','wash','line','text','text-muted','text-faint','accent','positive','warning','negative','info'];
-swatches.innerHTML = roles.map(r => `<div class="v g4"><div class="sw" style="background:var(--${r});box-shadow:inset 0 0 0 1px var(--line)"></div><span class="ui12 muted">${r}</span></div>`).join('');
+swatches.innerHTML = roles.map(r => `<div class="v gap-4"><div class="r-field p-8" style="width:96px;height:64px;background:var(--${r});box-shadow:inset 0 0 0 1px var(--line)"></div><span class="ui12 c-text-muted">${r}</span></div>`).join('');
 icons.innerHTML = ['home','search','favorite','person','settings','add','close','check','delete','edit','share','notifications','calendar_month','photo_camera','mic','play_arrow'].map(n => `<span class="icon icon32">${n}</span>`).join('');
 apply();
 </script>
