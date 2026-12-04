@@ -42,6 +42,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover, .nav a:focus-visible { color: var(--text); }
 a { color: var(--text); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.field:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -66,11 +67,6 @@ a { color: var(--text); }
       <tr><td>See every style</td><td><code>specimen/index.html</code></td></tr>
       <tr><td>Use it on a page</td><td><code>dist/diet.css</code></td></tr>
     </table></div>
-      <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>scripts/lint.mjs</code><span class="ui14 c-text-muted">Checks a page</span></div>
-      <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>specimen/</code><span class="ui14 c-text-muted">Every token, live</span></div>
-    </div>
   </section>
 
   <!-- SETTINGS -->
@@ -80,7 +76,14 @@ a { color: var(--text); }
       <div class="panel">
         <label class="v gap-8" for="s-mode"><span class="ui14 c-text-muted">Mode</span>
           <div class="segmented" id="s-mode" data-set="mode"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></label>
+        <label class="v gap-8" for="s-accent"><span class="ui14 c-text-muted">Accent</span>
+          <div class="segmented" id="s-accent" data-set="accent"><button type="button" data-v="mono">Mono</button><button type="button" data-v="custom">Colour</button></div></label>
+        <div class="h center gap-8" id="s-accent-pick" hidden><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light mode"><span class="ui14 c-text-muted fill">Light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark mode"><span class="ui14 c-text-muted fill">Dark</span></div>
         <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select><span class="ui12 c-text-faint">7 of 145 here</span></label>
+        <label class="v gap-8" for="s-case"><span class="ui14 c-text-muted">Display case</span>
+          <div class="segmented" id="s-case" data-set="dcase"><button type="button" data-v="drawn">As drawn</button><button type="button" data-v="caps">Caps</button></div></label>
+        <label class="v gap-8" for="s-style"><span class="ui14 c-text-muted">Display style</span>
+          <div class="segmented" id="s-style" data-set="dstyle"><button type="button" data-v="upright">Upright</button><button type="button" data-v="italic">Italic</button></div></label>
         <label class="v gap-8" for="s-radius"><span class="ui14 c-text-muted">Corners</span>
           <div class="segmented" id="s-radius" data-set="radius"><button type="button" data-v="square">Square</button><button type="button" data-v="tight">Tight</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></label>
         <label class="v gap-8" for="s-family"><span class="ui14 c-text-muted">Icons</span>
@@ -94,10 +97,10 @@ a { color: var(--text); }
       </div>
 
       <div class="pv" id="pv">
-        <div class="v gap-8"><div class="display600">Season tickets</div><div class="ui16 c-text-muted">Display 600 over ui16</div></div>
+        <div class="v gap-8"><div class="display600">Season tickets</div><div class="ui16 c-text-muted">2025–26 · 17 home games</div></div>
         <div class="grid2">
           <div class="card divided">
-            <div class="v gap-8 p-20"><div class="title20">Saturday games</div><div class="ui14 c-text-muted">Card: fill only, no border</div></div>
+            <div class="v gap-8 p-20"><div class="title20">Saturday games</div><div class="ui14 c-text-muted">3 left in November</div></div>
             <div class="row"><span class="icon icon24">event</span><div class="text"><span class="ui16b">Nov 14</span><span class="ui14 c-text-muted">Doors 7 pm</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
             <div class="row"><span class="icon icon24">location_on</span><div class="text"><span class="ui16b">Riverside Arena</span><span class="ui14 c-text-muted">Section 104</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
             <div class="row"><span class="icon icon24">notifications</span><div class="text"><span class="ui16b">Reminders</span></div><input type="checkbox" class="switch" checked aria-label="Reminders"></div>
@@ -109,7 +112,7 @@ a { color: var(--text); }
             <div class="h center gap-8 wrap"><span class="tag">Playoffs</span><span class="tag">Family</span></div>
             <div class="h center gap-8 wrap"><button class="button primary l" type="button">Large</button><button class="button primary" type="button">Medium</button><button class="button primary s" type="button">Small</button></div>
             <div class="h center gap-8 wrap"><button class="button secondary" type="button"><span class="icon">add</span>Add</button><button class="button tertiary" type="button">Cancel</button></div>
-            <div class="sheet"><div class="title20">Sheet</div><div class="ui14 para c-text-muted">The one surface with a shadow.</div><button class="button primary" type="button">Done</button></div>
+            <div class="sheet"><div class="title20">2 tickets</div><div class="ui14 c-text-muted">Section 104, row F</div><button class="button primary" type="button">Checkout</button></div>
           </div>
         </div>
         <div class="h center gap-20 wrap" id="pv-icons"></div>
@@ -153,6 +156,7 @@ a { color: var(--text); }
       <div class="node"><code>segmented</code><div class="segmented" style="background:var(--bg)"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button></div></div>
       <div class="node"><code>switch</code><input type="checkbox" class="switch" checked aria-label="Example switch"></div>
       <div class="node"><code>tag</code><div class="h gap-8"><span class="tag" style="background:var(--bg)">Web</span></div><span class="ui14 c-text-muted">Real categories only</span></div>
+      <div class="node"><code>holder</code><div class="h center gap-12 wrap"><span class="holder holder32 bg-bg"><span class="icon">bolt</span></span><span class="holder holder40 bg-bg"><span class="icon">bolt</span></span><span class="holder holder48 bg-bg"><span class="icon">bolt</span></span><span class="holder holder64 square bg-bg"><span class="icon">bolt</span></span><span class="holder holder80 bg-bg"><span class="icon">bolt</span></span></div><span class="ui14 c-text-muted">Icon is half the holder</span></div>
       <div class="node"><code>sheet</code><div class="sheet p-16"><span class="ui16b">Remove card?</span><div class="h gap-8"><button class="button primary s" type="button">Remove</button><button class="button tertiary s" type="button">Cancel</button></div></div></div>
     </div>
   </section>
@@ -209,18 +213,34 @@ a { color: var(--text); }
 
   // ---- settings
   const pageDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-  const st = { mode: pageDark() ? 'dark' : 'light', display: 'gantry', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
+  const st = { mode: pageDark() ? 'dark' : 'light', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', display: 'gantry', dcase: 'drawn', dstyle: 'upright', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
   const sel = $('s-display');
-  for (const f of FACES) sel.add(new Option(f.name + (f.caps ? ' (caps)' : ''), f.key, false, f.key === st.display));
+  for (const f of FACES) sel.add(new Option(f.name, f.key, false, f.key === st.display));
+  const lum = h => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const onAccent = h => (lum(h) > 0.179 ? '#000000' : '#FFFFFF');
   function apply() {
+    const face = FACES.find(f => f.key === st.display);
+    const hasDrawn = face.cuts.includes('drawn'), hasCaps = face.cuts.includes('caps');
+    const hasItalic = face.cuts.some(c => c.endsWith('italic'));
+    document.querySelector('#s-case [data-v="caps"]').disabled = !hasCaps;
+    document.querySelector('#s-case [data-v="drawn"]').disabled = !hasDrawn;
+    document.querySelector('#s-style [data-v="italic"]').disabled = !hasItalic;
+    if (!hasDrawn) st.dcase = 'caps'; else if (!hasCaps) st.dcase = 'drawn';
+    if (!hasItalic) st.dstyle = 'upright';
+    pv.dataset.accent = st.accent; pv.dataset.displayCase = st.dcase; pv.dataset.displayStyle = st.dstyle;
+    pv.style.setProperty('--accent-light', st.al); pv.style.setProperty('--accent-dark', st.ad);
+    pv.style.setProperty('--on-accent-light', onAccent(st.al)); pv.style.setProperty('--on-accent-dark', onAccent(st.ad));
+    $('s-accent-pick').hidden = st.accent !== 'custom';
     pv.dataset.mode = st.mode; pv.dataset.display = st.display; pv.dataset.radius = st.radius; pv.dataset.iconFamily = st.family;
     pv.style.setProperty('--icon-weight', st.weight); pv.style.setProperty('--icon-fill', st.fill); pv.style.setProperty('--icon-grade', st.grade);
     document.querySelectorAll('.panel [data-set] button').forEach(b => b.setAttribute('aria-pressed', String(st[b.parentNode.dataset.set] === b.dataset.v)));
     $('s-weight-v').textContent = st.weight;
-    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
+    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-accent="${st.accent}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
   }
   document.querySelectorAll('.panel [data-set] button').forEach(b => b.addEventListener('click', () => { st[b.parentNode.dataset.set] = b.dataset.v; apply(); }));
   $('s-weight').addEventListener('input', e => { st.weight = e.target.value; apply(); });
+  $('s-al').addEventListener('input', e => { st.al = e.target.value; apply(); });
+  $('s-ad').addEventListener('input', e => { st.ad = e.target.value; apply(); });
   sel.addEventListener('change', () => { st.display = sel.value; apply(); });
   $('pv-icons').innerHTML = ['home', 'search', 'favorite', 'person', 'settings', 'add', 'close', 'check', 'delete', 'edit', 'share', 'calendar_month', 'photo_camera', 'mic', 'play_arrow'].map(n => `<span class="icon icon32">${n}</span>`).join('');
   apply();
@@ -228,7 +248,10 @@ a { color: var(--text); }
   const S = T.settings;
   $('t-settings').innerHTML = `<tr><th>Setting</th><th>On &lt;html&gt;</th><th>Values</th><th>Default</th></tr>` + [
     ['Mode', 'data-mode', 'light · dark', S.mode.default],
-    ['Display face', 'data-display', 'any of 145 faces in the catalogue', S.display.default],
+    ['Accent', 'data-accent', 'mono · custom (one colour per mode)', 'mono'],
+    ['Display face', 'data-display', 'any of 145 faces', S.display.default],
+    ['Display case', 'data-display-case', 'drawn · caps (113 faces)', 'drawn'],
+    ['Display style', 'data-display-style', 'upright · italic (59 faces)', 'upright'],
     ['Corners', 'data-radius', S.radius.options.join(' · '), S.radius.default],
     ['Icon family', 'data-icon-family', S.icon.family.options.join(' · '), S.icon.family.default],
     ['Icon weight', '--icon-weight', '100 to 700', S.icon.weight.default],
@@ -260,9 +283,9 @@ a { color: var(--text); }
     <span class="ui12 c-text-muted">sheet ${p.sheet}</span></div>`).join('');
 
   // ---- rules
-  const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', '15'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
+  const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', '14'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
   $('t-rulesections').innerHTML = sections.map(s => `<div class="node"><span class="ui14 c-text-faint">§${s[0]}</span><span class="ui16b">${s[1]}</span><span class="ui14 c-text-muted">${s[2]}</span></div>`).join('');
-  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon in a tinted circle or rounded square, as a feature list or empty state', 0], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U4', 'A hero with a big centred headline, a grey subline and two buttons', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 1], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Purple, indigo, blue-to-purple; a blue primary button', 1], ['U9', 'Frosted glass, blur, glow, neon, gradient text', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 1], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
+  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon out of balance with its holder; the icon is half the holder', 1], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 0], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Choosing a colour the person did not set', 1], ['U9', 'Glow', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 0], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
   $('t-unlearn').innerHTML = unlearn.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
   const content = [['W10', 'A line under a title that talks at you; a fact like a date or a count is fine', 1], ['W11', 'An intro paragraph under a section heading', 1], ['W12', 'Text about the page: "Below", "Here you can", "Try it"', 1], ['W7', 'Describing how the system is built instead of what the reader needs', 1], ['W16', 'Reassurance and chatter: "You\x27re all set", "Oops"', 1], ['W13', 'Lists of three for rhythm', 0], ['W14', 'Praise words: simple, powerful, seamless, intuitive', 0], ['W15', 'Em dashes, "not X but Y", rhetorical questions', 0], ['W17', 'Helper text that repeats a field\x27s label', 0], ['W18', 'A caption that describes the picture above it', 0], ['W19', 'The same fact in a heading, its subtitle and its button', 0], ['W20', 'Naming the product, the user or the agent where "you" or nothing works', 0]];
   $('t-content').innerHTML = content.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');

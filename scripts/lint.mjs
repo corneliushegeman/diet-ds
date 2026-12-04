@@ -22,7 +22,6 @@ const forbiddenStyle = [
   [/gradient\(/i, 'C4', 'gradient'],
   [/box-shadow\s*:/i, 'S4', 'shadow (only .sheet has one)'],
   [/(^|;|\s)border(-\w+)?\s*:/i, 'S3', 'border'],
-  [/backdrop-filter|filter\s*:\s*blur/i, 'U9', 'blur'],
   [/(gap|padding(-\w+)?)\s*:\s*(\d+)px/i, 'V2', 'spacing literal'],
 ];
 

@@ -6,6 +6,9 @@
     "$comment": "Set once per document or app, never per element.",
     "mode": { "options": ["light", "dark"], "default": "light" },
     "display": { "options": "fonts/display/catalog.json → families[].key", "default": "gantry" },
+    "accent": { "options": ["mono", "custom"], "default": "mono", "$comment": "custom: the person picks one colour per mode (--accent-light, --accent-dark); the tool works out --on-accent-light/-dark. An agent never picks it." },
+    "displayCase": { "options": ["drawn", "caps"], "default": "drawn", "$comment": "caps only where the face has a caps cut; caps-only faces are always caps" },
+    "displayStyle": { "options": ["upright", "italic"], "default": "upright", "$comment": "italic only where the face has an italic cut" },
     "radius": { "options": ["square", "tight", "soft", "round"], "default": "soft" },
     "icon": {
       "family": { "options": ["rounded", "outlined", "sharp"], "default": "rounded" },
@@ -63,6 +66,7 @@
     "$comment": "Heights of controls and icon boxes.",
     "control": { "s": 32, "m": 40, "l": 56 },
     "icon": [16, 20, 24, 32, 40],
+    "holder": { "$comment": "A shape holding an icon. The icon is half the holder.", "sizes": [32, 40, 48, 64, 80] },
     "touch": 44
   },
 

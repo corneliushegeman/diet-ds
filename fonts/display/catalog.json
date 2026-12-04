@@ -1,6 +1,6 @@
 {
  "count": 145,
- "bytes": 8416036,
+ "bytes": 21575120,
  "lineHeights": {
   "100": 20,
   "200": 24,
@@ -16,13 +16,10 @@
   {
    "key": "a-game",
    "name": "A-Game",
-   "fontFamily": "A-Game Caps",
-   "file": "a-game.woff2",
    "source": "Phudu",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -34,18 +31,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 21448
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "a-game-caps.woff2",
+     "bytes": 21476
+    }
+   }
   },
   {
    "key": "almanac",
    "name": "Almanac",
-   "fontFamily": "Almanac",
-   "file": "almanac.woff2",
    "source": "Bitter",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -57,18 +57,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 64420
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "almanac-caps.woff2",
+     "bytes": 64228
+    },
+    "caps-italic": {
+     "file": "almanac-caps-italic.woff2",
+     "bytes": 64848
+    },
+    "drawn": {
+     "file": "almanac-drawn.woff2",
+     "bytes": 64524
+    },
+    "drawn-italic": {
+     "file": "almanac-drawn-italic.woff2",
+     "bytes": 65052
+    }
+   }
   },
   {
    "key": "angular",
    "name": "Angular",
-   "fontFamily": "Angular",
-   "file": "angular.woff2",
    "source": "Oxanium",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.05,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -80,18 +95,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 12040
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "angular-caps.woff2",
+     "bytes": 12008
+    },
+    "drawn": {
+     "file": "angular-drawn.woff2",
+     "bytes": 12040
+    }
+   }
   },
   {
    "key": "annals",
    "name": "Annals",
-   "fontFamily": "Annals",
-   "file": "annals.woff2",
    "source": "Epunda Slab",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": 0.013,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -103,18 +125,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 22468
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "annals-caps.woff2",
+     "bytes": 22240
+    },
+    "caps-italic": {
+     "file": "annals-caps-italic.woff2",
+     "bytes": 23984
+    },
+    "drawn": {
+     "file": "annals-drawn.woff2",
+     "bytes": 22276
+    },
+    "drawn-italic": {
+     "file": "annals-drawn-italic.woff2",
+     "bytes": 24060
+    }
+   }
   },
   {
    "key": "anthem",
    "name": "Anthem",
-   "fontFamily": "Anthem",
-   "file": "anthem.woff2",
    "source": "Inter",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -126,18 +163,33 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 113888
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "anthem-caps.woff2",
+     "bytes": 112764
+    },
+    "caps-italic": {
+     "file": "anthem-caps-italic.woff2",
+     "bytes": 119392
+    },
+    "drawn": {
+     "file": "anthem-drawn.woff2",
+     "bytes": 113880
+    },
+    "drawn-italic": {
+     "file": "anthem-drawn-italic.woff2",
+     "bytes": 120500
+    }
+   }
   },
   {
    "key": "anvil",
    "name": "Anvil",
-   "fontFamily": "Anvil",
-   "file": "anvil.woff2",
    "source": "BBH Hegarty",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.02,
-   "caps": false,
    "sizes": {
     "100": 16,
     "200": 20,
@@ -149,18 +201,21 @@
     "800": 55,
     "900": 62
    },
-   "bytes": 13044
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "anvil-drawn.woff2",
+     "bytes": 13028
+    }
+   }
   },
   {
    "key": "archive",
    "name": "Archive",
-   "fontFamily": "Archive",
-   "file": "archive.woff2",
    "source": "Aleo",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -172,18 +227,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 26580
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "archive-caps.woff2",
+     "bytes": 26196
+    },
+    "caps-italic": {
+     "file": "archive-caps-italic.woff2",
+     "bytes": 27680
+    },
+    "drawn": {
+     "file": "archive-drawn.woff2",
+     "bytes": 26540
+    },
+    "drawn-italic": {
+     "file": "archive-drawn-italic.woff2",
+     "bytes": 27924
+    }
+   }
   },
   {
    "key": "atrium",
    "name": "Atrium",
-   "fontFamily": "Atrium",
-   "file": "atrium.woff2",
    "source": "DM Sans",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -195,18 +265,33 @@
     "800": 65,
     "900": 73
    },
-   "bytes": 20688
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "atrium-caps.woff2",
+     "bytes": 20496
+    },
+    "caps-italic": {
+     "file": "atrium-caps-italic.woff2",
+     "bytes": 21168
+    },
+    "drawn": {
+     "file": "atrium-drawn.woff2",
+     "bytes": 20692
+    },
+    "drawn-italic": {
+     "file": "atrium-drawn-italic.woff2",
+     "bytes": 21164
+    }
+   }
   },
   {
    "key": "ballast",
    "name": "Ballast",
-   "fontFamily": "Ballast",
-   "file": "ballast.woff2",
    "source": "Work Sans",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -218,18 +303,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 61932
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "ballast-caps.woff2",
+     "bytes": 61616
+    },
+    "caps-italic": {
+     "file": "ballast-caps-italic.woff2",
+     "bytes": 57068
+    },
+    "drawn": {
+     "file": "ballast-drawn.woff2",
+     "bytes": 61876
+    },
+    "drawn-italic": {
+     "file": "ballast-drawn-italic.woff2",
+     "bytes": 57340
+    }
+   }
   },
   {
    "key": "banner",
    "name": "Banner",
-   "fontFamily": "Banner",
-   "file": "banner.woff2",
    "source": "Stack Sans Headline",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -241,18 +341,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 30312
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "banner-caps.woff2",
+     "bytes": 30104
+    },
+    "drawn": {
+     "file": "banner-drawn.woff2",
+     "bytes": 30236
+    }
+   }
   },
   {
    "key": "barrel",
    "name": "Barrel",
-   "fontFamily": "Barrel",
-   "file": "barrel.woff2",
    "source": "Caprasimo",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -264,18 +371,21 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 22900
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "barrel-drawn.woff2",
+     "bytes": 22820
+    }
+   }
   },
   {
    "key": "beacon",
    "name": "Beacon",
-   "fontFamily": "Beacon",
-   "file": "beacon.woff2",
    "source": "Afacad Flux",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -287,18 +397,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 30692
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "beacon-caps.woff2",
+     "bytes": 30640
+    },
+    "caps-italic": {
+     "file": "beacon-caps-italic.woff2",
+     "bytes": 31760
+    },
+    "drawn": {
+     "file": "beacon-drawn.woff2",
+     "bytes": 30776
+    },
+    "drawn-italic": {
+     "file": "beacon-drawn-italic.woff2",
+     "bytes": 31984
+    }
+   }
   },
   {
    "key": "big-game",
    "name": "Big Game",
-   "fontFamily": "Big Game",
-   "file": "big-game.woff2",
    "source": "Bungee",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.05,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -310,18 +435,21 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 40380
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "big-game-drawn.woff2",
+     "bytes": 40196
+    }
+   }
   },
   {
    "key": "big-impact",
    "name": "Big Impact",
-   "fontFamily": "Big Impact Caps",
-   "file": "big-impact.woff2",
    "source": "Coda",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.01,
-   "caps": true,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -333,18 +461,21 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 30088
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "big-impact-caps.woff2",
+     "bytes": 30088
+    }
+   }
   },
   {
    "key": "bleacher",
    "name": "Bleacher",
-   "fontFamily": "Bleacher",
-   "file": "bleacher.woff2",
    "source": "Oswald",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -356,18 +487,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 34092
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "bleacher-caps.woff2",
+     "bytes": 33656
+    },
+    "drawn": {
+     "file": "bleacher-drawn.woff2",
+     "bytes": 34064
+    }
+   }
   },
   {
    "key": "blimp",
    "name": "Blimp",
-   "fontFamily": "Blimp",
-   "file": "blimp.woff2",
    "source": "DynaPuff",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -379,18 +517,25 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 36596
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "blimp-caps.woff2",
+     "bytes": 36256
+    },
+    "drawn": {
+     "file": "blimp-drawn.woff2",
+     "bytes": 36744
+    }
+   }
   },
   {
    "key": "bollard",
    "name": "Bollard",
-   "fontFamily": "Bollard",
-   "file": "bollard.woff2",
    "source": "Golos Text",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 21,
@@ -402,18 +547,25 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 26292
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "bollard-caps.woff2",
+     "bytes": 26180
+    },
+    "drawn": {
+     "file": "bollard-drawn.woff2",
+     "bytes": 26256
+    }
+   }
   },
   {
    "key": "boulevard",
    "name": "Boulevard",
-   "fontFamily": "Boulevard",
-   "file": "boulevard.woff2",
    "source": "Montserrat",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -425,18 +577,33 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 100716
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "boulevard-caps.woff2",
+     "bytes": 100176
+    },
+    "caps-italic": {
+     "file": "boulevard-caps-italic.woff2",
+     "bytes": 105640
+    },
+    "drawn": {
+     "file": "boulevard-drawn.woff2",
+     "bytes": 100676
+    },
+    "drawn-italic": {
+     "file": "boulevard-drawn-italic.woff2",
+     "bytes": 106328
+    }
+   }
   },
   {
    "key": "box",
    "name": "Box",
-   "fontFamily": "Box",
-   "file": "box.woff2",
    "source": "Poller One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.045,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -448,18 +615,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 12116
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "box-caps.woff2",
+     "bytes": 12188
+    },
+    "drawn": {
+     "file": "box-drawn.woff2",
+     "bytes": 12148
+    }
+   }
   },
   {
    "key": "brash",
    "name": "Brash",
-   "fontFamily": "Brash",
-   "file": "brash.woff2",
    "source": "Protest Revolution",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.055,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -471,18 +645,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 268644
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "brash-drawn.woff2",
+     "bytes": 268628
+    }
+   }
   },
   {
    "key": "brats",
    "name": "Brats",
-   "fontFamily": "Brats",
-   "file": "brats.woff2",
    "source": "Germania One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -494,18 +671,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 11584
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "brats-caps.woff2",
+     "bytes": 11672
+    },
+    "drawn": {
+     "file": "brats-drawn.woff2",
+     "bytes": 11584
+    }
+   }
   },
   {
    "key": "broadcast",
    "name": "Broadcast",
-   "fontFamily": "Broadcast",
-   "file": "broadcast.woff2",
    "source": "TikTok Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.025,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -517,18 +701,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 79080
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "broadcast-caps.woff2",
+     "bytes": 78940
+    },
+    "caps-italic": {
+     "file": "broadcast-caps-italic.woff2",
+     "bytes": 79012
+    },
+    "drawn": {
+     "file": "broadcast-drawn.woff2",
+     "bytes": 79320
+    },
+    "drawn-italic": {
+     "file": "broadcast-drawn-italic.woff2",
+     "bytes": 79016
+    }
+   }
   },
   {
    "key": "buddy",
    "name": "Buddy",
-   "fontFamily": "Buddy",
-   "file": "buddy.woff2",
    "source": "Bowlby One SC",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.025,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 20,
@@ -540,18 +739,21 @@
     "800": 57,
     "900": 64
    },
-   "bytes": 31220
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "buddy-drawn.woff2",
+     "bytes": 31292
+    }
+   }
   },
   {
    "key": "bulletin",
    "name": "Bulletin",
-   "fontFamily": "Bulletin",
-   "file": "bulletin.woff2",
    "source": "Libre Franklin",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -563,18 +765,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 38916
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "bulletin-caps.woff2",
+     "bytes": 38588
+    },
+    "caps-italic": {
+     "file": "bulletin-caps-italic.woff2",
+     "bytes": 42900
+    },
+    "drawn": {
+     "file": "bulletin-drawn.woff2",
+     "bytes": 39060
+    },
+    "drawn-italic": {
+     "file": "bulletin-drawn-italic.woff2",
+     "bytes": 43236
+    }
+   }
   },
   {
    "key": "bulwark",
    "name": "Bulwark",
-   "fontFamily": "Bulwark",
-   "file": "bulwark.woff2",
    "source": "Science Gothic",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.035,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 20,
@@ -586,18 +803,33 @@
     "800": 57,
     "900": 64
    },
-   "bytes": 52512
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "bulwark-caps.woff2",
+     "bytes": 52316
+    },
+    "caps-italic": {
+     "file": "bulwark-caps-italic.woff2",
+     "bytes": 55396
+    },
+    "drawn": {
+     "file": "bulwark-drawn.woff2",
+     "bytes": 52696
+    },
+    "drawn-italic": {
+     "file": "bulwark-drawn-italic.woff2",
+     "bytes": 55788
+    }
+   }
   },
   {
    "key": "bunker",
    "name": "Bunker",
-   "fontFamily": "Bunker",
-   "file": "bunker.woff2",
    "source": "Russo One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -609,18 +841,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 13424
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "bunker-caps.woff2",
+     "bytes": 13592
+    },
+    "drawn": {
+     "file": "bunker-drawn.woff2",
+     "bytes": 13484
+    }
+   }
   },
   {
    "key": "cadence",
    "name": "Cadence",
-   "fontFamily": "Cadence",
-   "file": "cadence.woff2",
    "source": "Changa",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -632,18 +871,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 26480
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "cadence-caps.woff2",
+     "bytes": 26396
+    },
+    "drawn": {
+     "file": "cadence-drawn.woff2",
+     "bytes": 26540
+    }
+   }
   },
   {
    "key": "chassis",
    "name": "Chassis",
-   "fontFamily": "Chassis",
-   "file": "chassis.woff2",
    "source": "Roboto Flex",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -655,18 +901,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 33952
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "chassis-caps.woff2",
+     "bytes": 34148
+    },
+    "caps-italic": {
+     "file": "chassis-caps-italic.woff2",
+     "bytes": 34108
+    },
+    "drawn": {
+     "file": "chassis-drawn.woff2",
+     "bytes": 34100
+    },
+    "drawn-italic": {
+     "file": "chassis-drawn-italic.woff2",
+     "bytes": 34052
+    }
+   }
   },
   {
    "key": "chewy",
    "name": "Chewy",
-   "fontFamily": "Chewy",
-   "file": "chewy.woff2",
    "source": "Changa One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -678,18 +939,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 9816
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "chewy-caps.woff2",
+     "bytes": 9880
+    },
+    "caps-italic": {
+     "file": "chewy-caps-italic.woff2",
+     "bytes": 10808
+    },
+    "drawn": {
+     "file": "chewy-drawn.woff2",
+     "bytes": 9832
+    },
+    "drawn-italic": {
+     "file": "chewy-drawn-italic.woff2",
+     "bytes": 10748
+    }
+   }
   },
   {
    "key": "chisel",
    "name": "Chisel",
-   "fontFamily": "Chisel",
-   "file": "chisel.woff2",
    "source": "Finlandica",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.025,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -701,18 +977,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 26764
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "chisel-caps.woff2",
+     "bytes": 26532
+    },
+    "caps-italic": {
+     "file": "chisel-caps-italic.woff2",
+     "bytes": 28604
+    },
+    "drawn": {
+     "file": "chisel-drawn.woff2",
+     "bytes": 26808
+    },
+    "drawn-italic": {
+     "file": "chisel-drawn-italic.woff2",
+     "bytes": 28892
+    }
+   }
   },
   {
    "key": "chorus",
    "name": "Chorus",
-   "fontFamily": "Chorus",
-   "file": "chorus.woff2",
    "source": "Mitr",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -724,18 +1015,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 56404
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "chorus-caps.woff2",
+     "bytes": 56444
+    },
+    "drawn": {
+     "file": "chorus-drawn.woff2",
+     "bytes": 56576
+    }
+   }
   },
   {
    "key": "chronicle",
    "name": "Chronicle",
-   "fontFamily": "Chronicle",
-   "file": "chronicle.woff2",
    "source": "Playfair Display",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -747,18 +1045,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 63788
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "chronicle-drawn.woff2",
+     "bytes": 63816
+    },
+    "drawn-italic": {
+     "file": "chronicle-drawn-italic.woff2",
+     "bytes": 59492
+    }
+   }
   },
   {
    "key": "circle",
    "name": "Circle",
-   "fontFamily": "Circle",
-   "file": "circle.woff2",
    "source": "Boldonse",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 13,
     "200": 16,
@@ -770,18 +1075,21 @@
     "800": 45,
     "900": 50
    },
-   "bytes": 31460
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "circle-drawn.woff2",
+     "bytes": 31532
+    }
+   }
   },
   {
    "key": "circuit",
    "name": "Circuit",
-   "fontFamily": "Circuit",
-   "file": "circuit.woff2",
    "source": "Exo",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -793,18 +1101,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 37888
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "circuit-caps.woff2",
+     "bytes": 37360
+    },
+    "caps-italic": {
+     "file": "circuit-caps-italic.woff2",
+     "bytes": 40348
+    },
+    "drawn": {
+     "file": "circuit-drawn.woff2",
+     "bytes": 37636
+    },
+    "drawn-italic": {
+     "file": "circuit-drawn-italic.woff2",
+     "bytes": 40452
+    }
+   }
   },
   {
    "key": "citadel",
    "name": "Citadel",
-   "fontFamily": "Citadel",
-   "file": "citadel.woff2",
    "source": "Cairo",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -816,18 +1139,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 48316
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "citadel-caps.woff2",
+     "bytes": 47916
+    },
+    "caps-italic": {
+     "file": "citadel-caps-italic.woff2",
+     "bytes": 50092
+    },
+    "drawn": {
+     "file": "citadel-drawn.woff2",
+     "bytes": 48192
+    },
+    "drawn-italic": {
+     "file": "citadel-drawn-italic.woff2",
+     "bytes": 50104
+    }
+   }
   },
   {
    "key": "citrus",
    "name": "Citrus",
-   "fontFamily": "Citrus",
-   "file": "citrus.woff2",
    "source": "Lemon",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.055,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 21,
@@ -839,18 +1177,21 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 33680
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "citrus-drawn.woff2",
+     "bytes": 33744
+    }
+   }
   },
   {
    "key": "coach",
    "name": "Coach",
-   "fontFamily": "Coach",
-   "file": "coach.woff2",
    "source": "Vina Sans",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -862,18 +1203,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 32020
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "coach-caps.woff2",
+     "bytes": 31820
+    },
+    "drawn": {
+     "file": "coach-drawn.woff2",
+     "bytes": 31972
+    }
+   }
   },
   {
    "key": "collegiate-slab",
    "name": "Collegiate Slab",
-   "fontFamily": "Collegiate Slab",
-   "file": "collegiate-slab.woff2",
    "source": "Alfa Slab One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -885,18 +1233,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 34580
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "collegiate-slab-caps.woff2",
+     "bytes": 34440
+    },
+    "drawn": {
+     "file": "collegiate-slab-drawn.woff2",
+     "bytes": 34672
+    }
+   }
   },
   {
    "key": "commentator",
    "name": "Commentator",
-   "fontFamily": "Commentator Caps",
-   "file": "commentator.woff2",
    "source": "Knewave",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.01,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -908,18 +1263,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 18828
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "commentator-caps.woff2",
+     "bytes": 18824
+    }
+   }
   },
   {
    "key": "cornerstone",
    "name": "Cornerstone",
-   "fontFamily": "Cornerstone",
-   "file": "cornerstone.woff2",
    "source": "Coustard",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 20,
@@ -931,18 +1289,25 @@
     "800": 57,
     "900": 64
    },
-   "bytes": 34416
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "cornerstone-caps.woff2",
+     "bytes": 34360
+    },
+    "drawn": {
+     "file": "cornerstone-drawn.woff2",
+     "bytes": 34468
+    }
+   }
   },
   {
    "key": "corridor",
    "name": "Corridor",
-   "fontFamily": "Corridor",
-   "file": "corridor.woff2",
    "source": "Reddit Sans Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -954,18 +1319,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 43048
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "corridor-caps.woff2",
+     "bytes": 42808
+    },
+    "drawn": {
+     "file": "corridor-drawn.woff2",
+     "bytes": 43088
+    }
+   }
   },
   {
    "key": "depot",
    "name": "Depot",
-   "fontFamily": "Depot",
-   "file": "depot.woff2",
    "source": "Funnel Sans",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -977,18 +1349,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 14156
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "depot-caps.woff2",
+     "bytes": 14160
+    },
+    "caps-italic": {
+     "file": "depot-caps-italic.woff2",
+     "bytes": 15132
+    },
+    "drawn": {
+     "file": "depot-drawn.woff2",
+     "bytes": 14164
+    },
+    "drawn-italic": {
+     "file": "depot-drawn-italic.woff2",
+     "bytes": 15148
+    }
+   }
   },
   {
    "key": "diamond",
    "name": "Diamond",
-   "fontFamily": "Diamond",
-   "file": "diamond.woff2",
    "source": "Tourney",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.045,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1000,18 +1387,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 24728
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "diamond-caps.woff2",
+     "bytes": 24460
+    },
+    "caps-italic": {
+     "file": "diamond-caps-italic.woff2",
+     "bytes": 26736
+    },
+    "drawn": {
+     "file": "diamond-drawn.woff2",
+     "bytes": 24692
+    },
+    "drawn-italic": {
+     "file": "diamond-drawn-italic.woff2",
+     "bytes": 27124
+    }
+   }
   },
   {
    "key": "dust",
    "name": "Dust",
-   "fontFamily": "Dust",
-   "file": "dust.woff2",
    "source": "Rubik Bubbles",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1023,18 +1425,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 93124
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "dust-caps.woff2",
+     "bytes": 93016
+    },
+    "drawn": {
+     "file": "dust-drawn.woff2",
+     "bytes": 93056
+    }
+   }
   },
   {
    "key": "dynamite",
    "name": "Dynamite",
-   "fontFamily": "Dynamite",
-   "file": "dynamite.woff2",
    "source": "Rowdies",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1046,18 +1455,25 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 31912
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "dynamite-caps.woff2",
+     "bytes": 31628
+    },
+    "drawn": {
+     "file": "dynamite-drawn.woff2",
+     "bytes": 31824
+    }
+   }
   },
   {
    "key": "dynamo",
    "name": "Dynamo",
-   "fontFamily": "Dynamo",
-   "file": "dynamo.woff2",
    "source": "Genos",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1069,18 +1485,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 38376
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "dynamo-drawn.woff2",
+     "bytes": 38340
+    },
+    "drawn-italic": {
+     "file": "dynamo-drawn-italic.woff2",
+     "bytes": 41676
+    }
+   }
   },
   {
    "key": "dynasty",
    "name": "Dynasty",
-   "fontFamily": "Dynasty",
-   "file": "dynasty.woff2",
    "source": "Fraunces",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1092,18 +1515,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 30204
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "dynasty-caps.woff2",
+     "bytes": 29920
+    },
+    "caps-italic": {
+     "file": "dynasty-caps-italic.woff2",
+     "bytes": 36372
+    },
+    "drawn": {
+     "file": "dynasty-drawn.woff2",
+     "bytes": 30092
+    },
+    "drawn-italic": {
+     "file": "dynasty-drawn-italic.woff2",
+     "bytes": 36612
+    }
+   }
   },
   {
    "key": "esteemed",
    "name": "Esteemed",
-   "fontFamily": "Esteemed",
-   "file": "esteemed.woff2",
    "source": "Calistoga",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1115,18 +1553,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 94280
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "esteemed-drawn.woff2",
+     "bytes": 94380
+    }
+   }
   },
   {
    "key": "fastback",
    "name": "Fastback",
-   "fontFamily": "Fastback",
-   "file": "fastback.woff2",
    "source": "Tac One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1138,18 +1579,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 51220
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "fastback-caps.woff2",
+     "bytes": 50784
+    },
+    "drawn": {
+     "file": "fastback-drawn.woff2",
+     "bytes": 51076
+    }
+   }
   },
   {
    "key": "flag",
    "name": "Flag",
-   "fontFamily": "Flag",
-   "file": "flag.woff2",
    "source": "Carter One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1161,18 +1609,25 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 31556
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "flag-caps.woff2",
+     "bytes": 31652
+    },
+    "drawn": {
+     "file": "flag-drawn.woff2",
+     "bytes": 31580
+    }
+   }
   },
   {
    "key": "floodlight",
    "name": "Floodlight",
-   "fontFamily": "Floodlight",
-   "file": "floodlight.woff2",
    "source": "Tomorrow",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 16,
     "200": 20,
@@ -1184,18 +1639,33 @@
     "800": 55,
     "900": 62
    },
-   "bytes": 14156
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "floodlight-caps.woff2",
+     "bytes": 13948
+    },
+    "caps-italic": {
+     "file": "floodlight-caps-italic.woff2",
+     "bytes": 14780
+    },
+    "drawn": {
+     "file": "floodlight-drawn.woff2",
+     "bytes": 14160
+    },
+    "drawn-italic": {
+     "file": "floodlight-drawn-italic.woff2",
+     "bytes": 14972
+    }
+   }
   },
   {
    "key": "flow",
    "name": "Flow",
-   "fontFamily": "Flow",
-   "file": "flow.woff2",
    "source": "Poetsen One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.03,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1207,18 +1677,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 52752
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "flow-drawn.woff2",
+     "bytes": 52772
+    }
+   }
   },
   {
    "key": "forge",
    "name": "Forge",
-   "fontFamily": "Forge",
-   "file": "forge.woff2",
    "source": "Fira Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1230,18 +1703,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 145452
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "forge-caps.woff2",
+     "bytes": 145184
+    },
+    "caps-italic": {
+     "file": "forge-caps-italic.woff2",
+     "bytes": 156548
+    },
+    "drawn": {
+     "file": "forge-drawn.woff2",
+     "bytes": 145500
+    },
+    "drawn-italic": {
+     "file": "forge-drawn-italic.woff2",
+     "bytes": 156828
+    }
+   }
   },
   {
    "key": "forge-condensed",
    "name": "Forge Condensed",
-   "fontFamily": "Forge Condensed",
-   "file": "forge-condensed.woff2",
    "source": "Fira Sans Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1253,18 +1741,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 150392
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "forge-condensed-caps.woff2",
+     "bytes": 149932
+    },
+    "caps-italic": {
+     "file": "forge-condensed-caps-italic.woff2",
+     "bytes": 160480
+    },
+    "drawn": {
+     "file": "forge-condensed-drawn.woff2",
+     "bytes": 150168
+    },
+    "drawn-italic": {
+     "file": "forge-condensed-drawn-italic.woff2",
+     "bytes": 160904
+    }
+   }
   },
   {
    "key": "forge-extra-condensed",
    "name": "Forge Extra Condensed",
-   "fontFamily": "Forge Extra Condensed",
-   "file": "forge-extra-condensed.woff2",
    "source": "Fira Sans Extra Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1276,18 +1779,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 148552
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "forge-extra-condensed-caps.woff2",
+     "bytes": 148016
+    },
+    "caps-italic": {
+     "file": "forge-extra-condensed-caps-italic.woff2",
+     "bytes": 157592
+    },
+    "drawn": {
+     "file": "forge-extra-condensed-drawn.woff2",
+     "bytes": 148396
+    },
+    "drawn-italic": {
+     "file": "forge-extra-condensed-drawn-italic.woff2",
+     "bytes": 158028
+    }
+   }
   },
   {
    "key": "founders",
    "name": "Founders",
-   "fontFamily": "Founders",
-   "file": "founders.woff2",
    "source": "Young Serif",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -1299,18 +1817,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 40084
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "founders-caps.woff2",
+     "bytes": 39972
+    },
+    "drawn": {
+     "file": "founders-drawn.woff2",
+     "bytes": 40080
+    }
+   }
   },
   {
    "key": "foundry",
    "name": "Foundry",
-   "fontFamily": "Foundry",
-   "file": "foundry.woff2",
    "source": "Mona Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1322,18 +1847,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 39832
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "foundry-caps.woff2",
+     "bytes": 39816
+    },
+    "caps-italic": {
+     "file": "foundry-caps-italic.woff2",
+     "bytes": 41456
+    },
+    "drawn": {
+     "file": "foundry-drawn.woff2",
+     "bytes": 39804
+    },
+    "drawn-italic": {
+     "file": "foundry-drawn-italic.woff2",
+     "bytes": 41508
+    }
+   }
   },
   {
    "key": "gantry",
    "name": "Gantry",
-   "fontFamily": "Gantry",
-   "file": "gantry.woff2",
    "source": "Anton",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1345,18 +1885,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 57620
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gantry-caps.woff2",
+     "bytes": 57208
+    },
+    "drawn": {
+     "file": "gantry-drawn.woff2",
+     "bytes": 57472
+    }
+   }
   },
   {
    "key": "gantry-sc",
    "name": "Gantry SC",
-   "fontFamily": "Gantry SC",
-   "file": "gantry-sc.woff2",
    "source": "Anton SC",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1368,18 +1915,21 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 54824
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "gantry-sc-drawn.woff2",
+     "bytes": 54760
+    }
+   }
   },
   {
    "key": "gateway-condensed",
    "name": "Gateway Condensed",
-   "fontFamily": "Gateway Condensed",
-   "file": "gateway-condensed.woff2",
    "source": "Encode Sans Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.01,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1391,18 +1941,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 50572
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gateway-condensed-caps.woff2",
+     "bytes": 50196
+    },
+    "drawn": {
+     "file": "gateway-condensed-drawn.woff2",
+     "bytes": 50544
+    }
+   }
   },
   {
    "key": "gateway-semi-expanded",
    "name": "Gateway Semi Expanded",
-   "fontFamily": "Gateway Semi Expanded",
-   "file": "gateway-semi-expanded.woff2",
    "source": "Encode Sans Semi Expanded",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -1414,18 +1971,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 53044
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gateway-semi-expanded-caps.woff2",
+     "bytes": 52732
+    },
+    "drawn": {
+     "file": "gateway-semi-expanded-drawn.woff2",
+     "bytes": 52964
+    }
+   }
   },
   {
    "key": "gazette",
    "name": "Gazette",
-   "fontFamily": "Gazette",
-   "file": "gazette.woff2",
    "source": "Spectral",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1437,18 +2001,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 81136
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gazette-caps.woff2",
+     "bytes": 80780
+    },
+    "caps-italic": {
+     "file": "gazette-caps-italic.woff2",
+     "bytes": 84660
+    },
+    "drawn": {
+     "file": "gazette-drawn.woff2",
+     "bytes": 81120
+    },
+    "drawn-italic": {
+     "file": "gazette-drawn-italic.woff2",
+     "bytes": 84952
+    }
+   }
   },
   {
    "key": "grandstand",
    "name": "Grandstand",
-   "fontFamily": "Grandstand",
-   "file": "grandstand.woff2",
    "source": "Sofia Sans",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1460,18 +2039,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 42760
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "grandstand-caps.woff2",
+     "bytes": 42600
+    },
+    "caps-italic": {
+     "file": "grandstand-caps-italic.woff2",
+     "bytes": 43988
+    },
+    "drawn": {
+     "file": "grandstand-drawn.woff2",
+     "bytes": 42824
+    },
+    "drawn-italic": {
+     "file": "grandstand-drawn-italic.woff2",
+     "bytes": 43956
+    }
+   }
   },
   {
    "key": "grandstand-condensed",
    "name": "Grandstand Condensed",
-   "fontFamily": "Grandstand Condensed",
-   "file": "grandstand-condensed.woff2",
    "source": "Sofia Sans Condensed",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1483,18 +2077,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 44888
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "grandstand-condensed-caps.woff2",
+     "bytes": 44804
+    },
+    "caps-italic": {
+     "file": "grandstand-condensed-caps-italic.woff2",
+     "bytes": 45780
+    },
+    "drawn": {
+     "file": "grandstand-condensed-drawn.woff2",
+     "bytes": 45000
+    },
+    "drawn-italic": {
+     "file": "grandstand-condensed-drawn-italic.woff2",
+     "bytes": 45944
+    }
+   }
   },
   {
    "key": "grandstand-extra-condensed",
    "name": "Grandstand Extra Condensed",
-   "fontFamily": "Grandstand Extra Condensed",
-   "file": "grandstand-extra-condensed.woff2",
    "source": "Sofia Sans Extra Condensed",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1506,18 +2115,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 42448
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "grandstand-extra-condensed-caps.woff2",
+     "bytes": 42392
+    },
+    "caps-italic": {
+     "file": "grandstand-extra-condensed-caps-italic.woff2",
+     "bytes": 42488
+    },
+    "drawn": {
+     "file": "grandstand-extra-condensed-drawn.woff2",
+     "bytes": 42336
+    },
+    "drawn-italic": {
+     "file": "grandstand-extra-condensed-drawn-italic.woff2",
+     "bytes": 42544
+    }
+   }
   },
   {
    "key": "gridiron",
    "name": "Gridiron",
-   "fontFamily": "Gridiron",
-   "file": "gridiron.woff2",
    "source": "Saira",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -1529,18 +2153,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 29080
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gridiron-caps.woff2",
+     "bytes": 28792
+    },
+    "caps-italic": {
+     "file": "gridiron-caps-italic.woff2",
+     "bytes": 30852
+    },
+    "drawn": {
+     "file": "gridiron-drawn.woff2",
+     "bytes": 28960
+    },
+    "drawn-italic": {
+     "file": "gridiron-drawn-italic.woff2",
+     "bytes": 31004
+    }
+   }
   },
   {
    "key": "gridiron-condensed",
    "name": "Gridiron Condensed",
-   "fontFamily": "Gridiron Condensed",
-   "file": "gridiron-condensed.woff2",
    "source": "Saira Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1552,18 +2191,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 34880
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gridiron-condensed-caps.woff2",
+     "bytes": 34608
+    },
+    "drawn": {
+     "file": "gridiron-condensed-drawn.woff2",
+     "bytes": 34856
+    }
+   }
   },
   {
    "key": "gridiron-semi-condensed",
    "name": "Gridiron Semi Condensed",
-   "fontFamily": "Gridiron Semi Condensed",
-   "file": "gridiron-semi-condensed.woff2",
    "source": "Saira Semi Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1575,18 +2221,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 35052
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "gridiron-semi-condensed-caps.woff2",
+     "bytes": 34776
+    },
+    "drawn": {
+     "file": "gridiron-semi-condensed-drawn.woff2",
+     "bytes": 35120
+    }
+   }
   },
   {
    "key": "guard",
    "name": "Guard",
-   "fontFamily": "Guard",
-   "file": "guard.woff2",
    "source": "Ranchers",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1598,18 +2251,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 46844
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "guard-caps.woff2",
+     "bytes": 46888
+    },
+    "drawn": {
+     "file": "guard-drawn.woff2",
+     "bytes": 46976
+    }
+   }
   },
   {
    "key": "herald",
    "name": "Herald",
-   "fontFamily": "Herald",
-   "file": "herald.woff2",
    "source": "Eczar",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1621,18 +2281,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 78740
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "herald-caps.woff2",
+     "bytes": 78912
+    },
+    "drawn": {
+     "file": "herald-drawn.woff2",
+     "bytes": 79060
+    }
+   }
   },
   {
    "key": "heritage",
    "name": "Heritage",
-   "fontFamily": "Heritage",
-   "file": "heritage.woff2",
    "source": "Grenze",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1644,18 +2311,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 27500
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "heritage-caps.woff2",
+     "bytes": 27276
+    },
+    "caps-italic": {
+     "file": "heritage-caps-italic.woff2",
+     "bytes": 29660
+    },
+    "drawn": {
+     "file": "heritage-drawn.woff2",
+     "bytes": 27500
+    },
+    "drawn-italic": {
+     "file": "heritage-drawn-italic.woff2",
+     "bytes": 29932
+    }
+   }
   },
   {
    "key": "horsecollar",
    "name": "Horsecollar",
-   "fontFamily": "Horsecollar",
-   "file": "horsecollar.woff2",
    "source": "Big Shoulders",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1667,18 +2349,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 34412
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "horsecollar-caps.woff2",
+     "bytes": 34228
+    },
+    "drawn": {
+     "file": "horsecollar-drawn.woff2",
+     "bytes": 34380
+    }
+   }
   },
   {
    "key": "huddle",
    "name": "Huddle",
-   "fontFamily": "Huddle",
-   "file": "huddle.woff2",
    "source": "Baloo 2",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.035,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1690,18 +2379,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 95988
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "huddle-caps.woff2",
+     "bytes": 95876
+    },
+    "drawn": {
+     "file": "huddle-drawn.woff2",
+     "bytes": 95764
+    }
+   }
   },
   {
    "key": "human",
    "name": "Human",
-   "fontFamily": "Human",
-   "file": "human.woff2",
    "source": "Passion One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1713,18 +2409,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 10032
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "human-drawn.woff2",
+     "bytes": 10032
+    }
+   }
   },
   {
    "key": "hustle",
    "name": "Hustle",
-   "fontFamily": "Hustle",
-   "file": "hustle.woff2",
    "source": "Jaro",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1736,18 +2435,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 33212
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "hustle-caps.woff2",
+     "bytes": 32912
+    },
+    "drawn": {
+     "file": "hustle-drawn.woff2",
+     "bytes": 33376
+    }
+   }
   },
   {
    "key": "jumbo",
    "name": "Jumbo",
-   "fontFamily": "Jumbo",
-   "file": "jumbo.woff2",
    "source": "Rammetto One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 16,
     "200": 19,
@@ -1759,18 +2465,25 @@
     "800": 54,
     "900": 60
    },
-   "bytes": 27384
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "jumbo-caps.woff2",
+     "bytes": 27212
+    },
+    "drawn": {
+     "file": "jumbo-drawn.woff2",
+     "bytes": 27360
+    }
+   }
   },
   {
    "key": "jumbotron",
    "name": "Jumbotron",
-   "fontFamily": "Jumbotron",
-   "file": "jumbotron.woff2",
    "source": "Tektur",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.035,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1782,18 +2495,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 24892
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "jumbotron-caps.woff2",
+     "bytes": 24976
+    },
+    "drawn": {
+     "file": "jumbotron-drawn.woff2",
+     "bytes": 24972
+    }
+   }
   },
   {
    "key": "keystone-sc",
    "name": "Keystone SC",
-   "fontFamily": "Keystone SC",
-   "file": "keystone-sc.woff2",
    "source": "Holtwood One SC",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 15,
     "200": 18,
@@ -1805,18 +2525,25 @@
     "800": 50,
     "900": 56
    },
-   "bytes": 23444
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "keystone-sc-caps.woff2",
+     "bytes": 23368
+    },
+    "drawn": {
+     "file": "keystone-sc-drawn.woff2",
+     "bytes": 23476
+    }
+   }
   },
   {
    "key": "landmark",
    "name": "Landmark",
-   "fontFamily": "Landmark",
-   "file": "landmark.woff2",
    "source": "League Spartan",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1828,18 +2555,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 22600
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "landmark-caps.woff2",
+     "bytes": 22440
+    },
+    "drawn": {
+     "file": "landmark-drawn.woff2",
+     "bytes": 22684
+    }
+   }
   },
   {
    "key": "lantern",
    "name": "Lantern",
-   "fontFamily": "Lantern",
-   "file": "lantern.woff2",
    "source": "Alegreya Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1851,18 +2585,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 87532
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "lantern-drawn.woff2",
+     "bytes": 87600
+    },
+    "drawn-italic": {
+     "file": "lantern-drawn-italic.woff2",
+     "bytes": 92396
+    }
+   }
   },
   {
    "key": "laurel",
    "name": "Laurel",
-   "fontFamily": "Laurel",
-   "file": "laurel.woff2",
    "source": "Cinzel",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -1874,18 +2615,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 28168
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "laurel-caps.woff2",
+     "bytes": 28128
+    },
+    "drawn": {
+     "file": "laurel-drawn.woff2",
+     "bytes": 28108
+    }
+   }
   },
   {
    "key": "ledger",
    "name": "Ledger",
-   "fontFamily": "Ledger",
-   "file": "ledger.woff2",
    "source": "Roboto Serif",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1897,18 +2645,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 75532
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "ledger-caps.woff2",
+     "bytes": 75056
+    },
+    "caps-italic": {
+     "file": "ledger-caps-italic.woff2",
+     "bytes": 79156
+    },
+    "drawn": {
+     "file": "ledger-drawn.woff2",
+     "bytes": 75240
+    },
+    "drawn-italic": {
+     "file": "ledger-drawn-italic.woff2",
+     "bytes": 79380
+    }
+   }
   },
   {
    "key": "legacy",
    "name": "Legacy",
-   "fontFamily": "Legacy",
-   "file": "legacy.woff2",
    "source": "Rasa",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1920,18 +2683,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 94688
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "legacy-caps.woff2",
+     "bytes": 94496
+    },
+    "caps-italic": {
+     "file": "legacy-caps-italic.woff2",
+     "bytes": 54904
+    },
+    "drawn": {
+     "file": "legacy-drawn.woff2",
+     "bytes": 94704
+    },
+    "drawn-italic": {
+     "file": "legacy-drawn-italic.woff2",
+     "bytes": 54860
+    }
+   }
   },
   {
    "key": "lights",
    "name": "Lights",
-   "fontFamily": "Lights",
-   "file": "lights.woff2",
    "source": "Limelight",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.035,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -1943,18 +2721,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 36860
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "lights-caps.woff2",
+     "bytes": 36984
+    },
+    "drawn": {
+     "file": "lights-drawn.woff2",
+     "bytes": 36848
+    }
+   }
   },
   {
    "key": "map",
    "name": "Map",
-   "fontFamily": "Map",
-   "file": "map.woff2",
    "source": "Pirata One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1966,18 +2751,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 13412
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "map-drawn.woff2",
+     "bytes": 13428
+    }
+   }
   },
   {
    "key": "marker",
    "name": "Marker",
-   "fontFamily": "Marker",
-   "file": "marker.woff2",
    "source": "Protest Riot",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -1989,18 +2777,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 42608
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "marker-caps.woff2",
+     "bytes": 42360
+    },
+    "drawn": {
+     "file": "marker-drawn.woff2",
+     "bytes": 42620
+    }
+   }
   },
   {
    "key": "marquee",
    "name": "Marquee",
-   "fontFamily": "Marquee",
-   "file": "marquee.woff2",
    "source": "Archivo Black",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -2012,18 +2807,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 31124
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "marquee-caps.woff2",
+     "bytes": 31084
+    },
+    "drawn": {
+     "file": "marquee-drawn.woff2",
+     "bytes": 31132
+    }
+   }
   },
   {
    "key": "meister",
    "name": "Meister",
-   "fontFamily": "Meister",
-   "file": "meister.woff2",
    "source": "Grenze Gotisch",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2035,18 +2837,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 36840
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "meister-drawn.woff2",
+     "bytes": 36804
+    }
+   }
   },
   {
    "key": "mod",
    "name": "Mod",
-   "fontFamily": "Mod",
-   "file": "mod.woff2",
    "source": "Dela Gothic One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 16,
     "200": 19,
@@ -2058,18 +2863,25 @@
     "800": 54,
     "900": 60
    },
-   "bytes": 1186584
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "mod-caps.woff2",
+     "bytes": 1186492
+    },
+    "drawn": {
+     "file": "mod-drawn.woff2",
+     "bytes": 1186200
+    }
+   }
   },
   {
    "key": "monolith",
    "name": "Monolith",
-   "fontFamily": "Monolith",
-   "file": "monolith.woff2",
    "source": "Black Han Sans",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 21,
@@ -2081,18 +2893,21 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 190568
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "monolith-drawn.woff2",
+     "bytes": 190428
+    }
+   }
   },
   {
    "key": "montana",
    "name": "Montana",
-   "fontFamily": "Montana",
-   "file": "montana.woff2",
    "source": "Anybody",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -2104,18 +2919,33 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 24816
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "montana-caps.woff2",
+     "bytes": 24572
+    },
+    "caps-italic": {
+     "file": "montana-caps-italic.woff2",
+     "bytes": 26012
+    },
+    "drawn": {
+     "file": "montana-drawn.woff2",
+     "bytes": 24820
+    },
+    "drawn-italic": {
+     "file": "montana-drawn-italic.woff2",
+     "bytes": 26232
+    }
+   }
   },
   {
    "key": "noise",
    "name": "Noise",
-   "fontFamily": "Noise Caps",
-   "file": "noise.woff2",
    "source": "Koulen",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.03,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2127,18 +2957,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 20876
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "noise-caps.woff2",
+     "bytes": 20940
+    }
+   }
   },
   {
    "key": "overspray",
    "name": "Overspray",
-   "fontFamily": "Overspray",
-   "file": "overspray.woff2",
    "source": "Rubik Spray Paint",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -2150,18 +2983,25 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 262184
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "overspray-caps.woff2",
+     "bytes": 261848
+    },
+    "drawn": {
+     "file": "overspray-drawn.woff2",
+     "bytes": 261660
+    }
+   }
   },
   {
    "key": "panorama",
    "name": "Panorama",
-   "fontFamily": "Panorama",
-   "file": "panorama.woff2",
    "source": "Georama",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -2173,18 +3013,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 44752
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "panorama-caps.woff2",
+     "bytes": 44288
+    },
+    "caps-italic": {
+     "file": "panorama-caps-italic.woff2",
+     "bytes": 46552
+    },
+    "drawn": {
+     "file": "panorama-drawn.woff2",
+     "bytes": 44692
+    },
+    "drawn-italic": {
+     "file": "panorama-drawn-italic.woff2",
+     "bytes": 46732
+    }
+   }
   },
   {
    "key": "pennant",
    "name": "Pennant",
-   "fontFamily": "Pennant",
-   "file": "pennant.woff2",
    "source": "Roboto Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2196,18 +3051,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 64820
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "pennant-caps.woff2",
+     "bytes": 64824
+    },
+    "caps-italic": {
+     "file": "pennant-caps-italic.woff2",
+     "bytes": 71452
+    },
+    "drawn": {
+     "file": "pennant-drawn.woff2",
+     "bytes": 65032
+    },
+    "drawn-italic": {
+     "file": "pennant-drawn-italic.woff2",
+     "bytes": 71492
+    }
+   }
   },
   {
    "key": "piston",
    "name": "Piston",
-   "fontFamily": "Piston",
-   "file": "piston.woff2",
    "source": "SUSE",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.025,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2219,18 +3089,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 36536
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "piston-caps.woff2",
+     "bytes": 35724
+    },
+    "caps-italic": {
+     "file": "piston-caps-italic.woff2",
+     "bytes": 37620
+    },
+    "drawn": {
+     "file": "piston-drawn.woff2",
+     "bytes": 36548
+    },
+    "drawn-italic": {
+     "file": "piston-drawn-italic.woff2",
+     "bytes": 38020
+    }
+   }
   },
   {
    "key": "placard",
    "name": "Placard",
-   "fontFamily": "Placard",
-   "file": "placard.woff2",
    "source": "Special Gothic",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2242,18 +3127,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 34300
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "placard-caps.woff2",
+     "bytes": 34176
+    },
+    "drawn": {
+     "file": "placard-drawn.woff2",
+     "bytes": 34428
+    }
+   }
   },
   {
    "key": "playbill",
    "name": "Playbill",
-   "fontFamily": "Playbill",
-   "file": "playbill.woff2",
    "source": "Bevan",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 20,
@@ -2265,18 +3157,33 @@
     "800": 57,
     "900": 64
    },
-   "bytes": 40388
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "playbill-caps.woff2",
+     "bytes": 40040
+    },
+    "caps-italic": {
+     "file": "playbill-caps-italic.woff2",
+     "bytes": 41264
+    },
+    "drawn": {
+     "file": "playbill-drawn.woff2",
+     "bytes": 40396
+    },
+    "drawn-italic": {
+     "file": "playbill-drawn-italic.woff2",
+     "bytes": 41424
+    }
+   }
   },
   {
    "key": "precinct",
    "name": "Precinct",
-   "fontFamily": "Precinct",
-   "file": "precinct.woff2",
    "source": "Geist",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2288,18 +3195,33 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 33232
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "precinct-caps.woff2",
+     "bytes": 33016
+    },
+    "caps-italic": {
+     "file": "precinct-caps-italic.woff2",
+     "bytes": 34312
+    },
+    "drawn": {
+     "file": "precinct-drawn.woff2",
+     "bytes": 33308
+    },
+    "drawn-italic": {
+     "file": "precinct-drawn-italic.woff2",
+     "bytes": 34512
+    }
+   }
   },
   {
    "key": "pylon",
    "name": "Pylon",
-   "fontFamily": "Pylon",
-   "file": "pylon.woff2",
    "source": "League Gothic",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2311,18 +3233,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 16332
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "pylon-caps.woff2",
+     "bytes": 16160
+    },
+    "drawn": {
+     "file": "pylon-drawn.woff2",
+     "bytes": 16376
+    }
+   }
   },
   {
    "key": "quarry",
    "name": "Quarry",
-   "fontFamily": "Quarry",
-   "file": "quarry.woff2",
    "source": "Farro",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2334,18 +3263,25 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 26860
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "quarry-caps.woff2",
+     "bytes": 26792
+    },
+    "drawn": {
+     "file": "quarry-drawn.woff2",
+     "bytes": 26972
+    }
+   }
   },
   {
    "key": "rampart",
    "name": "Rampart",
-   "fontFamily": "Rampart",
-   "file": "rampart.woff2",
    "source": "BBH Bartle",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 13,
     "200": 16,
@@ -2357,18 +3293,21 @@
     "800": 45,
     "900": 50
    },
-   "bytes": 8508
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "rampart-drawn.woff2",
+     "bytes": 8544
+    }
+   }
   },
   {
    "key": "record",
    "name": "Record",
-   "fontFamily": "Record",
-   "file": "record.woff2",
    "source": "Noto Serif",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.002,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2380,18 +3319,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 178112
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "record-caps.woff2",
+     "bytes": 180996
+    },
+    "caps-italic": {
+     "file": "record-caps-italic.woff2",
+     "bytes": 206660
+    },
+    "drawn": {
+     "file": "record-drawn.woff2",
+     "bytes": 178164
+    },
+    "drawn-italic": {
+     "file": "record-drawn-italic.woff2",
+     "bytes": 204184
+    }
+   }
   },
   {
    "key": "redshirt",
    "name": "Redshirt",
-   "fontFamily": "Redshirt",
-   "file": "redshirt.woff2",
    "source": "Grandstander",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.011,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2403,18 +3357,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 43296
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "redshirt-caps.woff2",
+     "bytes": 43036
+    },
+    "caps-italic": {
+     "file": "redshirt-caps-italic.woff2",
+     "bytes": 44512
+    },
+    "drawn": {
+     "file": "redshirt-drawn.woff2",
+     "bytes": 43240
+    },
+    "drawn-italic": {
+     "file": "redshirt-drawn-italic.woff2",
+     "bytes": 44820
+    }
+   }
   },
   {
    "key": "regent-sc",
    "name": "Regent SC",
-   "fontFamily": "Regent SC",
-   "file": "regent-sc.woff2",
    "source": "Ysabeau SC",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": -0.025,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2426,18 +3395,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 44268
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "regent-sc-caps.woff2",
+     "bytes": 44084
+    },
+    "drawn": {
+     "file": "regent-sc-drawn.woff2",
+     "bytes": 44320
+    }
+   }
   },
   {
    "key": "register",
    "name": "Register",
-   "fontFamily": "Register",
-   "file": "register.woff2",
    "source": "Roboto Slab",
    "license": "apache",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2449,18 +3425,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 53932
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "register-caps.woff2",
+     "bytes": 53600
+    },
+    "drawn": {
+     "file": "register-drawn.woff2",
+     "bytes": 53968
+    }
+   }
   },
   {
    "key": "relay",
    "name": "Relay",
-   "fontFamily": "Relay",
-   "file": "relay.woff2",
    "source": "Gemunu Libre",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2472,18 +3455,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 37944
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "relay-caps.woff2",
+     "bytes": 37688
+    },
+    "drawn": {
+     "file": "relay-drawn.woff2",
+     "bytes": 37960
+    }
+   }
   },
   {
    "key": "riff",
    "name": "Riff",
-   "fontFamily": "Riff",
-   "file": "riff.woff2",
    "source": "Recursive",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2495,18 +3485,33 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 75260
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "riff-caps.woff2",
+     "bytes": 74964
+    },
+    "caps-italic": {
+     "file": "riff-caps-italic.woff2",
+     "bytes": 74164
+    },
+    "drawn": {
+     "file": "riff-drawn.woff2",
+     "bytes": 75368
+    },
+    "drawn-italic": {
+     "file": "riff-drawn-italic.woff2",
+     "bytes": 74460
+    }
+   }
   },
   {
    "key": "rookie",
    "name": "Rookie",
-   "fontFamily": "Rookie",
-   "file": "rookie.woff2",
    "source": "Tilt Warp",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.04,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2518,18 +3523,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 24320
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "rookie-drawn.woff2",
+     "bytes": 24344
+    }
+   }
   },
   {
    "key": "roundhouse",
    "name": "Roundhouse",
-   "fontFamily": "Roundhouse",
-   "file": "roundhouse.woff2",
    "source": "Nunito Sans",
    "license": "ofl",
    "weight": 1000,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -2541,18 +3549,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 36664
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "roundhouse-caps.woff2",
+     "bytes": 36340
+    },
+    "caps-italic": {
+     "file": "roundhouse-caps-italic.woff2",
+     "bytes": 38148
+    },
+    "drawn": {
+     "file": "roundhouse-drawn.woff2",
+     "bytes": 36628
+    },
+    "drawn-italic": {
+     "file": "roundhouse-drawn-italic.woff2",
+     "bytes": 38444
+    }
+   }
   },
   {
    "key": "score",
    "name": "Score",
-   "fontFamily": "Score",
-   "file": "score.woff2",
    "source": "Konkhmer Sleokchher",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.03,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -2564,18 +3587,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 436212
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "score-caps.woff2",
+     "bytes": 436328
+    },
+    "drawn": {
+     "file": "score-drawn.woff2",
+     "bytes": 435940
+    }
+   }
   },
   {
    "key": "scoreline",
    "name": "Scoreline",
-   "fontFamily": "Scoreline",
-   "file": "scoreline.woff2",
    "source": "Teko",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2587,18 +3617,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 41972
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "scoreline-caps.woff2",
+     "bytes": 41896
+    },
+    "drawn": {
+     "file": "scoreline-drawn.woff2",
+     "bytes": 41956
+    }
+   }
   },
   {
    "key": "scribe",
    "name": "Scribe",
-   "fontFamily": "Scribe",
-   "file": "scribe.woff2",
    "source": "Oleo Script",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2610,18 +3647,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 14808
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "scribe-drawn.woff2",
+     "bytes": 14800
+    }
+   }
   },
   {
    "key": "signbrush",
    "name": "Signbrush",
-   "fontFamily": "Signbrush Caps",
-   "file": "signbrush.woff2",
    "source": "Lilita One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2633,18 +3673,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 12052
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "signbrush-caps.woff2",
+     "bytes": 12052
+    }
+   }
   },
   {
    "key": "skyline",
    "name": "Skyline",
-   "fontFamily": "Skyline",
-   "file": "skyline.woff2",
    "source": "Zalando Sans Expanded",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 16,
     "200": 19,
@@ -2656,18 +3699,33 @@
     "800": 54,
     "900": 60
    },
-   "bytes": 28240
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "skyline-caps.woff2",
+     "bytes": 28204
+    },
+    "caps-italic": {
+     "file": "skyline-caps-italic.woff2",
+     "bytes": 28924
+    },
+    "drawn": {
+     "file": "skyline-drawn.woff2",
+     "bytes": 28304
+    },
+    "drawn-italic": {
+     "file": "skyline-drawn-italic.woff2",
+     "bytes": 29028
+    }
+   }
   },
   {
    "key": "spire",
    "name": "Spire",
-   "fontFamily": "Spire",
-   "file": "spire.woff2",
    "source": "Antonio",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2679,18 +3737,25 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 16652
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "spire-caps.woff2",
+     "bytes": 16672
+    },
+    "drawn": {
+     "file": "spire-drawn.woff2",
+     "bytes": 16644
+    }
+   }
   },
   {
    "key": "sprint",
    "name": "Sprint",
-   "fontFamily": "Sprint",
-   "file": "sprint.woff2",
    "source": "Asap Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.03,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2702,18 +3767,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 39856
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "sprint-caps.woff2",
+     "bytes": 39564
+    },
+    "caps-italic": {
+     "file": "sprint-caps-italic.woff2",
+     "bytes": 41928
+    },
+    "drawn": {
+     "file": "sprint-drawn.woff2",
+     "bytes": 39884
+    },
+    "drawn-italic": {
+     "file": "sprint-drawn-italic.woff2",
+     "bytes": 42240
+    }
+   }
   },
   {
    "key": "stanchion",
    "name": "Stanchion",
-   "fontFamily": "Stanchion",
-   "file": "stanchion.woff2",
    "source": "BBH Bogle",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.03,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2725,18 +3805,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 7180
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "stanchion-drawn.woff2",
+     "bytes": 7132
+    }
+   }
   },
   {
    "key": "standard",
    "name": "Standard",
-   "fontFamily": "Standard",
-   "file": "standard.woff2",
    "source": "Noto Sans Display",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2748,18 +3831,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 132980
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "standard-caps.woff2",
+     "bytes": 133612
+    },
+    "caps-italic": {
+     "file": "standard-caps-italic.woff2",
+     "bytes": 136260
+    },
+    "drawn": {
+     "file": "standard-drawn.woff2",
+     "bytes": 132712
+    },
+    "drawn-italic": {
+     "file": "standard-drawn-italic.woff2",
+     "bytes": 135708
+    }
+   }
   },
   {
    "key": "steward",
    "name": "Steward",
-   "fontFamily": "Steward",
-   "file": "steward.woff2",
    "source": "Commissioner",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -2771,18 +3869,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 52576
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "steward-caps.woff2",
+     "bytes": 52060
+    },
+    "caps-italic": {
+     "file": "steward-caps-italic.woff2",
+     "bytes": 55804
+    },
+    "drawn": {
+     "file": "steward-drawn.woff2",
+     "bytes": 52488
+    },
+    "drawn-italic": {
+     "file": "steward-drawn-italic.woff2",
+     "bytes": 56320
+    }
+   }
   },
   {
    "key": "strike",
    "name": "Strike",
-   "fontFamily": "Strike",
-   "file": "strike.woff2",
    "source": "Protest Strike",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2794,18 +3907,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 31308
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "strike-caps.woff2",
+     "bytes": 31124
+    },
+    "drawn": {
+     "file": "strike-drawn.woff2",
+     "bytes": 31352
+    }
+   }
   },
   {
    "key": "super",
    "name": "Super",
-   "fontFamily": "Super",
-   "file": "super.woff2",
    "source": "Bangers",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.02,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2817,18 +3937,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 37032
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "super-drawn.woff2",
+     "bytes": 37008
+    }
+   }
   },
   {
    "key": "tally",
    "name": "Tally",
-   "fontFamily": "Tally",
-   "file": "tally.woff2",
    "source": "Khand",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2840,18 +3963,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 106028
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "tally-caps.woff2",
+     "bytes": 106140
+    },
+    "drawn": {
+     "file": "tally-drawn.woff2",
+     "bytes": 105760
+    }
+   }
   },
   {
    "key": "telemetry",
    "name": "Telemetry",
-   "fontFamily": "Telemetry",
-   "file": "telemetry.woff2",
    "source": "Orbitron",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 20,
@@ -2863,18 +3993,25 @@
     "800": 57,
     "900": 64
    },
-   "bytes": 8944
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "telemetry-caps.woff2",
+     "bytes": 8940
+    },
+    "drawn": {
+     "file": "telemetry-drawn.woff2",
+     "bytes": 9016
+    }
+   }
   },
   {
    "key": "ticker",
    "name": "Ticker",
-   "fontFamily": "Ticker",
-   "file": "ticker.woff2",
    "source": "Akshar",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.035,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2886,18 +4023,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 41152
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "ticker-caps.woff2",
+     "bytes": 40956
+    },
+    "drawn": {
+     "file": "ticker-drawn.woff2",
+     "bytes": 41124
+    }
+   }
   },
   {
    "key": "torque",
    "name": "Torque",
-   "fontFamily": "Torque",
-   "file": "torque.woff2",
    "source": "Hubot Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -2909,18 +4053,33 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 39944
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "torque-caps.woff2",
+     "bytes": 39772
+    },
+    "caps-italic": {
+     "file": "torque-caps-italic.woff2",
+     "bytes": 41172
+    },
+    "drawn": {
+     "file": "torque-drawn.woff2",
+     "bytes": 40024
+    },
+    "drawn-italic": {
+     "file": "torque-drawn-italic.woff2",
+     "bytes": 41348
+    }
+   }
   },
   {
    "key": "transit",
    "name": "Transit",
-   "fontFamily": "Transit",
-   "file": "transit.woff2",
    "source": "Barlow",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -2932,18 +4091,33 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 39492
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "transit-caps.woff2",
+     "bytes": 39308
+    },
+    "caps-italic": {
+     "file": "transit-caps-italic.woff2",
+     "bytes": 41704
+    },
+    "drawn": {
+     "file": "transit-drawn.woff2",
+     "bytes": 39500
+    },
+    "drawn-italic": {
+     "file": "transit-drawn-italic.woff2",
+     "bytes": 41916
+    }
+   }
   },
   {
    "key": "transit-condensed",
    "name": "Transit Condensed",
-   "fontFamily": "Transit Condensed",
-   "file": "transit-condensed.woff2",
    "source": "Barlow Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.015,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2955,18 +4129,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 38664
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "transit-condensed-caps.woff2",
+     "bytes": 38572
+    },
+    "caps-italic": {
+     "file": "transit-condensed-caps-italic.woff2",
+     "bytes": 40820
+    },
+    "drawn": {
+     "file": "transit-condensed-drawn.woff2",
+     "bytes": 38704
+    },
+    "drawn-italic": {
+     "file": "transit-condensed-drawn-italic.woff2",
+     "bytes": 40968
+    }
+   }
   },
   {
    "key": "transit-semi-condensed",
    "name": "Transit Semi Condensed",
-   "fontFamily": "Transit Semi Condensed",
-   "file": "transit-semi-condensed.woff2",
    "source": "Barlow Semi Condensed",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -2978,18 +4167,33 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 40792
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "transit-semi-condensed-caps.woff2",
+     "bytes": 40596
+    },
+    "caps-italic": {
+     "file": "transit-semi-condensed-caps-italic.woff2",
+     "bytes": 42784
+    },
+    "drawn": {
+     "file": "transit-semi-condensed-drawn.woff2",
+     "bytes": 40676
+    },
+    "drawn-italic": {
+     "file": "transit-semi-condensed-drawn-italic.woff2",
+     "bytes": 42984
+    }
+   }
   },
   {
    "key": "trestle",
    "name": "Trestle",
-   "fontFamily": "Trestle",
-   "file": "trestle.woff2",
    "source": "Moderustic",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -3001,18 +4205,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 59788
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "trestle-caps.woff2",
+     "bytes": 59608
+    },
+    "drawn": {
+     "file": "trestle-drawn.woff2",
+     "bytes": 59924
+    }
+   }
   },
   {
    "key": "triple",
    "name": "Triple",
-   "fontFamily": "Triple Caps",
-   "file": "triple.woff2",
    "source": "Staatliches",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.015,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3024,18 +4235,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 23268
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "triple-caps.woff2",
+     "bytes": 23284
+    }
+   }
   },
   {
    "key": "trophy",
    "name": "Trophy",
-   "fontFamily": "Trophy",
-   "file": "trophy.woff2",
    "source": "Ultra",
    "license": "apache",
    "weight": 400,
    "letterSpacing": 0,
-   "caps": false,
    "sizes": {
     "100": 15,
     "200": 18,
@@ -3047,18 +4261,25 @@
     "800": 52,
     "900": 58
    },
-   "bytes": 19320
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "trophy-caps.woff2",
+     "bytes": 19404
+    },
+    "drawn": {
+     "file": "trophy-drawn.woff2",
+     "bytes": 19236
+    }
+   }
   },
   {
    "key": "tunnel",
    "name": "Tunnel",
-   "fontFamily": "Tunnel",
-   "file": "tunnel.woff2",
    "source": "Kanit",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.005,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -3070,18 +4291,33 @@
     "800": 64,
     "900": 72
    },
-   "bytes": 50624
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "tunnel-caps.woff2",
+     "bytes": 50496
+    },
+    "caps-italic": {
+     "file": "tunnel-caps-italic.woff2",
+     "bytes": 54148
+    },
+    "drawn": {
+     "file": "tunnel-drawn.woff2",
+     "bytes": 50708
+    },
+    "drawn-italic": {
+     "file": "tunnel-drawn-italic.woff2",
+     "bytes": 54452
+    }
+   }
   },
   {
    "key": "turf",
    "name": "Turf",
-   "fontFamily": "Turf",
-   "file": "turf.woff2",
    "source": "Tillana",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.05,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 21,
@@ -3093,18 +4329,25 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 95512
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "turf-caps.woff2",
+     "bytes": 95724
+    },
+    "drawn": {
+     "file": "turf-drawn.woff2",
+     "bytes": 95656
+    }
+   }
   },
   {
    "key": "turnstile",
    "name": "Turnstile",
-   "fontFamily": "Turnstile",
-   "file": "turnstile.woff2",
    "source": "Bebas Neue",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.04,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3116,18 +4359,21 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 21576
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "turnstile-drawn.woff2",
+     "bytes": 21460
+    }
+   }
   },
   {
    "key": "varsity",
    "name": "Varsity",
-   "fontFamily": "Varsity Caps",
-   "file": "varsity.woff2",
    "source": "Alumni Sans",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0.025,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3139,18 +4385,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 32340
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "varsity-caps.woff2",
+     "bytes": 32268
+    },
+    "caps-italic": {
+     "file": "varsity-caps-italic.woff2",
+     "bytes": 34480
+    }
+   }
   },
   {
    "key": "varsity-sc",
    "name": "Varsity SC",
-   "fontFamily": "Varsity SC Caps",
-   "file": "varsity-sc.woff2",
    "source": "Alumni Sans SC",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": 0,
-   "caps": true,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3162,18 +4415,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 29552
+   "capsOnly": true,
+   "cuts": {
+    "caps": {
+     "file": "varsity-sc-caps.woff2",
+     "bytes": 29660
+    },
+    "caps-italic": {
+     "file": "varsity-sc-caps-italic.woff2",
+     "bytes": 31848
+    }
+   }
   },
   {
    "key": "vector",
    "name": "Vector",
-   "fontFamily": "Vector",
-   "file": "vector.woff2",
    "source": "Red Hat Display",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.01,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -3185,18 +4445,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 19324
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "vector-caps.woff2",
+     "bytes": 19196
+    },
+    "caps-italic": {
+     "file": "vector-caps-italic.woff2",
+     "bytes": 20024
+    },
+    "drawn": {
+     "file": "vector-drawn.woff2",
+     "bytes": 19340
+    },
+    "drawn-italic": {
+     "file": "vector-drawn-italic.woff2",
+     "bytes": 20108
+    }
+   }
   },
   {
    "key": "voltage",
    "name": "Voltage",
-   "fontFamily": "Voltage",
-   "file": "voltage.woff2",
    "source": "Exo 2",
    "license": "ofl",
    "weight": 900,
    "letterSpacing": -0.015,
-   "caps": false,
    "sizes": {
     "100": 19,
     "200": 23,
@@ -3208,18 +4483,33 @@
     "800": 66,
     "900": 74
    },
-   "bytes": 45664
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "voltage-caps.woff2",
+     "bytes": 44532
+    },
+    "caps-italic": {
+     "file": "voltage-caps-italic.woff2",
+     "bytes": 47168
+    },
+    "drawn": {
+     "file": "voltage-drawn.woff2",
+     "bytes": 45780
+    },
+    "drawn-italic": {
+     "file": "voltage-drawn-italic.woff2",
+     "bytes": 47828
+    }
+   }
   },
   {
    "key": "weightshift",
    "name": "Weightshift",
-   "fontFamily": "Weightshift",
-   "file": "weightshift.woff2",
    "source": "Shrikhand",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": 0.011,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -3231,18 +4521,21 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 60568
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "weightshift-drawn.woff2",
+     "bytes": 60560
+    }
+   }
   },
   {
    "key": "wideout",
    "name": "Wideout",
-   "fontFamily": "Wideout",
-   "file": "wideout.woff2",
    "source": "Goldman",
    "license": "ofl",
    "weight": 700,
    "letterSpacing": -0.025,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 22,
@@ -3254,18 +4547,25 @@
     "800": 63,
     "900": 70
    },
-   "bytes": 32040
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "wideout-caps.woff2",
+     "bytes": 31776
+    },
+    "drawn": {
+     "file": "wideout-drawn.woff2",
+     "bytes": 31976
+    }
+   }
   },
   {
    "key": "woah",
    "name": "Woah",
-   "fontFamily": "Woah",
-   "file": "woah.woff2",
    "source": "Sigmar One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.045,
-   "caps": false,
    "sizes": {
     "100": 18,
     "200": 21,
@@ -3277,18 +4577,21 @@
     "800": 61,
     "900": 68
    },
-   "bytes": 70000
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "woah-drawn.woff2",
+     "bytes": 70032
+    }
+   }
   },
   {
    "key": "woolie",
    "name": "Woolie",
-   "fontFamily": "Woolie",
-   "file": "woolie.woff2",
    "source": "Chango",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.05,
-   "caps": false,
    "sizes": {
     "100": 17,
     "200": 21,
@@ -3300,18 +4603,21 @@
     "800": 59,
     "900": 66
    },
-   "bytes": 15872
+   "capsOnly": false,
+   "cuts": {
+    "drawn": {
+     "file": "woolie-drawn.woff2",
+     "bytes": 15872
+    }
+   }
   },
   {
    "key": "wrap",
    "name": "Wrap",
-   "fontFamily": "Wrap",
-   "file": "wrap.woff2",
    "source": "Ceviche One",
    "license": "ofl",
    "weight": 400,
    "letterSpacing": -0.001,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3323,18 +4629,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 17012
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "wrap-caps.woff2",
+     "bytes": 17084
+    },
+    "drawn": {
+     "file": "wrap-drawn.woff2",
+     "bytes": 17000
+    }
+   }
   },
   {
    "key": "yearbook",
    "name": "Yearbook",
-   "fontFamily": "Yearbook",
-   "file": "yearbook.woff2",
    "source": "Rokkitt",
    "license": "ofl",
    "weight": 800,
    "letterSpacing": -0.005,
-   "caps": false,
    "sizes": {
     "100": 20,
     "200": 24,
@@ -3346,7 +4659,25 @@
     "800": 68,
     "900": 76
    },
-   "bytes": 26736
+   "capsOnly": false,
+   "cuts": {
+    "caps": {
+     "file": "yearbook-caps.woff2",
+     "bytes": 26544
+    },
+    "caps-italic": {
+     "file": "yearbook-caps-italic.woff2",
+     "bytes": 27616
+    },
+    "drawn": {
+     "file": "yearbook-drawn.woff2",
+     "bytes": 26740
+    },
+    "drawn-italic": {
+     "file": "yearbook-drawn-italic.woff2",
+     "bytes": 27740
+    }
+   }
   }
  ]
 }

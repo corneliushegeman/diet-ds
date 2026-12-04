@@ -18,13 +18,13 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | V2 | Spacing is one of `0 2 4 8 12 16 20 24 32 40 48 64 80`. Nothing between. |
 | V3 | Text is one of the text styles in §3. Never set font size, weight, line height or letter spacing. |
 | V4 | Corner radius is one of the four roles: `control` `field` `card` `sheet`. Never a number. |
-| V5 | Settings (mode, display face, corners, icon style) are set once for the whole document. Never on one element. |
+| V5 | Settings (mode, accent, display face, display caps and italic, corners, icon style) are set once for the whole document. Never on one element. |
 
 ## 2. Colour
 
 | Id | Rule |
 |---|---|
-| C1 | The interface is black, white and grey. `accent` is black in light mode and white in dark. |
+| C1 | The interface is black, white and grey. `accent` is black in light mode and white in dark, unless the document sets an accent colour. Never choose one yourself. |
 | C2 | Colour appears only for status (`positive` `warning` `negative` `info`) or as content: a photo, a chart, a record's own colour. |
 | C3 | Status colour marks a state. It is never decoration, a background for a section, or a brand. |
 | C4 | No gradients, except a scrim over a photo. |
@@ -80,14 +80,13 @@ These are the defaults. Each one is wrong here even when every value in it is a 
 | Id | Never |
 |---|---|
 | U1 | A coloured bar down one side of a card, callout or quote. |
-| U2 | An icon inside a tinted circle or rounded square, as a feature list or empty state. |
+| U2 | An icon in a holder that is out of balance: the icon must be half the holder (`holder40` holds 20). A holder is `wash`, never a tint or a colour. |
 | U3 | Three or four feature cards in a row, each with an icon, a heading and a sentence. |
-| U4 | A hero with a big centred headline, a grey subline and two buttons side by side. |
 | U5 | Pills or badges on everything. A tag marks a real category; most items need none. |
 | U6 | Emoji in UI text. |
 | U7 | Small uppercase letter-spaced labels above sections ("FEATURES", "PRICING"). |
-| U8 | Purple, indigo or blue-to-purple anything. A blue primary button. |
-| U9 | Frosted glass, blur, glow, neon, gradient text. |
+| U8 | Choosing a colour the person did not set: purple, indigo, blue-to-purple, a blue primary button. Colour comes from the accent setting. |
+| U9 | Glow: a coloured shadow or halo around text or shapes. |
 | U10 | Drop shadows on cards, buttons or inputs. |
 | U11 | Decorative dividers, dots or lines that separate nothing. |
 | U12 | A border plus a fill plus a shadow on the same thing. Pick the fill. |
@@ -114,6 +113,7 @@ you can edit like any other. In HTML it is one class on the outer element.
 | On/off | `switch` |
 | A category | `tag` |
 | On top of the page | `sheet` (the only `raised` with a shadow) |
+| An icon that needs a shape | `holder` (sizes 32–80, icon half; `square` for the field radius) |
 
 ## 8. Content
 
