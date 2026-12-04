@@ -106,10 +106,10 @@
 @font-face { font-family: 'Diet Skyline caps-italic'; src: url('../fonts/display/skyline-caps-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Skyline standard'; src: url('../fonts/display/skyline-standard.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Skyline caps'; src: url('../fonts/display/skyline-caps.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Slim Shake standard-italic'; src: url('../fonts/display/slim-shake-standard-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Slim Shake caps-italic'; src: url('../fonts/display/slim-shake-caps-italic.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Slim Shake standard'; src: url('../fonts/display/slim-shake-standard.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Diet Slim Shake caps'; src: url('../fonts/display/slim-shake-caps.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim standard-italic'; src: url('../fonts/display/slim-standard-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim caps-italic'; src: url('../fonts/display/slim-caps-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim standard'; src: url('../fonts/display/slim-standard.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Diet Slim caps'; src: url('../fonts/display/slim-caps.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Steward standard-italic'; src: url('../fonts/display/steward-standard-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Steward caps-italic'; src: url('../fonts/display/steward-caps-italic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Diet Steward standard'; src: url('../fonts/display/steward-standard.woff2') format('woff2'); font-display: swap; }
@@ -879,8 +879,8 @@
 :root[data-display="skyline"][data-display-case="caps"] { --display-font: 'Diet Skyline caps', 'Inter', sans-serif; }
 :root[data-display="skyline"][data-display-style="italic"] { --display-font: 'Diet Skyline standard-italic', 'Inter', sans-serif; }
 :root[data-display="skyline"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Skyline caps-italic', 'Inter', sans-serif; }
-:root[data-display="slim-shake"] {
-  --display-font: 'Diet Slim Shake standard', 'Inter', sans-serif;
+:root[data-display="slim"] {
+  --display-font: 'Diet Slim standard', 'Inter', sans-serif;
   --display-weight: 900;
   --display-tracking: -0.02em;
   --display-100: 20px;
@@ -893,9 +893,9 @@
   --display-800: 68px;
   --display-900: 76px;
 }
-:root[data-display="slim-shake"][data-display-case="caps"] { --display-font: 'Diet Slim Shake caps', 'Inter', sans-serif; }
-:root[data-display="slim-shake"][data-display-style="italic"] { --display-font: 'Diet Slim Shake standard-italic', 'Inter', sans-serif; }
-:root[data-display="slim-shake"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Slim Shake caps-italic', 'Inter', sans-serif; }
+:root[data-display="slim"][data-display-case="caps"] { --display-font: 'Diet Slim caps', 'Inter', sans-serif; }
+:root[data-display="slim"][data-display-style="italic"] { --display-font: 'Diet Slim standard-italic', 'Inter', sans-serif; }
+:root[data-display="slim"][data-display-case="caps"][data-display-style="italic"] { --display-font: 'Diet Slim caps-italic', 'Inter', sans-serif; }
 :root[data-display="steward"] {
   --display-font: 'Diet Steward standard', 'Inter', sans-serif;
   --display-weight: 900;

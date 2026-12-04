@@ -1,6 +1,6 @@
 {
  "count": 44,
- "bytes": 8161412,
+ "bytes": 8161380,
  "lineHeights": {
   "100": 20,
   "200": 24,
@@ -37,19 +37,19 @@
    "cuts": {
     "standard-italic": {
      "file": "almanac-standard-italic.woff2",
-     "bytes": 64904
+     "bytes": 65000
     },
     "caps-italic": {
      "file": "almanac-caps-italic.woff2",
-     "bytes": 64700
+     "bytes": 64572
     },
     "standard": {
      "file": "almanac-standard.woff2",
-     "bytes": 64336
+     "bytes": 64256
     },
     "caps": {
      "file": "almanac-caps.woff2",
-     "bytes": 63900
+     "bytes": 64080
     }
    }
   },
@@ -77,19 +77,19 @@
    "cuts": {
     "standard-italic": {
      "file": "annals-standard-italic.woff2",
-     "bytes": 24156
+     "bytes": 24148
     },
     "caps-italic": {
      "file": "annals-caps-italic.woff2",
-     "bytes": 23968
+     "bytes": 23976
     },
     "standard": {
      "file": "annals-standard.woff2",
-     "bytes": 22468
+     "bytes": 22384
     },
     "caps": {
      "file": "annals-caps.woff2",
-     "bytes": 22216
+     "bytes": 22260
     }
    }
   },
@@ -117,7 +117,7 @@
    "cuts": {
     "standard": {
      "file": "anvil-standard.woff2",
-     "bytes": 13036
+     "bytes": 12956
     }
    }
   },
@@ -145,11 +145,11 @@
    "cuts": {
     "standard": {
      "file": "banner-standard.woff2",
-     "bytes": 30304
+     "bytes": 30396
     },
     "caps": {
      "file": "banner-caps.woff2",
-     "bytes": 30144
+     "bytes": 30220
     }
    }
   },
@@ -177,19 +177,19 @@
    "cuts": {
     "standard-italic": {
      "file": "beacon-standard-italic.woff2",
-     "bytes": 31956
+     "bytes": 31932
     },
     "caps-italic": {
      "file": "beacon-caps-italic.woff2",
-     "bytes": 31628
+     "bytes": 31748
     },
     "standard": {
      "file": "beacon-standard.woff2",
-     "bytes": 30844
+     "bytes": 30772
     },
     "caps": {
      "file": "beacon-caps.woff2",
-     "bytes": 30548
+     "bytes": 30512
     }
    }
   },
@@ -217,11 +217,11 @@
    "cuts": {
     "standard": {
      "file": "bollard-standard.woff2",
-     "bytes": 26236
+     "bytes": 26260
     },
     "caps": {
      "file": "bollard-caps.woff2",
-     "bytes": 26092
+     "bytes": 26164
     }
    }
   },
@@ -249,19 +249,19 @@
    "cuts": {
     "standard-italic": {
      "file": "bulwark-standard-italic.woff2",
-     "bytes": 55748
+     "bytes": 55676
     },
     "caps-italic": {
      "file": "bulwark-caps-italic.woff2",
-     "bytes": 55400
+     "bytes": 55272
     },
     "standard": {
      "file": "bulwark-standard.woff2",
-     "bytes": 52484
+     "bytes": 52512
     },
     "caps": {
      "file": "bulwark-caps.woff2",
-     "bytes": 52408
+     "bytes": 52336
     }
    }
   },
@@ -289,19 +289,19 @@
    "cuts": {
     "standard-italic": {
      "file": "cassette-standard-italic.woff2",
-     "bytes": 37972
+     "bytes": 38032
     },
     "caps-italic": {
      "file": "cassette-caps-italic.woff2",
-     "bytes": 37544
+     "bytes": 37744
     },
     "standard": {
      "file": "cassette-standard.woff2",
-     "bytes": 36416
+     "bytes": 36380
     },
     "caps": {
      "file": "cassette-caps.woff2",
-     "bytes": 35832
+     "bytes": 35940
     }
    }
   },
@@ -329,19 +329,19 @@
    "cuts": {
     "standard-italic": {
      "file": "chassis-standard-italic.woff2",
-     "bytes": 34128
+     "bytes": 34044
     },
     "caps-italic": {
      "file": "chassis-caps-italic.woff2",
-     "bytes": 34152
+     "bytes": 34144
     },
     "standard": {
      "file": "chassis-standard.woff2",
-     "bytes": 34176
+     "bytes": 34164
     },
     "caps": {
      "file": "chassis-caps.woff2",
-     "bytes": 34040
+     "bytes": 34012
     }
    }
   },
@@ -369,19 +369,19 @@
    "cuts": {
     "standard-italic": {
      "file": "chisel-standard-italic.woff2",
-     "bytes": 28832
+     "bytes": 28848
     },
     "caps-italic": {
      "file": "chisel-caps-italic.woff2",
-     "bytes": 28648
+     "bytes": 28644
     },
     "standard": {
      "file": "chisel-standard.woff2",
-     "bytes": 26848
+     "bytes": 26796
     },
     "caps": {
      "file": "chisel-caps.woff2",
-     "bytes": 26496
+     "bytes": 26480
     }
    }
   },
@@ -409,11 +409,11 @@
    "cuts": {
     "standard-italic": {
      "file": "chronicle-standard-italic.woff2",
-     "bytes": 59424
+     "bytes": 59656
     },
     "standard": {
      "file": "chronicle-standard.woff2",
-     "bytes": 63748
+     "bytes": 63864
     }
    }
   },
@@ -441,7 +441,7 @@
    "cuts": {
     "standard": {
      "file": "circle-standard.woff2",
-     "bytes": 31496
+     "bytes": 31460
     }
    }
   },
@@ -469,11 +469,11 @@
    "cuts": {
     "standard": {
      "file": "cornerstone-standard.woff2",
-     "bytes": 34476
+     "bytes": 34436
     },
     "caps": {
      "file": "cornerstone-caps.woff2",
-     "bytes": 34368
+     "bytes": 34356
     }
    }
   },
@@ -501,7 +501,7 @@
    "cuts": {
     "standard": {
      "file": "esteemed-standard.woff2",
-     "bytes": 94420
+     "bytes": 94408
     }
    }
   },
@@ -529,11 +529,11 @@
    "cuts": {
     "standard": {
      "file": "founders-standard.woff2",
-     "bytes": 40148
+     "bytes": 40084
     },
     "caps": {
      "file": "founders-caps.woff2",
-     "bytes": 39952
+     "bytes": 39872
     }
    }
   },
@@ -561,19 +561,19 @@
    "cuts": {
     "standard-italic": {
      "file": "foundry-standard-italic.woff2",
-     "bytes": 41560
+     "bytes": 41588
     },
     "caps-italic": {
      "file": "foundry-caps-italic.woff2",
-     "bytes": 41400
+     "bytes": 41444
     },
     "standard": {
      "file": "foundry-standard.woff2",
-     "bytes": 40016
+     "bytes": 39696
     },
     "caps": {
      "file": "foundry-caps.woff2",
-     "bytes": 39804
+     "bytes": 39704
     }
    }
   },
@@ -601,11 +601,11 @@
    "cuts": {
     "standard": {
      "file": "herald-standard.woff2",
-     "bytes": 78868
+     "bytes": 79016
     },
     "caps": {
      "file": "herald-caps.woff2",
-     "bytes": 78996
+     "bytes": 78876
     }
    }
   },
@@ -633,19 +633,19 @@
    "cuts": {
     "standard-italic": {
      "file": "heritage-standard-italic.woff2",
-     "bytes": 29896
+     "bytes": 29948
     },
     "caps-italic": {
      "file": "heritage-caps-italic.woff2",
-     "bytes": 29608
+     "bytes": 29636
     },
     "standard": {
      "file": "heritage-standard.woff2",
-     "bytes": 27460
+     "bytes": 27492
     },
     "caps": {
      "file": "heritage-caps.woff2",
-     "bytes": 27304
+     "bytes": 27336
     }
    }
   },
@@ -673,11 +673,11 @@
    "cuts": {
     "standard": {
      "file": "jerky-standard.woff2",
-     "bytes": 23468
+     "bytes": 23412
     },
     "caps": {
      "file": "jerky-caps.woff2",
-     "bytes": 23356
+     "bytes": 23352
     }
    }
   },
@@ -705,11 +705,11 @@
    "cuts": {
     "standard": {
      "file": "laurel-standard.woff2",
-     "bytes": 28128
+     "bytes": 28096
     },
     "caps": {
      "file": "laurel-caps.woff2",
-     "bytes": 28112
+     "bytes": 28156
     }
    }
   },
@@ -737,19 +737,19 @@
    "cuts": {
     "standard-italic": {
      "file": "ledger-standard-italic.woff2",
-     "bytes": 79356
+     "bytes": 79472
     },
     "caps-italic": {
      "file": "ledger-caps-italic.woff2",
-     "bytes": 78988
+     "bytes": 79088
     },
     "standard": {
      "file": "ledger-standard.woff2",
-     "bytes": 75232
+     "bytes": 75276
     },
     "caps": {
      "file": "ledger-caps.woff2",
-     "bytes": 75108
+     "bytes": 75196
     }
    }
   },
@@ -777,11 +777,11 @@
    "cuts": {
     "standard": {
      "file": "minivan-standard.woff2",
-     "bytes": 34996
+     "bytes": 34924
     },
     "caps": {
      "file": "minivan-caps.woff2",
-     "bytes": 34756
+     "bytes": 34692
     }
    }
   },
@@ -809,19 +809,19 @@
    "cuts": {
     "standard-italic": {
      "file": "mixtape-standard-italic.woff2",
-     "bytes": 79144
+     "bytes": 79200
     },
     "caps-italic": {
      "file": "mixtape-caps-italic.woff2",
-     "bytes": 78808
+     "bytes": 79112
     },
     "standard": {
      "file": "mixtape-standard.woff2",
-     "bytes": 79220
+     "bytes": 79212
     },
     "caps": {
      "file": "mixtape-caps.woff2",
-     "bytes": 78952
+     "bytes": 78812
     }
    }
   },
@@ -849,11 +849,11 @@
    "cuts": {
     "standard": {
      "file": "mod-standard.woff2",
-     "bytes": 1186536
+     "bytes": 1186156
     },
     "caps": {
      "file": "mod-caps.woff2",
-     "bytes": 1186088
+     "bytes": 1185704
     }
    }
   },
@@ -881,19 +881,19 @@
    "cuts": {
     "standard-italic": {
      "file": "panorama-standard-italic.woff2",
-     "bytes": 46768
+     "bytes": 46776
     },
     "caps-italic": {
      "file": "panorama-caps-italic.woff2",
-     "bytes": 46620
+     "bytes": 46512
     },
     "standard": {
      "file": "panorama-standard.woff2",
-     "bytes": 44736
+     "bytes": 44636
     },
     "caps": {
      "file": "panorama-caps.woff2",
-     "bytes": 44344
+     "bytes": 44356
     }
    }
   },
@@ -921,11 +921,11 @@
    "cuts": {
     "standard": {
      "file": "placard-standard.woff2",
-     "bytes": 34444
+     "bytes": 34600
     },
     "caps": {
      "file": "placard-caps.woff2",
-     "bytes": 34120
+     "bytes": 34276
     }
    }
   },
@@ -953,15 +953,15 @@
    "cuts": {
     "standard-italic": {
      "file": "pleats-standard-italic.woff2",
-     "bytes": 36556
+     "bytes": 36624
     },
     "caps-italic": {
      "file": "pleats-caps-italic.woff2",
-     "bytes": 36460
+     "bytes": 36408
     },
     "standard": {
      "file": "pleats-standard.woff2",
-     "bytes": 30204
+     "bytes": 30144
     },
     "caps": {
      "file": "pleats-caps.woff2",
@@ -993,7 +993,7 @@
    "cuts": {
     "standard": {
      "file": "pocket-pet-standard.woff2",
-     "bytes": 24284
+     "bytes": 24320
     }
    }
   },
@@ -1021,19 +1021,19 @@
    "cuts": {
     "standard-italic": {
      "file": "precinct-standard-italic.woff2",
-     "bytes": 34488
+     "bytes": 34460
     },
     "caps-italic": {
      "file": "precinct-caps-italic.woff2",
-     "bytes": 34392
+     "bytes": 34364
     },
     "standard": {
      "file": "precinct-standard.woff2",
-     "bytes": 33212
+     "bytes": 33160
     },
     "caps": {
      "file": "precinct-caps.woff2",
-     "bytes": 33000
+     "bytes": 33072
     }
    }
   },
@@ -1061,7 +1061,7 @@
    "cuts": {
     "standard": {
      "file": "protein-standard.woff2",
-     "bytes": 60724
+     "bytes": 60580
     }
    }
   },
@@ -1089,11 +1089,11 @@
    "cuts": {
     "standard": {
      "file": "quarry-standard.woff2",
-     "bytes": 26912
+     "bytes": 26888
     },
     "caps": {
      "file": "quarry-caps.woff2",
-     "bytes": 26852
+     "bytes": 26804
     }
    }
   },
@@ -1121,19 +1121,19 @@
    "cuts": {
     "standard-italic": {
      "file": "record-standard-italic.woff2",
-     "bytes": 204132
+     "bytes": 204200
     },
     "caps-italic": {
      "file": "record-caps-italic.woff2",
-     "bytes": 206968
+     "bytes": 206884
     },
     "standard": {
      "file": "record-standard.woff2",
-     "bytes": 178132
+     "bytes": 178128
     },
     "caps": {
      "file": "record-caps.woff2",
-     "bytes": 180960
+     "bytes": 180940
     }
    }
   },
@@ -1161,19 +1161,19 @@
    "cuts": {
     "standard-italic": {
      "file": "riff-standard-italic.woff2",
-     "bytes": 74392
+     "bytes": 74464
     },
     "caps-italic": {
      "file": "riff-caps-italic.woff2",
-     "bytes": 74232
+     "bytes": 74324
     },
     "standard": {
      "file": "riff-standard.woff2",
-     "bytes": 75396
+     "bytes": 75224
     },
     "caps": {
      "file": "riff-caps.woff2",
-     "bytes": 75156
+     "bytes": 75116
     }
    }
   },
@@ -1201,11 +1201,11 @@
    "cuts": {
     "standard": {
      "file": "scrunchie-standard.woff2",
-     "bytes": 46980
+     "bytes": 47008
     },
     "caps": {
      "file": "scrunchie-caps.woff2",
-     "bytes": 46796
+     "bytes": 46880
     }
    }
   },
@@ -1233,11 +1233,11 @@
    "cuts": {
     "standard": {
      "file": "shoulder-pad-standard.woff2",
-     "bytes": 34440
+     "bytes": 34304
     },
     "caps": {
      "file": "shoulder-pad-caps.woff2",
-     "bytes": 34116
+     "bytes": 34092
     }
    }
   },
@@ -1265,25 +1265,25 @@
    "cuts": {
     "standard-italic": {
      "file": "skyline-standard-italic.woff2",
-     "bytes": 28928
+     "bytes": 29024
     },
     "caps-italic": {
      "file": "skyline-caps-italic.woff2",
-     "bytes": 28992
+     "bytes": 28860
     },
     "standard": {
      "file": "skyline-standard.woff2",
-     "bytes": 28372
+     "bytes": 28404
     },
     "caps": {
      "file": "skyline-caps.woff2",
-     "bytes": 28156
+     "bytes": 28152
     }
    }
   },
   {
-   "key": "slim-shake",
-   "name": "Slim Shake",
+   "key": "slim",
+   "name": "Slim",
    "category": "Sans-serif",
    "lane": "Neo-grotesque",
    "source": "Roboto Condensed",
@@ -1304,20 +1304,20 @@
    "capsOnly": false,
    "cuts": {
     "standard-italic": {
-     "file": "slim-shake-standard-italic.woff2",
-     "bytes": 71496
+     "file": "slim-standard-italic.woff2",
+     "bytes": 71576
     },
     "caps-italic": {
-     "file": "slim-shake-caps-italic.woff2",
-     "bytes": 71472
+     "file": "slim-caps-italic.woff2",
+     "bytes": 71616
     },
     "standard": {
-     "file": "slim-shake-standard.woff2",
-     "bytes": 64584
+     "file": "slim-standard.woff2",
+     "bytes": 64892
     },
     "caps": {
-     "file": "slim-shake-caps.woff2",
-     "bytes": 64848
+     "file": "slim-caps.woff2",
+     "bytes": 64844
     }
    }
   },
@@ -1345,19 +1345,19 @@
    "cuts": {
     "standard-italic": {
      "file": "steward-standard-italic.woff2",
-     "bytes": 56132
+     "bytes": 56372
     },
     "caps-italic": {
      "file": "steward-caps-italic.woff2",
-     "bytes": 55940
+     "bytes": 55820
     },
     "standard": {
      "file": "steward-standard.woff2",
-     "bytes": 52628
+     "bytes": 52680
     },
     "caps": {
      "file": "steward-caps.woff2",
-     "bytes": 52116
+     "bytes": 52088
     }
    }
   },
@@ -1385,7 +1385,7 @@
    "cuts": {
     "caps": {
      "file": "surge-caps.woff2",
-     "bytes": 21316
+     "bytes": 21352
     }
    }
   },
@@ -1413,19 +1413,19 @@
    "cuts": {
     "standard-italic": {
      "file": "torque-standard-italic.woff2",
-     "bytes": 41408
+     "bytes": 41396
     },
     "caps-italic": {
      "file": "torque-caps-italic.woff2",
-     "bytes": 41196
+     "bytes": 41144
     },
     "standard": {
      "file": "torque-standard.woff2",
-     "bytes": 39740
+     "bytes": 39864
     },
     "caps": {
      "file": "torque-caps.woff2",
-     "bytes": 39732
+     "bytes": 39744
     }
    }
   },
@@ -1453,19 +1453,19 @@
    "cuts": {
     "standard-italic": {
      "file": "transit-standard-italic.woff2",
-     "bytes": 42956
+     "bytes": 42912
     },
     "caps-italic": {
      "file": "transit-caps-italic.woff2",
-     "bytes": 42728
+     "bytes": 42820
     },
     "standard": {
      "file": "transit-standard.woff2",
-     "bytes": 40752
+     "bytes": 40716
     },
     "caps": {
      "file": "transit-caps.woff2",
-     "bytes": 40544
+     "bytes": 40476
     }
    }
   },
@@ -1493,15 +1493,15 @@
    "cuts": {
     "standard-italic": {
      "file": "vector-standard-italic.woff2",
-     "bytes": 20096
+     "bytes": 20028
     },
     "caps-italic": {
      "file": "vector-caps-italic.woff2",
-     "bytes": 20056
+     "bytes": 20032
     },
     "standard": {
      "file": "vector-standard.woff2",
-     "bytes": 19428
+     "bytes": 19416
     },
     "caps": {
      "file": "vector-caps.woff2",
@@ -1561,7 +1561,7 @@
    "cuts": {
     "standard": {
      "file": "woolie-standard.woff2",
-     "bytes": 15880
+     "bytes": 15868
     }
    }
   }
