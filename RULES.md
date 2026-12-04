@@ -132,12 +132,13 @@ differently? If not, delete it. A screen with less text is the better screen.
 | W5 | Example content is invented and realistic: places, prices, dates. Never a real person. |
 | W6 | At most one sentence of explanation per region, and only when someone would get it wrong without it. Reading content (an article, a description someone wrote) is exempt. |
 | W7 | Say what the reader needs to know or do, in their words. Never describe how the system is built ("values live in one place"). |
+| W8 | No counts unless the reader acts on the number. Not "17 home games", "113 faces", "3 items". A count belongs on a badge for unread or a cart, or where it decides something. |
 
 Never:
 
 | Id | Never |
 |---|---|
-| W10 | A line under a title that talks at the reader or describes the thing ("A design system written for agents"). A line under a title is fine when it is a fact the title lacks: "The Knot" over "Wedding budget tool", a date, a count, a status. |
+| W10 | A line under a title that talks at the reader or describes the thing ("A design system written for agents"). A line under a title is fine when it is a fact the title lacks: "The Knot" over "Wedding budget tool", a date, a status. |
 | W11 | An intro paragraph under a section heading. A heading over its content needs nothing between them. |
 | W12 | Text about the page itself: "Below", "Here you can", "This section shows", "Try it", "Learn more". |
 | W13 | Lists of three for rhythm: "fast, simple and powerful", "one X, two Y, and a Z". |

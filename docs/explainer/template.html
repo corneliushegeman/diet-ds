@@ -79,7 +79,7 @@ a { color: var(--text); }
         <label class="v gap-8" for="s-accent"><span class="ui14 c-text-muted">Accent</span>
           <div class="segmented" id="s-accent" data-set="accent"><button type="button" data-v="mono">Mono</button><button type="button" data-v="custom">Colour</button></div></label>
         <div class="h center gap-8" id="s-accent-pick" hidden><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light mode"><span class="ui14 c-text-muted fill">Light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark mode"><span class="ui14 c-text-muted fill">Dark</span></div>
-        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select><span class="ui12 c-text-faint">7 of 145 here</span></label>
+        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select></label>
         <label class="v gap-8" for="s-case"><span class="ui14 c-text-muted">Display case</span>
           <div class="segmented" id="s-case" data-set="dcase"><button type="button" data-v="drawn">As drawn</button><button type="button" data-v="caps">Caps</button></div></label>
         <label class="v gap-8" for="s-style"><span class="ui14 c-text-muted">Display style</span>
@@ -97,10 +97,10 @@ a { color: var(--text); }
       </div>
 
       <div class="pv" id="pv">
-        <div class="v gap-8"><div class="display600">Season tickets</div><div class="ui16 c-text-muted">2025–26 · 17 home games</div></div>
+        <div class="v gap-8"><div class="display600">Season tickets</div><div class="ui16 c-text-muted">2025–26 season</div></div>
         <div class="grid2">
           <div class="card divided">
-            <div class="v gap-8 p-20"><div class="title20">Saturday games</div><div class="ui14 c-text-muted">3 left in November</div></div>
+            <div class="p-20"><div class="title20">Saturday games</div></div>
             <div class="row"><span class="icon icon24">event</span><div class="text"><span class="ui16b">Nov 14</span><span class="ui14 c-text-muted">Doors 7 pm</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
             <div class="row"><span class="icon icon24">location_on</span><div class="text"><span class="ui16b">Riverside Arena</span><span class="ui14 c-text-muted">Section 104</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
             <div class="row"><span class="icon icon24">notifications</span><div class="text"><span class="ui16b">Reminders</span></div><input type="checkbox" class="switch" checked aria-label="Reminders"></div>
@@ -249,9 +249,9 @@ a { color: var(--text); }
   $('t-settings').innerHTML = `<tr><th>Setting</th><th>On &lt;html&gt;</th><th>Values</th><th>Default</th></tr>` + [
     ['Mode', 'data-mode', 'light · dark', S.mode.default],
     ['Accent', 'data-accent', 'mono · custom (one colour per mode)', 'mono'],
-    ['Display face', 'data-display', 'any of 145 faces', S.display.default],
-    ['Display case', 'data-display-case', 'drawn · caps (113 faces)', 'drawn'],
-    ['Display style', 'data-display-style', 'upright · italic (59 faces)', 'upright'],
+    ['Display face', 'data-display', 'any face in the library', S.display.default],
+    ['Display case', 'data-display-case', 'drawn · caps, where the face has it', 'drawn'],
+    ['Display style', 'data-display-style', 'upright · italic, where the face has it', 'upright'],
     ['Corners', 'data-radius', S.radius.options.join(' · '), S.radius.default],
     ['Icon family', 'data-icon-family', S.icon.family.options.join(' · '), S.icon.family.default],
     ['Icon weight', '--icon-weight', '100 to 700', S.icon.weight.default],
@@ -283,11 +283,11 @@ a { color: var(--text); }
     <span class="ui12 c-text-muted">sheet ${p.sheet}</span></div>`).join('');
 
   // ---- rules
-  const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', '14'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
+  const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', 'Learned defaults'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
   $('t-rulesections').innerHTML = sections.map(s => `<div class="node"><span class="ui14 c-text-faint">§${s[0]}</span><span class="ui16b">${s[1]}</span><span class="ui14 c-text-muted">${s[2]}</span></div>`).join('');
   const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon out of balance with its holder; the icon is half the holder', 1], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 0], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Choosing a colour the person did not set', 1], ['U9', 'Glow', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 0], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
   $('t-unlearn').innerHTML = unlearn.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
-  const content = [['W10', 'A line under a title that talks at you; a fact like a date or a count is fine', 1], ['W11', 'An intro paragraph under a section heading', 1], ['W12', 'Text about the page: "Below", "Here you can", "Try it"', 1], ['W7', 'Describing how the system is built instead of what the reader needs', 1], ['W16', 'Reassurance and chatter: "You\x27re all set", "Oops"', 1], ['W13', 'Lists of three for rhythm', 0], ['W14', 'Praise words: simple, powerful, seamless, intuitive', 0], ['W15', 'Em dashes, "not X but Y", rhetorical questions', 0], ['W17', 'Helper text that repeats a field\x27s label', 0], ['W18', 'A caption that describes the picture above it', 0], ['W19', 'The same fact in a heading, its subtitle and its button', 0], ['W20', 'Naming the product, the user or the agent where "you" or nothing works', 0]];
+  const content = [['W10', 'A line under a title that talks at you; a fact like a date is fine', 1], ['W11', 'An intro paragraph under a section heading', 1], ['W12', 'Text about the page: "Below", "Here you can", "Try it"', 1], ['W7', 'Describing how the system is built instead of what the reader needs', 1], ['W8', 'Counts the reader does nothing with', 1], ['W16', 'Reassurance and chatter: "You\x27re all set", "Oops"', 1], ['W13', 'Lists of three for rhythm', 0], ['W14', 'Praise words: simple, powerful, seamless, intuitive', 0], ['W15', 'Em dashes, "not X but Y", rhetorical questions', 0], ['W17', 'Helper text that repeats a field\x27s label', 0], ['W18', 'A caption that describes the picture above it', 0], ['W19', 'The same fact in a heading, its subtitle and its button', 0], ['W20', 'Naming the product, the user or the agent where "you" or nothing works', 0]];
   $('t-content').innerHTML = content.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
 
   // ---- lint
