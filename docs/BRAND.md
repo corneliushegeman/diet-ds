@@ -11,6 +11,15 @@ For the Diet DS website and marketing. Source: Cornelius's Diet Branding file (D
 
 "Diet DS" and "Diet Apps" set in **Circle** (display typeface, Boldonse).
 
+## Logos
+
+In `brand/`. Single-colour SVGs (black; recolour with the palette).
+
+- `logo-wide.svg`: "Diet" with the DS badge, side by side
+- `logo-stacked.svg`: "Diet" over the badge
+- `logo-icon.svg`: the DS badge alone
+- `app-icon-plum.png`, `app-icon-lemon.png`: the badge on a rounded square, Lemon colours (#FFCC00 and #2E273B), each way round
+
 ## Palettes
 
 Each palette has a bright accent for dark backgrounds, a deep one for light, and its own tinted backgrounds. Colorful: the dark accent as the background, the tinted dark as the text.
