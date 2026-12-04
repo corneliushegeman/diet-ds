@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url('file:///Users/hegeman/Documents/GitHub/ds/fonts/inter.woff2') format('woff2-variations');font-weight:100 900}
+@font-face{font-family:StackText;src:url('file:///Users/hegeman/Documents/GitHub/jurastic/repo/design-system/src/commonMain/composeResources/font/stack_sans_text.ttf');font-weight:200 700}
+@font-face{font-family:StackHead;src:url('file:///Users/hegeman/Documents/GitHub/jurastic/repo/design-system/src/commonMain/composeResources/font/stack_sans_headline.ttf');font-weight:200 700}
+@font-face{font-family:StackNotch;src:url('file:///Users/hegeman/Documents/GitHub/jurastic/repo/design-system/src/commonMain/composeResources/font/stack_sans_notch.ttf');font-weight:200 700}
+@font-face{font-family:Gantry;src:url('file:///Users/hegeman/Documents/GitHub/ds/fonts/gantry.woff2')}
+@font-face{font-family:Sym;src:url('file:///Users/hegeman/Documents/GitHub/ds/fonts/material-symbols-rounded.woff2')}
+*{box-sizing:border-box;margin:0}
+body{width:1500px;font-family:Inter;background:#fff;display:flex}
+.col{flex:1;padding:40px 36px;display:flex;flex-direction:column;gap:28px}
+.h{font:600 13px Inter;color:#888;letter-spacing:-.01em}
+.src{font:700 22px Inter;letter-spacing:-.03em}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw div{width:52px;height:52px;border-radius:6px;display:flex;align-items:flex-end;padding:4px;font:500 9px Inter}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center}
+.sym{font-family:Sym;font-size:22px;font-variation-settings:'FILL' 1;line-height:1}
+/* crnl */
+.crnl{background:#fff;color:#000}
+.crnl .card{background:#F4F4F4;border-radius:16px;overflow:hidden}
+.crnl .card .hd{padding:16px 20px}.crnl .card .bd{padding:16px 20px;border-top:1px solid rgba(0,0,0,.1)}
+.crnl .btn{height:40px;padding:0 24px;border-radius:100px;font:600 14px Inter;display:inline-flex;align-items:center;letter-spacing:-.02em}
+/* jurastic */
+.jur{background:#111;color:#fff}
+.jur .h{color:#808080}
+.jur .tile{background:#2E2E2E;border-radius:8px;padding:12px}
+.jur .btn{height:44px;padding:0 20px;border-radius:100px;font:500 16px StackText;display:inline-flex;align-items:center}
+/* portfolio */
+.pf{background:#fff;color:#111}
+.pf .tag{background:#FBE9EC;padding:4px 8px;border-radius:4px;font:600 13px Inter}
+</style></head><body>
+
+<div class="col crnl">
+  <div><div class="src">Crnl</div><div class="h">ds repo · base theme, light</div></div>
+  <div class="stack">
+    <div class="h">Type</div>
+    <div style="font:400 47px Gantry;letter-spacing:-.02em;line-height:1">Season tickets</div>
+    <div style="font:700 24px Inter;letter-spacing:-.03em;line-height:1.21">Section title 24/700</div>
+    <div style="font:600 16px Inter;letter-spacing:-.02em;line-height:1.21">Label bold 16/600</div>
+    <div style="font:400 14px Inter;letter-spacing:-.02em;line-height:1.6;color:rgba(0,0,0,.65)">Body 14/400, line height 1.6, gray at 65 % black, regular weight.</div>
+  </div>
+  <div class="stack"><div class="h">Colour</div>
+    <div class="sw"><div style="background:#fff;border:1px solid #eee">base</div><div style="background:#F4F4F4">surface</div><div style="background:#1A1A1A;color:#fff">interactive</div><div style="background:rgba(0,0,0,.65);color:#fff">text 2</div><div style="background:#0671E5;color:#fff">info</div><div style="background:#007A47;color:#fff">success</div><div style="background:#D42F21;color:#fff">error</div></div>
+    <div class="h" style="font-weight:400">5 themes add a brand colour each (ink, signal, moss, ember, violet)</div>
+  </div>
+  <div class="stack"><div class="h">Card, buttons</div>
+    <div class="card"><div class="hd"><div style="font:700 20px Inter;letter-spacing:-.03em">Closed card</div><div style="font:400 14px Inter;color:rgba(0,0,0,.65)">Radius 16, no border</div></div>
+    <div class="bd row"><span class="btn" style="background:#1A1A1A;color:#fff">Primary</span><span class="btn" style="border:1px solid rgba(0,0,0,.2)">Secondary</span></div></div>
+  </div>
+  <div class="stack"><div class="h">Scales</div>
+    <div style="font:400 13px Inter;line-height:1.7">Space: 2 4 6 8 12 16 20 24 32 40 48 56 64 72 80<br>Radius: 4 8 16 · buttons pill<br>Icons: Material Symbols rounded, filled</div>
+    <div class="row"><span class="sym">home</span><span class="sym">favorite</span><span class="sym">settings</span><span class="sym">search</span></div>
+  </div>
+</div>
+
+<div class="col jur">
+  <div><div class="src">Jurastic</div><div class="h">Kotlin design-system · dark only</div></div>
+  <div class="stack">
+    <div class="h">Type</div>
+    <div style="font:700 48px StackHead;line-height:1">Season tickets</div>
+    <div style="font:200 56px StackNotch;line-height:1">12</div>
+    <div style="font:700 24px StackText;line-height:1">Modal title text24.bold</div>
+    <div style="font:500 16px StackText;line-height:1">Button text16.medium</div>
+    <div style="font:300 14px StackText;line-height:1.3;color:rgba(255,255,255,.7)">Paragraph 14, line height 1.3, gray text always Light 300.</div>
+  </div>
+  <div class="stack"><div class="h">Colour</div>
+    <div class="sw"><div style="background:#111;border:1px solid #333">bg</div><div style="background:#2E2E2E">surface</div><div style="background:#3D3D3D">control</div><div style="background:#fff;color:#000">inverse</div><div style="background:#00CC66;color:#000">positive</div><div style="background:#FF6666;color:#000">negative</div><div style="background:#FFB300;color:#000">pending</div></div>
+    <div class="h" style="font-weight:400">Greys named by hex (Gray2E = #2E2E2E); white is the accent</div>
+  </div>
+  <div class="stack"><div class="h">Tiles, buttons</div>
+    <div class="row"><div class="tile" style="flex:1"><div style="font:500 18px StackText">Tile label</div><div style="font:300 14px StackText;color:rgba(255,255,255,.7);margin-top:8px">Radius 8, gap 4</div></div>
+    <div class="tile" style="flex:1;background:#fff;color:#000"><div style="font:500 18px StackText">Selected</div><div style="font:300 14px StackText;color:rgba(0,0,0,.7);margin-top:8px">Inverts</div></div></div>
+    <div class="row"><span class="btn" style="background:#fff;color:#000">Primary</span><span class="btn" style="border:1px solid rgba(255,255,255,.7)">Secondary</span></div>
+  </div>
+  <div class="stack"><div class="h">Scales</div>
+    <div style="font:400 13px Inter;line-height:1.7">Space: 2 4 8 12 16 20 24 · roles gap 4, tile 12, panel 16<br>Radius: 4 8 12 16 · buttons pill<br>Line height 100 %, paragraph 1.3</div>
+  </div>
+</div>
+
+<div class="col pf">
+  <div><div class="src">hegeman.co</div><div class="h">portfolio · light</div></div>
+  <div class="stack">
+    <div class="h">Type</div>
+    <div style="font:700 24px Inter;letter-spacing:-.02em">Cornelius Hegeman</div>
+    <div style="font:600 20px Inter">The Knot</div>
+    <div style="font:400 16px Inter">Wedding Budget Tool</div>
+    <div class="row" style="gap:24px;font:400 16px Inter;color:#999"><span style="color:#111;font-weight:600">UI/UX</span><span>Brand</span><span>About</span></div>
+    <div style="font:400 16px Inter;line-height:26px;color:#333">Body 16, line height 26, #333. Content first; the chrome recedes.</div>
+  </div>
+  <div class="stack"><div class="h">Colour</div>
+    <div class="sw"><div style="background:#fff;border:1px solid #eee">bg</div><div style="background:#111;color:#fff">text</div><div style="background:#999;color:#fff">gray</div><div style="background:#CFE5FC">tile</div><div style="background:#FDE7F3">tile</div><div style="background:#FBF2E9">tile</div><div style="background:#E5F7EF">tile</div></div>
+    <div class="h" style="font-weight:400">Monochrome chrome; colour only in pale tiles behind work</div>
+  </div>
+  <div class="stack"><div class="h">Tags, tiles</div>
+    <div class="row"><span class="tag">Web</span><span class="tag">UI/UX</span><span class="tag">In House</span></div>
+    <div class="row"><div style="flex:1;height:120px;background:#CFE5FC;border-radius:4px"></div><div style="flex:1;height:120px;background:#FDE7F3;border-radius:4px"></div></div>
+  </div>
+  <div class="stack"><div class="h">Scales</div>
+    <div style="font:400 13px Inter;line-height:1.7">Radius 4 · gaps 20 between tiles · 140 px page margin<br>Black footer</div>
+  </div>
+</div>
+</body></html>

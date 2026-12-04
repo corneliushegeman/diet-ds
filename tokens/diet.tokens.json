@@ -1,0 +1,126 @@
+{
+  "$comment": "Diet DS tokens. The only source of visual values. CSS, SwiftUI and Compose are generated from this file. Names are values where a scale exists (space.16 is 16), roles where a choice exists (color.text).",
+  "version": "0.1.0",
+
+  "settings": {
+    "$comment": "Set once per document or app, never per element.",
+    "mode": { "options": ["light", "dark"], "default": "light" },
+    "display": { "options": "fonts/display/catalog.json → families[].key", "default": "gantry" },
+    "radius": { "options": ["square", "tight", "soft", "round"], "default": "soft" },
+    "icon": {
+      "family": { "options": ["rounded", "outlined", "sharp"], "default": "rounded" },
+      "weight": { "min": 100, "max": 700, "step": 100, "default": 400 },
+      "fill": { "options": [0, 1], "default": 0, "selected": 1 },
+      "grade": { "options": [-25, 0, 200], "default": 0 }
+    }
+  },
+
+  "color": {
+    "$comment": "Monochrome. Colour only for status and for content (photos, a record's own colour).",
+    "light": {
+      "bg": "#FFFFFF",
+      "surface": "#F4F4F4",
+      "raised": "#FFFFFF",
+      "wash": "rgba(0,0,0,0.04)",
+      "wash-strong": "rgba(0,0,0,0.10)",
+      "line": "rgba(0,0,0,0.10)",
+      "text": "#000000",
+      "text-muted": "rgba(0,0,0,0.65)",
+      "text-faint": "rgba(0,0,0,0.40)",
+      "text-off": "rgba(0,0,0,0.15)",
+      "accent": "#1A1A1A",
+      "on-accent": "#FFFFFF",
+      "positive": "#007A47",
+      "warning": "#D2811E",
+      "negative": "#D42F21",
+      "info": "#0671E5",
+      "scrim": "rgba(0,0,0,0.40)"
+    },
+    "dark": {
+      "bg": "#111111",
+      "surface": "#1F1F1F",
+      "raised": "#292929",
+      "wash": "rgba(255,255,255,0.10)",
+      "wash-strong": "rgba(255,255,255,0.15)",
+      "line": "rgba(255,255,255,0.15)",
+      "text": "#FFFFFF",
+      "text-muted": "rgba(255,255,255,0.75)",
+      "text-faint": "rgba(255,255,255,0.55)",
+      "text-off": "rgba(255,255,255,0.25)",
+      "accent": "#FFFFFF",
+      "on-accent": "#1A1A1A",
+      "positive": "#00A96E",
+      "warning": "#F6AF24",
+      "negative": "#E43E2F",
+      "info": "#3892F3",
+      "scrim": "rgba(0,0,0,0.40)"
+    }
+  },
+
+  "space": [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80],
+
+  "size": {
+    "$comment": "Heights of controls and icon boxes.",
+    "control": { "s": 32, "m": 40, "l": 56 },
+    "icon": [16, 20, 24, 32, 40],
+    "touch": 44
+  },
+
+  "radius": {
+    "$comment": "Four roles. A preset fills them; the document picks the preset. full = pill.",
+    "roles": ["control", "field", "card", "sheet"],
+    "presets": {
+      "square": { "control": 0, "field": 0, "card": 0, "sheet": 0 },
+      "tight": { "control": 4, "field": 4, "card": 8, "sheet": 12 },
+      "soft": { "control": "full", "field": 8, "card": 12, "sheet": 16 },
+      "round": { "control": "full", "field": 12, "card": 16, "sheet": 24 }
+    }
+  },
+
+  "type": {
+    "$comment": "Two faces. UI text is Inter. Display is the chosen face at its own tuned ramp. Line height: one-line text 100 %, wrapping text 1.5.",
+    "ui": {
+      "family": "Inter",
+      "letterSpacing": "-0.02em",
+      "lineHeight": 1,
+      "paragraphLineHeight": 1.5,
+      "weights": { "regular": 400, "bold": 600 },
+      "sizes": [12, 14, 16, 18, 20]
+    },
+    "title": {
+      "family": "Inter",
+      "weight": 700,
+      "letterSpacing": "-0.03em",
+      "lineHeight": 1.2,
+      "sizes": [20, 24, 28, 32, 40]
+    },
+    "display": {
+      "steps": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "lineHeights": { "100": 20, "200": 24, "300": 28, "400": 36, "500": 44, "600": 52, "700": 60, "800": 68, "900": 76 },
+      "source": "fonts/display/catalog.json"
+    }
+  },
+
+  "elevation": {
+    "$comment": "bg → surface → raised. Only raised casts a shadow.",
+    "raised-shadow": "0 8px 64px rgba(0,0,0,0.16), 0 4px 32px rgba(0,0,0,0.12)"
+  },
+
+  "motion": {
+    "press": {
+      "$comment": "Scale by the size of the thing, so the movement reads the same at every size.",
+      "s": 0.965, "m": 0.975, "l": 0.99,
+      "down": "90ms cubic-bezier(0.4,0,0.2,1)",
+      "up": "spring(damping 0.7, stiffness 700)"
+    },
+    "appear": { "scale": 0.96, "in": "220ms cubic-bezier(0,0,0.2,1)", "out": "130ms cubic-bezier(0.4,0,1,1)" }
+  },
+
+  "opacity": { "disabled": 0.4, "pressed": 0.8 },
+
+  "layout": {
+    "breakpoints": { "tablet": 500, "desktop": 1100 },
+    "margin": { "mobile": 16, "tablet": 32, "desktop": 48 },
+    "content": [640, 768, 1024, 1280]
+  }
+}
