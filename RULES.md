@@ -1,7 +1,5 @@
 # Rules
 
-Read this before designing anything with Diet DS. It is short on purpose.
-
 You have seen a great deal of UI. Most of it was made by people working fast
 from the same defaults, and those defaults are what you reach for without
 noticing. This system exists to replace them. When a rule here disagrees with
@@ -94,7 +92,7 @@ These are the defaults. Each one is wrong here even when every value in it is a 
 | U11 | Decorative dividers, dots or lines that separate nothing. |
 | U12 | A border plus a fill plus a shadow on the same thing. Pick the fill. |
 | U13 | Stat tiles: a huge number over a tiny label, repeated in a row, for things nobody asked to measure. |
-| U14 | Copy that explains the screen: taglines, "Tip:", "Welcome to", success chatter, "Easily manage your…". |
+| U14 | Copy that explains the screen. See §8. |
 | U15 | Placeholder names like John Doe or Jane Smith, and lorem ipsum. |
 
 If you need something and the system does not have it, say so. Name the need,
@@ -117,14 +115,39 @@ you can edit like any other. In HTML it is one class on the outer element.
 | A category | `tag` |
 | On top of the page | `sheet` (the only `raised` with a shadow) |
 
-## 8. Copy
+## 8. Content
+
+Words are the part of a design most likely to give away that an agent made it.
+The default is to explain, introduce and reassure. Here the default is to cut.
+
+Test every piece of text: if it were gone, would someone do anything
+differently? If not, delete it. A screen with less text is the better screen.
 
 | Id | Rule |
 |---|---|
-| W1 | Labels are a word or two. Buttons are verbs. |
-| W2 | No sentence where a control, number or icon already says it. |
-| W3 | Errors say what to fix, in a few plain words. |
-| W4 | Example content is realistic and invented: real-sounding places, prices, dates. Never a real person. |
+| W1 | Labels are a word or two. Buttons are verbs. Headings are nouns. |
+| W2 | Prefer a label and a value to a sentence, and a number to a word. |
+| W3 | No sentence that says what a control, heading, number or picture already says. |
+| W4 | Errors say what to fix, in a few plain words. |
+| W5 | Example content is invented and realistic: places, prices, dates. Never a real person. |
+| W6 | At most one sentence of explanation per region, and only when someone would get it wrong without it. Reading content (an article, a description someone wrote) is exempt. |
+| W7 | Say what the reader needs to know or do, in their words. Never describe how the system is built ("values live in one place"). |
+
+Never:
+
+| Id | Never |
+|---|---|
+| W10 | A tagline or summary under a title. The title stands alone. |
+| W11 | An intro paragraph under a section heading. |
+| W12 | Text about the page itself: "Below", "Here you can", "This section shows", "Try it", "Learn more". |
+| W13 | Lists of three for rhythm: "fast, simple and powerful", "one X, two Y, and a Z". |
+| W14 | Praise words: simple, powerful, seamless, beautiful, clean, effortless, intuitive, robust. |
+| W15 | Em dashes, "not X but Y", "X: Y" reveals, rhetorical questions. |
+| W16 | Reassurance and chatter: "Don't worry", "You're all set", "Great!", "Oops". |
+| W17 | Helper text under a field that repeats its label or placeholder. |
+| W18 | A caption that describes the picture above it. |
+| W19 | Repeating the same fact in a heading, its subtitle and its button. |
+| W20 | Calling the product, the user or the agent by name in UI copy when "you" or nothing works. |
 
 ## 9. Before you hand it over
 

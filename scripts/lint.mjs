@@ -29,7 +29,11 @@ const forbiddenStyle = [
 const copy = [
   [/\p{Extended_Pictographic}/u, 'U6', 'emoji'],
   [/lorem ipsum|john doe|jane doe|jane smith|john smith/i, 'U15', 'placeholder name or lorem ipsum'],
-  [/\bwelcome to\b|\btip:|\beasily\b|\bseamless(ly)?\b|\bunlock\b|\bsupercharge\b|\belevate\b|\beffortless(ly)?\b/i, 'U14', 'explaining or marketing copy'],
+  [/\bwelcome to\b|\btip:|\bunlock\b|\bsupercharge\b|\belevate\b|\bget started\b/i, 'U14', 'explaining or marketing copy'],
+  [/\b(below|above you'll|here you can|this (section|page|screen) (shows|lets|is)|try (it|them)|learn more)\b/i, 'W12', 'text about the page'],
+  [/\b(simple|simply|powerful|seamless(ly)?|beautiful(ly)?|clean|effortless(ly)?|intuitive|robust|easily|just works)\b/i, 'W14', 'praise word'],
+  [/\u2014|\bnot just\b|\bisn't just\b|\bnot only\b/i, 'W15', 'em dash or not-X-but-Y'],
+  [/\b(don't worry|you're all set|great!|awesome|oops|whoops|uh oh)/i, 'W16', 'reassurance or chatter'],
 ];
 
 let failed = 0;
@@ -40,6 +44,8 @@ for (const file of process.argv.slice(2)) {
   const errs = [];
   const line = i => src.slice(0, i).split('\n').length;
   const add = (i, id, msg) => errs.push(`${file}:${line(i)}  ${id}  ${msg}`);
+  const warns = [];
+  const warn = (i, id, msg) => warns.push(`${file}:${line(i)}  ${id}  warning: ${msg}`);
 
   // <style> blocks and style="" attributes
   for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi))
@@ -67,15 +73,23 @@ for (const file of process.argv.slice(2)) {
     if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card') });
   }
 
+  // W10/W11: a paragraph straight after a heading or a title/display element.
+  for (const m of src.matchAll(/<\/h[1-6]>\s*<p\b|class="[^"]*\b(title|display)\d+[^"]*"[^>]*>[^<]*<\/\w+>\s*<p\b/gi)) add(m.index, 'W11', 'paragraph under a heading (tagline or intro)');
+
   // visible text
   const text = src.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   for (const m of text.matchAll(/>([^<]+)</g)) {
     const s = m[1];
+    // Warnings: likely slop, not certain.
+    if (/\b\w+, \w+,? (and|or) \w+\b/.test(s)) warn(m.index, 'W13', `list of three: "${s.trim().slice(0, 60)}"`);
+    const sentences = (s.match(/[a-z0-9)][.!?](\s|$)/gi) || []).length;
+    if (sentences > 2) warn(m.index, 'W6', `${sentences} sentences in one block: "${s.trim().slice(0, 50)}"`);
     for (const [re, id, msg] of copy) if (re.test(s)) add(m.index, id, `${msg}: "${s.trim().slice(0, 50)}"`);
     for (const w of s.matchAll(/\b[A-Z]{3,}\b/g)) if (!allowCaps.has(w[0]) && !/^\s*[A-Z0-9 ]{1,3}\s*$/.test(s)) add(m.index, 'T2', `caps typed in: "${w[0]}"`);
   }
 
+  if (warns.length) console.log(warns.join('\n'));
   if (errs.length) { failed++; console.log(errs.join('\n')); }
-  else console.log(`${file}: passes`);
+  else console.log(`${file}: passes${warns.length ? ` with ${warns.length} warnings` : ''}`);
 }
 process.exit(failed ? 1 : 0);

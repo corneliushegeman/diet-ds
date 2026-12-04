@@ -49,40 +49,38 @@ a { color: var(--text); }
   <header class="v gap-16">
     <div class="h center gap-12 wrap"><span class="tag">v0.1</span><a class="ui14 c-text-muted" href="https://github.com/corneliushegeman/diet-ds">github.com/corneliushegeman/diet-ds</a></div>
     <h1 class="title40" style="margin:0">Diet DS</h1>
-    <p class="ui18 para c-text-muted lede" style="margin:0">A design system written for agents. One token file, short rules that can each be checked, and a linter that checks them.</p>
   </header>
 
   <nav class="nav ui14b" aria-label="Sections">
-    <a href="#parts">Parts</a><a href="#settings">Settings</a><a href="#type">Type</a><a href="#colour">Colour</a><a href="#space">Space</a><a href="#corners">Corners</a><a href="#patterns">Patterns</a><a href="#rules">Rules</a><a href="#lint">Linter</a><a href="#status">Status</a>
+    <a href="#parts">Files</a><a href="#settings">Settings</a><a href="#type">Type</a><a href="#colour">Colour</a><a href="#space">Space</a><a href="#corners">Corners</a><a href="#patterns">Patterns</a><a href="#rules">Rules</a><a href="#lint">Linter</a><a href="#status">Status</a>
   </nav>
 
   <!-- PARTS -->
   <section id="parts" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Parts</h2><p class="ui16 para c-text-muted lede" style="margin:0">Five files. Values live in one place; everything else is made from it or checks against it.</p></div>
-    <div class="flow">
-      <div class="node"><code>tokens/diet.tokens.json</code><span class="ui14 para c-text-muted">Every value: colours, spacing, type, corners, icon settings.</span></div>
+    <h2 class="title28" style="margin:0">Files</h2>
+    <div class="tblwrap"><table class="tbl ui14">
+      <tr><th>To</th><th>Open or run</th></tr>
+      <tr><td>Change a colour, size or font</td><td><code>tokens/diet.tokens.json</code>, then <code>node scripts/build.mjs</code></td></tr>
+      <tr><td>Change what Claude must do or avoid</td><td><code>RULES.md</code></td></tr>
+      <tr><td>Check a page</td><td><code>node scripts/lint.mjs page.html</code></td></tr>
+      <tr><td>See every style</td><td><code>specimen/index.html</code></td></tr>
+      <tr><td>Use it on a page</td><td><code>dist/diet.css</code></td></tr>
+    </table></div>
       <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>scripts/build.mjs</code><span class="ui14 para c-text-muted">Writes the CSS. Later also SwiftUI and Compose.</span></div>
+      <div class="node"><code>scripts/lint.mjs</code><span class="ui14 c-text-muted">Checks a page</span></div>
       <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>dist/diet.css</code><span class="ui14 para c-text-muted">What a page loads. Text styles, layout classes, eight patterns.</span></div>
-    </div>
-    <div class="flow">
-      <div class="node"><code>RULES.md</code><span class="ui14 para c-text-muted">What to do and never do. Each rule has an id.</span></div>
-      <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>scripts/lint.mjs</code><span class="ui14 para c-text-muted">Checks a page against the rules. Fails on any break.</span></div>
-      <span class="arrow icon icon24">arrow_forward</span>
-      <div class="node"><code>specimen/</code><span class="ui14 para c-text-muted">Every token on one page, built from Diet DS classes. Passes the linter.</span></div>
+      <div class="node"><code>specimen/</code><span class="ui14 c-text-muted">Every token, live</span></div>
     </div>
   </section>
 
   <!-- SETTINGS -->
   <section id="settings" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Settings</h2><p class="ui16 para c-text-muted lede" style="margin:0">Four settings, set once for a whole document and never on one element. Try them; the preview is the real CSS.</p></div>
+    <h2 class="title28" style="margin:0">Settings</h2>
     <div class="studio">
       <div class="panel">
         <label class="v gap-8" for="s-mode"><span class="ui14 c-text-muted">Mode</span>
           <div class="segmented" id="s-mode" data-set="mode"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></label>
-        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select><span class="ui12 c-text-faint">7 of the 145 faces load on this page</span></label>
+        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select><span class="ui12 c-text-faint">7 of 145 here</span></label>
         <label class="v gap-8" for="s-radius"><span class="ui14 c-text-muted">Corners</span>
           <div class="segmented" id="s-radius" data-set="radius"><button type="button" data-v="square">Square</button><button type="button" data-v="tight">Tight</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></label>
         <label class="v gap-8" for="s-family"><span class="ui14 c-text-muted">Icons</span>
@@ -122,59 +120,60 @@ a { color: var(--text); }
 
   <!-- TYPE -->
   <section id="type" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Type</h2><p class="ui16 para c-text-muted lede" style="margin:0">Two faces. Inter for everything in the interface, at -0.02 em. The display face for titles and big numbers, at its own tuned sizes. One-line text sits at 100 % line height; text that wraps adds <code>para</code> for 1.5.</p></div>
+    <h2 class="title28" style="margin:0">Type</h2>
     <div class="tblwrap"><table class="tbl" id="t-type"></table></div>
   </section>
 
   <!-- COLOUR -->
   <section id="colour" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Colour</h2><p class="ui16 para c-text-muted lede" style="margin:0">Black, white and grey. Colour only for status, or as content like a photo. Names say the role, so the same name works in both modes.</p></div>
+    <h2 class="title28" style="margin:0">Colour</h2>
     <div class="tblwrap"><table class="tbl ui14" id="t-colour"></table></div>
   </section>
 
   <!-- SPACE -->
   <section id="space" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Space</h2><p class="ui16 para c-text-muted lede" style="margin:0">Thirteen steps, named by their value, so a number in a design is already the class: <code>gap-16</code>, <code>p-24</code>. Nothing in between. Space between things is always the parent's gap, never a margin.</p></div>
+    <h2 class="title28" style="margin:0">Space</h2>
     <div class="v gap-8" id="t-space"></div>
   </section>
 
   <!-- CORNERS -->
   <section id="corners" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Corners</h2><p class="ui16 para c-text-muted lede" style="margin:0">Four roles, filled by a preset. A design only ever says the role: <code>control</code>, <code>field</code>, <code>card</code>, <code>sheet</code>.</p></div>
+    <h2 class="title28" style="margin:0">Corners</h2>
     <div class="grid4" id="t-corners"></div>
   </section>
 
   <!-- PATTERNS -->
   <section id="patterns" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Patterns</h2><p class="ui16 para c-text-muted lede" style="margin:0">Recipes made of stacks, not components. In Diet Layout each is a stack you edit like any other; in HTML it is one class on the outer element.</p></div>
+    <h2 class="title28" style="margin:0">Patterns</h2>
     <div class="grid3">
-      <div class="node"><code>button</code><div class="h center gap-8 wrap"><button class="button primary s" type="button">Primary</button><button class="button secondary s" type="button">Secondary</button></div><span class="ui14 c-text-muted">One primary per region. Sizes s, m, l.</span></div>
-      <div class="node"><code>row</code><div class="row bg-bg r-field"><span class="icon">person</span><div class="text"><span class="ui16b">Account</span><span class="ui14 c-text-muted">Signed in</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div><span class="ui14 c-text-muted">Leading · text pair · trailing.</span></div>
-      <div class="node"><code>card</code><span class="ui14 c-text-muted">Fill, no border. Rows inside are divided by a line edge to edge, or spaced by gap 8.</span></div>
-      <div class="node"><code>field</code><input class="field" placeholder="Email" aria-label="Email" style="background:var(--bg)"><span class="ui14 c-text-muted">Text entry.</span></div>
-      <div class="node"><code>segmented</code><div class="segmented" style="background:var(--bg)"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button></div><span class="ui14 c-text-muted">One of a few options.</span></div>
-      <div class="node"><code>switch</code><input type="checkbox" class="switch" checked aria-label="Example switch"><span class="ui14 c-text-muted">On or off.</span></div>
-      <div class="node"><code>tag</code><div class="h gap-8"><span class="tag" style="background:var(--bg)">Web</span></div><span class="ui14 c-text-muted">A real category. Most items need none.</span></div>
-      <div class="node"><code>sheet</code><span class="ui14 c-text-muted">Sits above the page. The only thing with a shadow.</span></div>
+      <div class="node"><code>button</code><div class="h center gap-8 wrap"><button class="button primary s" type="button">Primary</button><button class="button secondary s" type="button">Secondary</button></div><span class="ui14 c-text-muted">One primary per region</span></div>
+      <div class="node"><code>row</code><div class="row bg-bg r-field"><span class="icon">person</span><div class="text"><span class="ui16b">Account</span><span class="ui14 c-text-muted">Signed in</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div></div>
+      <div class="node"><code>card</code><div class="card divided bg-bg"><div class="row"><div class="text"><span class="ui16b">Plan</span></div><span class="ui14 c-text-muted">Annual</span></div><div class="row"><div class="text"><span class="ui16b">Renews</span></div><span class="ui14 c-text-muted">Mar 2</span></div></div></div>
+      <div class="node"><code>field</code><input class="field" placeholder="Email" aria-label="Email" style="background:var(--bg)"></div>
+      <div class="node"><code>segmented</code><div class="segmented" style="background:var(--bg)"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button></div></div>
+      <div class="node"><code>switch</code><input type="checkbox" class="switch" checked aria-label="Example switch"></div>
+      <div class="node"><code>tag</code><div class="h gap-8"><span class="tag" style="background:var(--bg)">Web</span></div><span class="ui14 c-text-muted">Real categories only</span></div>
+      <div class="node"><code>sheet</code><div class="sheet p-16"><span class="ui16b">Remove card?</span><div class="h gap-8"><button class="button primary s" type="button">Remove</button><button class="button tertiary s" type="button">Cancel</button></div></div></div>
     </div>
   </section>
 
   <!-- RULES -->
   <section id="rules" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Rules</h2><p class="ui16 para c-text-muted lede" style="margin:0">Nine sections in <code>RULES.md</code>, each a table of one-line rules with an id. The rules are written for an agent: they replace what it would do by default.</p></div>
+    <h2 class="title28" style="margin:0">Rules</h2>
     <div class="grid3" id="t-rulesections"></div>
     <div class="v gap-12">
       <div class="h center gap-12 wrap"><h3 class="title20" style="margin:0">Shapes never used</h3><span class="tag">From you</span><span class="tag mine">Proposed by Claude</span></div>
-      <p class="ui16 para c-text-muted lede" style="margin:0">The defaults agents reach for. Each is wrong here even when every value in it is a token. The ones marked as proposed are for your review.</p>
     </div>
     <div class="card divided" id="t-unlearn"></div>
+    <div class="h center gap-12 wrap"><h3 class="title20" style="margin:0">Content never</h3></div>
+    <div class="card divided" id="t-content"></div>
   </section>
 
   <!-- LINT -->
   <section id="lint" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Linter</h2><p class="ui16 para c-text-muted lede" style="margin:0">A page with the usual mistakes, and what <code>node scripts/lint.mjs</code> says about it.</p></div>
+    <h2 class="title28" style="margin:0">Linter</h2>
     <div class="grid2">
-      <div class="pre mono">&lt;div class="card"&gt;
+      <div class="v gap-8"><span class="ui14b">Page</span><div class="pre mono">&lt;div class="card"&gt;
   &lt;div class="card p-16"&gt;
     &lt;h2 style="font-size:12px;
       letter-spacing:.1em;
@@ -186,14 +185,14 @@ a { color: var(--text); }
     &lt;div style="border-left:4px solid;
       box-shadow:0 2px 4px rgba(0,0,0,.1)"&gt;
   &lt;/div&gt;
-&lt;/div&gt;</div>
-      <div class="lintout mono" id="t-lint"></div>
+&lt;/div&gt;</div></div>
+      <div class="v gap-8"><span class="ui14b">Output</span><div class="lintout mono" id="t-lint"></div></div>
     </div>
   </section>
 
   <!-- STATUS -->
   <section id="status" class="v gap-24">
-    <div class="v gap-8"><h2 class="title28" style="margin:0">Status</h2><p class="ui16 para c-text-muted lede" style="margin:0">What you decided, what Claude picked as a default, and what comes next.</p></div>
+    <h2 class="title28" style="margin:0">Status</h2>
     <div class="card divided" id="t-status"></div>
   </section>
 </div>
@@ -244,7 +243,7 @@ a { color: var(--text); }
   for (const v of [...ty.title.sizes].reverse()) rows.push([`title${v}`, `<span class="title${v}">Saturday games</span>`, `${v} · 700 · ${ty.title.lineHeight}`, 'Section and card headings']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}b`, `<span class="ui${v}b">Riverside Arena</span>`, `${v} · 600 · 100 %`, 'Labels, buttons, values']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}`, `<span class="ui${v}">Doors open at 7 pm</span>`, `${v} · 400 · 100 %`, 'Details, secondary text']);
-  rows.push(['+ para', `<span class="ui16 para">Wrapping text, like this explanation, gets room between lines.</span>`, 'line height 1.5', 'Any text that can wrap']);
+  rows.push(['+ para', `<span class="ui16 para">Gates open 90 minutes before kickoff. Bags must be clear and no larger than 12 by 12 inches.</span>`, 'line height 1.5', 'Any text that can wrap']);
   $('t-type').innerHTML = `<tr><th>Class</th><th>Sample</th><th>Size · weight · line</th><th>Use</th></tr>` + rows.map(r => `<tr><td><code>${r[0]}</code></td><td style="max-width:420px">${r[1]}</td><td class="ui14 c-text-muted">${r[2]}</td><td class="ui14 c-text-muted">${r[3]}</td></tr>`).join('');
 
   // ---- colour
@@ -261,10 +260,12 @@ a { color: var(--text); }
     <span class="ui12 c-text-muted">sheet ${p.sheet}</span></div>`).join('');
 
   // ---- rules
-  const sections = [['1', 'Values', 'Every value is a token. Spacing, type and corners come only from their scales.'], ['2', 'Colour', 'Monochrome. Colour for status and content only. No gradients.'], ['3', 'Type', 'The text styles, sentence case, no styled caps.'], ['4', 'Surfaces', 'bg → surface → raised. No borders on cards, no surface on a surface, only sheets cast a shadow.'], ['5', 'Layout', 'Everything is a stack. Gap between siblings, never margins. Sets share their parts.'], ['6', 'Shapes never used', 'The learned defaults, listed below.'], ['7', 'Patterns', 'Which pattern answers which need.'], ['8', 'Copy', 'A word or two. Verbs on buttons. No sentence a control already says.'], ['9', 'Hand-over', 'Lint passes; light, dark, two faces, narrow and wide all checked.']];
-  $('t-rulesections').innerHTML = sections.map(s => `<div class="node"><span class="ui14 c-text-faint">§${s[0]}</span><span class="ui16b">${s[1]}</span><span class="ui14 para c-text-muted">${s[2]}</span></div>`).join('');
-  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon in a tinted circle or rounded square, as a feature list or empty state', 0], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U4', 'A hero with a big centred headline, a grey subline and two buttons', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 1], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Purple, indigo, blue-to-purple; a blue primary button', 1], ['U9', 'Frosted glass, blur, glow, neon, gradient text', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 1], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen: taglines, "Tip:", "Welcome to"', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
+  const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', '15'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
+  $('t-rulesections').innerHTML = sections.map(s => `<div class="node"><span class="ui14 c-text-faint">§${s[0]}</span><span class="ui16b">${s[1]}</span><span class="ui14 c-text-muted">${s[2]}</span></div>`).join('');
+  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon in a tinted circle or rounded square, as a feature list or empty state', 0], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U4', 'A hero with a big centred headline, a grey subline and two buttons', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 1], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Purple, indigo, blue-to-purple; a blue primary button', 1], ['U9', 'Frosted glass, blur, glow, neon, gradient text', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 1], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
   $('t-unlearn').innerHTML = unlearn.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
+  const content = [['W10', 'A tagline or summary under a title', 1], ['W11', 'An intro paragraph under a section heading', 1], ['W12', 'Text about the page: "Below", "Here you can", "Try it"', 1], ['W7', 'Describing how the system is built instead of what the reader needs', 1], ['W16', 'Reassurance and chatter: "You\x27re all set", "Oops"', 1], ['W13', 'Lists of three for rhythm', 0], ['W14', 'Praise words: simple, powerful, seamless, intuitive', 0], ['W15', 'Em dashes, "not X but Y", rhetorical questions', 0], ['W17', 'Helper text that repeats a field\x27s label', 0], ['W18', 'A caption that describes the picture above it', 0], ['W19', 'The same fact in a heading, its subtitle and its button', 0], ['W20', 'Naming the product, the user or the agent where "you" or nothing works', 0]];
+  $('t-content').innerHTML = content.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
 
   // ---- lint
   $('t-lint').innerHTML = [['1', 'S2', 'card inside a card'], ['3', 'V3', 'font set by style'], ['3', 'V3', 'letter spacing set by style'], ['3', 'T2', 'text-transform'], ['3', 'V1', 'colour literal #6d28d9'], ['6', 'T2', 'caps typed in: "FEATURES"'], ['7', 'V1', 'unknown class .fancy'], ['7', 'L2', 'margin (use the parent gap)'], ['8', 'U6', 'emoji'], ['8', 'U14', 'explaining or marketing copy'], ['8', 'U15', 'placeholder name'], ['10', 'S3', 'border'], ['10', 'S4', 'shadow (only .sheet has one)'], ['10', 'V1', 'colour literal rgba()']].map(r => `<span class="c-text-faint">line ${r[0].padEnd(3)}</span><span class="c-negative">${r[1].padEnd(4)}</span>${esc(r[2])}`).join('\n') + '\n\n<span class="c-text-muted">exit 1</span>';
