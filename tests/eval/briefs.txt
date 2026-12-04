@@ -1,0 +1,2 @@
+tools	the home screen of a phone app for a neighbourhood tool library, where neighbours lend each other drills, ladders and tile saws. Show what is nearby to borrow, what you have borrowed and when it is due, and a way to list something of your own. Size it for a 390 px wide phone.
+invoices	the settings page of a web app for freelancers who send invoices. It covers the business profile, invoice defaults (currency, payment terms, numbering), payment methods, email reminders and the team. Size it for a 1280 px wide desktop browser.

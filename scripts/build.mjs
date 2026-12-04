@@ -106,22 +106,6 @@ w(`  font-variation-settings: 'FILL' var(--icon-fill), 'wght' var(--icon-weight)
 for (const v of t.size.icon) w(`.icon${v} { font-size: ${v}px; font-variation-settings: 'FILL' var(--icon-fill), 'wght' var(--icon-weight), 'GRAD' var(--icon-grade), 'opsz' ${Math.min(48, Math.max(20, v))}; }`);
 w(`.icon.on, [aria-selected="true"] > .icon, [aria-pressed="true"] > .icon { --icon-fill: 1; }\n`);
 
-// Layout: one class per Diet Layout property, so a document and its HTML say the same thing.
-w(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
-w(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
-w(`.wrap { flex-wrap: wrap; } .fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
-w(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
-w(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
-for (const v of t.space) {
-  w(`.gap-${v} { gap: ${v}px; } .p-${v} { padding: ${v}px; } .px-${v} { padding-left: ${v}px; padding-right: ${v}px; } .py-${v} { padding-top: ${v}px; padding-bottom: ${v}px; }`);
-}
-for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); }`);
-for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent']) w(`.bg-${c} { background: var(--${c}); }`);
-for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
-w(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
-for (const v of t.layout.content) w(`.content-${v} { width: 100%; max-width: ${v}px; margin-inline: auto; }`);
-w('');
-
 // Patterns: recipes of the above, one class on the outer element.
 w(`/* Patterns. RULES §7. */`);
 w(`.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--control-m); padding: 0 var(--space-24); border-radius: var(--radius-control); border: 0; font: ${t.type.ui.weights.bold} 14px/1 var(--ui-font); letter-spacing: ${t.type.ui.letterSpacing}; cursor: pointer; transition: transform 90ms cubic-bezier(0.4,0,0.2,1); white-space: nowrap; }`);
@@ -148,6 +132,27 @@ w(`.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-s
 w(`.holder { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--wash); color: var(--text); }`);
 w(`.holder.square { border-radius: var(--radius-field); } .holder > .icon { font-size: 20px; }`);
 for (const v of t.size.holder.sizes) w(`.holder${v} { width: ${v}px; height: ${v}px; } .holder${v} > .icon { font-size: ${v / 2}px; }`);
+w('');
+
+// Layout: one class per Diet Layout property, so a document and its HTML say the same thing.
+w(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
+w(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
+w(`.wrap { flex-wrap: wrap; } .fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
+w(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
+w(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
+for (const v of t.space) {
+  w(`.gap-${v} { gap: ${v}px; } .p-${v} { padding: ${v}px; } .px-${v} { padding-left: ${v}px; padding-right: ${v}px; } .py-${v} { padding-top: ${v}px; padding-bottom: ${v}px; }`);
+}
+for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); }`);
+for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent']) w(`.bg-${c} { background: var(--${c}); }`);
+for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
+w(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
+w(`.fill-h { align-self: stretch; } .r-full { border-radius: 999px; }`);
+for (const v of t.space) w(`.pt-${v} { padding-top: ${v}px; } .pr-${v} { padding-right: ${v}px; } .pb-${v} { padding-bottom: ${v}px; } .pl-${v} { padding-left: ${v}px; }`);
+const places = { 'top-left': ['start', 'start'], top: ['center', 'start'], 'top-right': ['end', 'start'], left: ['start', 'center'], center: ['center', 'center'], right: ['end', 'center'], 'bottom-left': ['start', 'end'], bottom: ['center', 'end'], 'bottom-right': ['end', 'end'], fill: ['stretch', 'stretch'] };
+for (const [k, [x, y]] of Object.entries(places)) w(`.place-${k} { justify-self: ${x}; align-self: ${y}; }`);
+for (const n of [1, 2, 3]) w(`.lines-${n} { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: ${n}; overflow: hidden; }`);
+for (const v of t.layout.content) w(`.content-${v} { width: 100%; max-width: ${v}px; margin-inline: auto; }`);
 w('');
 
 mkdirSync(join(root, 'dist'), { recursive: true });
