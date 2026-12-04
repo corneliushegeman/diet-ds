@@ -13,8 +13,8 @@ Early. Names will change; pin a commit.
 
 | Setting | On `<html>` | Values |
 |---|---|---|
-| Mode | `data-mode` | `light` `dark` |
-| Display face | `data-display` | any key in `fonts/display/catalog.json` |
+| Mode | `data-mode` | `system` `light` `dark` `tinted-light` `tinted-dark` |
+| Display typeface | `data-display` | any key in `fonts/display/catalog.json` |
 | Corners | `data-radius` | `square` `tight` `soft` `round` |
 | Icons | `data-icon-family`, `--icon-weight`, `--icon-fill`, `--icon-grade` | `rounded` `outlined` `sharp`, 100–700, 0/1, -25/0/200 |
 

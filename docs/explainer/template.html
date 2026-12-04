@@ -75,15 +75,15 @@ a { color: var(--text); }
     <div class="studio">
       <div class="panel">
         <label class="v gap-8" for="s-mode"><span class="ui14 c-text-muted">Mode</span>
-          <div class="segmented" id="s-mode" data-set="mode"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></label>
+          <select class="field" id="s-mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="tinted-light">Tinted light</option><option value="tinted-dark">Tinted dark</option></select></label>
         <label class="v gap-8" for="s-accent"><span class="ui14 c-text-muted">Accent</span>
           <div class="segmented" id="s-accent" data-set="accent"><button type="button" data-v="mono">Mono</button><button type="button" data-v="custom">Colour</button></div></label>
         <div class="h center gap-8" id="s-accent-pick" hidden><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light mode"><span class="ui14 c-text-muted fill">Light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark mode"><span class="ui14 c-text-muted fill">Dark</span></div>
-        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display face</span><select class="field" id="s-display"></select></label>
+        <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display typeface</span><select class="field" id="s-display"></select></label>
         <label class="v gap-8" for="s-case"><span class="ui14 c-text-muted">Display case</span>
-          <div class="segmented" id="s-case" data-set="dcase"><button type="button" data-v="drawn">As drawn</button><button type="button" data-v="caps">Caps</button></div></label>
+          <div class="segmented" id="s-case" data-set="dcase"><button type="button" data-v="standard">Standard</button><button type="button" data-v="caps">Caps</button></div></label>
         <label class="v gap-8" for="s-style"><span class="ui14 c-text-muted">Display style</span>
-          <div class="segmented" id="s-style" data-set="dstyle"><button type="button" data-v="upright">Upright</button><button type="button" data-v="italic">Italic</button></div></label>
+          <div class="segmented" id="s-style" data-set="dstyle"><button type="button" data-v="regular">Regular</button><button type="button" data-v="italic">Italic</button></div></label>
         <label class="v gap-8" for="s-radius"><span class="ui14 c-text-muted">Corners</span>
           <div class="segmented" id="s-radius" data-set="radius"><button type="button" data-v="square">Square</button><button type="button" data-v="tight">Tight</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></label>
         <label class="v gap-8" for="s-family"><span class="ui14 c-text-muted">Icons</span>
@@ -213,7 +213,7 @@ a { color: var(--text); }
 
   // ---- settings
   const pageDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-  const st = { mode: pageDark() ? 'dark' : 'light', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', display: 'gantry', dcase: 'drawn', dstyle: 'upright', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
+  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', display: 'gantry', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
   const sel = $('s-display');
   for (const f of FACES) sel.add(new Option(f.name, f.key, false, f.key === st.display));
   const lum = h => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -223,35 +223,37 @@ a { color: var(--text); }
     const hasDrawn = face.cuts.includes('drawn'), hasCaps = face.cuts.includes('caps');
     const hasItalic = face.cuts.some(c => c.endsWith('italic'));
     document.querySelector('#s-case [data-v="caps"]').disabled = !hasCaps;
-    document.querySelector('#s-case [data-v="drawn"]').disabled = !hasDrawn;
+    document.querySelector('#s-case [data-v="standard"]').disabled = !hasDrawn;
     document.querySelector('#s-style [data-v="italic"]').disabled = !hasItalic;
-    if (!hasDrawn) st.dcase = 'caps'; else if (!hasCaps) st.dcase = 'drawn';
-    if (!hasItalic) st.dstyle = 'upright';
-    pv.dataset.accent = st.accent; pv.dataset.displayCase = st.dcase; pv.dataset.displayStyle = st.dstyle;
-    pv.style.setProperty('--accent-light', st.al); pv.style.setProperty('--accent-dark', st.ad);
-    pv.style.setProperty('--on-accent-light', onAccent(st.al)); pv.style.setProperty('--on-accent-dark', onAccent(st.ad));
+    if (!hasDrawn) st.dcase = 'caps'; else if (!hasCaps) st.dcase = 'standard';
+    if (!hasItalic) st.dstyle = 'regular';
+    pv.dataset.displayCase = st.dcase; pv.dataset.displayStyle = st.dstyle;
+    const accVars = { '--accent-light': st.al, '--accent-dark': st.ad, '--on-accent-light': onAccent(st.al), '--on-accent-dark': onAccent(st.ad) };
+    for (const [k, v] of Object.entries(accVars)) st.accent === 'custom' ? pv.style.setProperty(k, v) : pv.style.removeProperty(k);
+    $('s-mode').value = st.mode;
     $('s-accent-pick').hidden = st.accent !== 'custom';
     pv.dataset.mode = st.mode; pv.dataset.display = st.display; pv.dataset.radius = st.radius; pv.dataset.iconFamily = st.family;
     pv.style.setProperty('--icon-weight', st.weight); pv.style.setProperty('--icon-fill', st.fill); pv.style.setProperty('--icon-grade', st.grade);
     document.querySelectorAll('.panel [data-set] button').forEach(b => b.setAttribute('aria-pressed', String(st[b.parentNode.dataset.set] === b.dataset.v)));
     $('s-weight-v').textContent = st.weight;
-    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-accent="${st.accent}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
+    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="${st.accent === 'custom' ? `--accent-light:${st.al};\n    --accent-dark:${st.ad};\n    ` : ''}--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
   }
   document.querySelectorAll('.panel [data-set] button').forEach(b => b.addEventListener('click', () => { st[b.parentNode.dataset.set] = b.dataset.v; apply(); }));
   $('s-weight').addEventListener('input', e => { st.weight = e.target.value; apply(); });
   $('s-al').addEventListener('input', e => { st.al = e.target.value; apply(); });
   $('s-ad').addEventListener('input', e => { st.ad = e.target.value; apply(); });
+  $('s-mode').addEventListener('change', e => { st.mode = e.target.value; apply(); });
   sel.addEventListener('change', () => { st.display = sel.value; apply(); });
   $('pv-icons').innerHTML = ['home', 'search', 'favorite', 'person', 'settings', 'add', 'close', 'check', 'delete', 'edit', 'share', 'calendar_month', 'photo_camera', 'mic', 'play_arrow'].map(n => `<span class="icon icon32">${n}</span>`).join('');
   apply();
 
   const S = T.settings;
   $('t-settings').innerHTML = `<tr><th>Setting</th><th>On &lt;html&gt;</th><th>Values</th><th>Default</th></tr>` + [
-    ['Mode', 'data-mode', 'light · dark', S.mode.default],
-    ['Accent', 'data-accent', 'mono · custom (one colour per mode)', 'mono'],
-    ['Display face', 'data-display', 'any face in the library', S.display.default],
-    ['Display case', 'data-display-case', 'drawn · caps, where the face has it', 'drawn'],
-    ['Display style', 'data-display-style', 'upright · italic, where the face has it', 'upright'],
+    ['Mode', 'data-mode', 'system · light · dark · tinted-light · tinted-dark', S.mode.default],
+    ['Accent', '--accent-light, --accent-dark', 'one colour per mode, set by you', 'black and white'],
+    ['Display typeface', 'data-display', 'any typeface in the library', S.display.default],
+    ['Display case', 'data-display-case', 'standard · caps, where the typeface has it', 'standard'],
+    ['Display style', 'data-display-style', 'regular · italic, where the typeface has it', 'regular'],
     ['Corners', 'data-radius', S.radius.options.join(' · '), S.radius.default],
     ['Icon family', 'data-icon-family', S.icon.family.options.join(' · '), S.icon.family.default],
     ['Icon weight', '--icon-weight', '100 to 700', S.icon.weight.default],
@@ -262,7 +264,7 @@ a { color: var(--text); }
   // ---- type
   const ty = T.type, rows = [];
   const lhD = ty.display.lineHeights;
-  for (const k of [900, 700, 500, 300, 100]) rows.push([`display${k}`, `<span class="display${k}">Season tickets</span>`, `face's own · ${lhD[k]} px`, 'Screen titles, big numbers']);
+  for (const k of [900, 700, 500, 300, 100]) rows.push([`display${k}`, `<span class="display${k}">Season tickets</span>`, `typeface's own · ${lhD[k]} px`, 'Screen titles, big numbers']);
   for (const v of [...ty.title.sizes].reverse()) rows.push([`title${v}`, `<span class="title${v}">Saturday games</span>`, `${v} · 700 · ${ty.title.lineHeight}`, 'Section and card headings']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}b`, `<span class="ui${v}b">Riverside Arena</span>`, `${v} · 600 · 100 %`, 'Labels, buttons, values']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}`, `<span class="ui${v}">Doors open at 7 pm</span>`, `${v} · 400 · 100 %`, 'Details, secondary text']);
@@ -294,7 +296,7 @@ a { color: var(--text); }
   $('t-lint').innerHTML = [['1', 'S2', 'card inside a card'], ['3', 'V3', 'font set by style'], ['3', 'V3', 'letter spacing set by style'], ['3', 'T2', 'text-transform'], ['3', 'V1', 'colour literal #6d28d9'], ['6', 'T2', 'caps typed in: "FEATURES"'], ['7', 'V1', 'unknown class .fancy'], ['7', 'L2', 'margin (use the parent gap)'], ['8', 'U6', 'emoji'], ['8', 'U14', 'explaining or marketing copy'], ['8', 'U15', 'placeholder name'], ['10', 'S3', 'border'], ['10', 'S4', 'shadow (only .sheet has one)'], ['10', 'V1', 'colour literal rgba()']].map(r => `<span class="c-text-faint">line ${r[0].padEnd(3)}</span><span class="c-negative">${r[1].padEnd(4)}</span>${esc(r[2])}`).join('\n') + '\n\n<span class="c-text-muted">exit 1</span>';
 
   // ---- status
-  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display face is any face from the Crnl library'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Light and dark, plus the display face swap; no brand colours'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Gantry is the default display face'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Review', 'The proposed shapes in §6'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
+  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display typeface is any typeface from the Crnl library'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Modes: system, light, dark, tinted light, tinted dark'], ['Decided', 'Accent: black and white unless you set a colour'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Gantry is the default display face'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Review', 'The proposed shapes in §6'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
   $('t-status').innerHTML = status.map(s => `<div class="row"><span class="tag ${s[0] === 'Default' ? 'mine' : s[0] === 'Review' || s[0] === 'Next' ? 'open' : ''}" style="width:72px;justify-content:center;flex:none">${s[0]}</span><div class="text"><span class="ui16">${esc(s[1])}</span></div></div>`).join('');
 })();
 </script>

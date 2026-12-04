@@ -39,14 +39,22 @@ s.push(`  --icon-font: 'Diet Symbols ${t.settings.icon.family.default}';`);
 w(`:root {\n${s.join('\n')}\n}\n`);
 
 // Modes
-for (const mode of ['light', 'dark']) {
-  const sel = mode === 'light' ? `:root, [data-mode="light"]` : `[data-mode="dark"]`;
-  w(`${sel} {\n  color-scheme: ${mode};\n${Object.entries(t.color[mode]).map(([k, v]) => `  --${k}: ${v};`).join('\n')}\n}\n`);
-}
-
-// Accent: mono by default; a person may set one colour per mode.
-w(`:root[data-accent="custom"], :root[data-accent="custom"] [data-mode="light"], :root[data-accent="custom"][data-mode="light"] { --accent: var(--accent-light); --on-accent: var(--on-accent-light); }`);
-w(`:root[data-accent="custom"][data-mode="dark"], :root[data-accent="custom"] [data-mode="dark"] { --accent: var(--accent-dark); --on-accent: var(--on-accent-dark); }\n`);
+// system follows the device; light and dark are fixed; tinted mixes the accent's hue into the backgrounds.
+// The accent is --accent-light / --accent-dark when the person sets them, else black / white.
+const tint = t.tint;
+const palette = (mode, tinted) => {
+  const c = { ...t.color[mode] };
+  const acc = mode === 'light' ? `var(--accent-light, ${t.color.light.accent})` : `var(--accent-dark, ${t.color.dark.accent})`;
+  c.accent = acc;
+  c['on-accent'] = mode === 'light' ? `var(--on-accent-light, ${t.color.light['on-accent']})` : `var(--on-accent-dark, ${t.color.dark['on-accent']})`;
+  if (tinted) for (const [k, pct] of Object.entries(tint[mode])) c[k] = `color-mix(in oklab, ${acc} ${pct}%, ${t.color[mode][k]})`;
+  return `  color-scheme: ${mode};\n${Object.entries(c).map(([k, v]) => `  --${k}: ${v};`).join('\n')}`;
+};
+w(`:root, [data-mode="system"], [data-mode="light"] {\n${palette('light', false)}\n}\n`);
+w(`[data-mode="dark"] {\n${palette('dark', false)}\n}\n`);
+w(`@media (prefers-color-scheme: dark) {\n:root:not([data-mode]), [data-mode="system"] {\n${palette('dark', false)}\n}\n}\n`);
+w(`[data-mode="tinted-light"] {\n${palette('light', true)}\n}\n`);
+w(`[data-mode="tinted-dark"] {\n${palette('dark', true)}\n}\n`);
 
 // Radius presets
 for (const [name, p] of Object.entries(t.radius.presets)) {

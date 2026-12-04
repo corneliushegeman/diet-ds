@@ -16,7 +16,8 @@ const fontCss = faces.flatMap(f => Object.entries(f.cuts).map(([cut, c]) => `@fo
 let css = readFileSync(join(root, 'dist/diet.css'), 'utf8')
   .split('\n').filter(l => !l.startsWith('@font-face')).join('\n')
   .replace(/'Diet Symbols (\w+)'/g, (_, f) => `'Material Symbols ${f[0].toUpperCase() + f.slice(1)}'`)
-  .replace(/:root\[data-/g, '[data-');
+  .replace(/:root\[data-/g, '[data-')
+  .replace(':root:not([data-mode])', ':root:not([data-mode]):not([data-theme="light"])');
 // Keep only the display blocks for the inlined faces.
 css = css.replace(/^.*\[data-display="([\w-]+)"\][^{]*\{[^}]*\}\n?/gm, (m, k) => (keys.includes(k) ? m : ''));
 

@@ -411,7 +411,7 @@
   --icon-font: 'Diet Symbols rounded';
 }
 
-:root, [data-mode="light"] {
+:root, [data-mode="system"], [data-mode="light"] {
   color-scheme: light;
   --bg: #FFFFFF;
   --surface: #F4F4F4;
@@ -423,8 +423,8 @@
   --text-muted: rgba(0,0,0,0.65);
   --text-faint: rgba(0,0,0,0.40);
   --text-off: rgba(0,0,0,0.15);
-  --accent: #1A1A1A;
-  --on-accent: #FFFFFF;
+  --accent: var(--accent-light, #1A1A1A);
+  --on-accent: var(--on-accent-light, #FFFFFF);
   --positive: #007A47;
   --warning: #D2811E;
   --negative: #D42F21;
@@ -444,8 +444,8 @@
   --text-muted: rgba(255,255,255,0.75);
   --text-faint: rgba(255,255,255,0.55);
   --text-off: rgba(255,255,255,0.25);
-  --accent: #FFFFFF;
-  --on-accent: #1A1A1A;
+  --accent: var(--accent-dark, #FFFFFF);
+  --on-accent: var(--on-accent-dark, #1A1A1A);
   --positive: #00A96E;
   --warning: #F6AF24;
   --negative: #E43E2F;
@@ -453,8 +453,70 @@
   --scrim: rgba(0,0,0,0.40);
 }
 
-:root[data-accent="custom"], :root[data-accent="custom"] [data-mode="light"], :root[data-accent="custom"][data-mode="light"] { --accent: var(--accent-light); --on-accent: var(--on-accent-light); }
-:root[data-accent="custom"][data-mode="dark"], :root[data-accent="custom"] [data-mode="dark"] { --accent: var(--accent-dark); --on-accent: var(--on-accent-dark); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-mode]), [data-mode="system"] {
+  color-scheme: dark;
+  --bg: #111111;
+  --surface: #1F1F1F;
+  --raised: #292929;
+  --wash: rgba(255,255,255,0.10);
+  --wash-strong: rgba(255,255,255,0.15);
+  --line: rgba(255,255,255,0.15);
+  --text: #FFFFFF;
+  --text-muted: rgba(255,255,255,0.75);
+  --text-faint: rgba(255,255,255,0.55);
+  --text-off: rgba(255,255,255,0.25);
+  --accent: var(--accent-dark, #FFFFFF);
+  --on-accent: var(--on-accent-dark, #1A1A1A);
+  --positive: #00A96E;
+  --warning: #F6AF24;
+  --negative: #E43E2F;
+  --info: #3892F3;
+  --scrim: rgba(0,0,0,0.40);
+}
+}
+
+[data-mode="tinted-light"] {
+  color-scheme: light;
+  --bg: color-mix(in oklab, var(--accent-light, #1A1A1A) 4%, #FFFFFF);
+  --surface: color-mix(in oklab, var(--accent-light, #1A1A1A) 10%, #F4F4F4);
+  --raised: color-mix(in oklab, var(--accent-light, #1A1A1A) 2%, #FFFFFF);
+  --wash: rgba(0,0,0,0.04);
+  --wash-strong: rgba(0,0,0,0.10);
+  --line: rgba(0,0,0,0.10);
+  --text: #000000;
+  --text-muted: rgba(0,0,0,0.65);
+  --text-faint: rgba(0,0,0,0.40);
+  --text-off: rgba(0,0,0,0.15);
+  --accent: var(--accent-light, #1A1A1A);
+  --on-accent: var(--on-accent-light, #FFFFFF);
+  --positive: #007A47;
+  --warning: #D2811E;
+  --negative: #D42F21;
+  --info: #0671E5;
+  --scrim: rgba(0,0,0,0.40);
+}
+
+[data-mode="tinted-dark"] {
+  color-scheme: dark;
+  --bg: color-mix(in oklab, var(--accent-dark, #FFFFFF) 10%, #111111);
+  --surface: color-mix(in oklab, var(--accent-dark, #FFFFFF) 16%, #1F1F1F);
+  --raised: color-mix(in oklab, var(--accent-dark, #FFFFFF) 20%, #292929);
+  --wash: rgba(255,255,255,0.10);
+  --wash-strong: rgba(255,255,255,0.15);
+  --line: rgba(255,255,255,0.15);
+  --text: #FFFFFF;
+  --text-muted: rgba(255,255,255,0.75);
+  --text-faint: rgba(255,255,255,0.55);
+  --text-off: rgba(255,255,255,0.25);
+  --accent: var(--accent-dark, #FFFFFF);
+  --on-accent: var(--on-accent-dark, #1A1A1A);
+  --positive: #00A96E;
+  --warning: #F6AF24;
+  --negative: #E43E2F;
+  --info: #3892F3;
+  --scrim: rgba(0,0,0,0.40);
+}
 
 :root[data-radius="square"] {
   --radius-control: 0px;
