@@ -146,7 +146,7 @@ Never:
 | W15 | Em dashes, "not X but Y", "X: Y" reveals, rhetorical questions. |
 | W16 | Reassurance and chatter: "Don't worry", "You're all set", "Great!", "Oops". |
 | W17 | Helper text under a field that repeats its label or placeholder. |
-| W18 | A caption that describes the picture above it. |
+| W18 | A caption that describes the picture above it, unless the picture could be misread and the caption settles it. |
 | W19 | Repeating the same fact in a heading, its subtitle and its button. |
 | W20 | Calling the product, the user or the agent by name in UI copy when "you" or nothing works. |
 
