@@ -57,12 +57,23 @@ export function lintHTML(raw, cssText) {
   for (const t of tags) {
     const [, close, name, attrs, self] = t;
     if (/^(script|style)$/i.test(name)) continue;
-    if (close) { const i = stack.map(s => s.name).lastIndexOf(name.toLowerCase()); if (i >= 0) stack.length = i; continue; }
+    if (close) {
+      const i = stack.map(s => s.name).lastIndexOf(name.toLowerCase());
+      if (i >= 0) {
+        // L10: a row pairing a marker (holder, icon) with wrapping text must align on the baseline.
+        const s = stack[i];
+        if (s.row && s.marker && s.para && !s.base) add(s.at, 'L10', 'marker beside wrapping text: align the row on the baseline (class base)');
+        stack.length = i;
+      }
+      continue;
+    }
     const cls = (attrs.match(/class\s*=\s*"([^"]*)"/i) || [, ''])[1].split(/\s+/);
+    const parent = stack[stack.length - 1];
+    if (parent) { if (cls.includes('holder') || cls.includes('icon')) parent.marker = true; if (cls.includes('para')) parent.para = true; }
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');
-    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card') });
+    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), base: cls.includes('base'), at: t.index });
   }
 
   // W10/W11: a paragraph straight after a heading or a title/display element.

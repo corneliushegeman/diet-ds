@@ -126,6 +126,7 @@ w('');
 // Base
 w(`html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }`);
 w(`body { margin: 0; }`);
+w(`p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }`);
 w(`* { box-sizing: border-box; }`);
 w(`input, select, textarea, button { accent-color: var(--accent); }\n`);
 

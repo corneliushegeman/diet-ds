@@ -1032,6 +1032,7 @@
 
 html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
 body { margin: 0; }
+p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
 * { box-sizing: border-box; }
 input, select, textarea, button { accent-color: var(--accent); }
 
