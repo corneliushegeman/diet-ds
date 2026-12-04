@@ -1,23 +1,117 @@
 {
   "$comment": "Diet DS tokens. The only source of visual values. CSS, SwiftUI and Compose are generated from this file. Names are values where a scale exists (space.16 is 16), roles where a choice exists (color.text).",
   "version": "0.1.0",
-
   "settings": {
     "$comment": "Set once per document or app, never per element.",
-    "mode": { "options": ["system", "light", "dark", "tinted-light", "tinted-dark"], "default": "system", "$comment": "system follows the device. tinted mixes the accent hue into bg, surface and raised (see tint)." },
-    "display": { "options": "fonts/display/catalog.json → families[].key", "default": "banner" },
-    "accent": { "options": ["mono", "custom"], "default": "mono", "$comment": "custom: the person sets --accent-light and --accent-dark on <html>; the tool sets --on-accent-light/-dark (black or white, whichever reads). Unset = black / white. An agent never picks it." },
-    "displayCase": { "options": ["standard", "caps"], "default": "standard", "$comment": "caps only where the face has a caps cut; caps-only faces are always caps" },
-    "displayStyle": { "options": ["regular", "italic"], "default": "regular", "$comment": "italic only where the face has an italic cut" },
-    "radius": { "options": ["square", "tight", "soft", "round"], "default": "soft" },
+    "mode": {
+      "options": [
+        "system",
+        "light",
+        "dark",
+        "tinted-light",
+        "tinted-dark"
+      ],
+      "default": "system",
+      "$comment": "system follows the device. tinted mixes the accent hue into bg, surface and raised (see tint)."
+    },
+    "display": {
+      "options": "fonts/display/catalog.json → families[].key",
+      "default": "banner"
+    },
+    "accent": {
+      "options": [
+        "mono",
+        "custom"
+      ],
+      "default": "mono",
+      "$comment": "custom: the person sets --accent-light and --accent-dark on <html>; the tool sets --on-accent-light/-dark (black or white, whichever reads). Unset = black / white. An agent never picks it."
+    },
+    "displayCase": {
+      "options": [
+        "standard",
+        "caps"
+      ],
+      "default": "standard",
+      "$comment": "caps only where the face has a caps cut; caps-only faces are always caps"
+    },
+    "displayStyle": {
+      "options": [
+        "regular",
+        "italic"
+      ],
+      "default": "regular",
+      "$comment": "italic only where the face has an italic cut"
+    },
+    "radius": {
+      "options": [
+        "square",
+        "tight",
+        "soft",
+        "round"
+      ],
+      "default": "soft"
+    },
     "icon": {
-      "family": { "options": ["rounded", "outlined", "sharp"], "default": "rounded" },
-      "weight": { "min": 100, "max": 700, "step": 100, "default": 400 },
-      "fill": { "options": [0, 1], "default": 0, "selected": 1 },
-      "grade": { "options": [-25, 0, 200], "default": 0 }
+      "family": {
+        "options": [
+          "rounded",
+          "outlined",
+          "sharp"
+        ],
+        "default": "rounded"
+      },
+      "weight": {
+        "min": 100,
+        "max": 700,
+        "step": 100,
+        "default": 400
+      },
+      "fill": {
+        "options": [
+          0,
+          1
+        ],
+        "default": 0,
+        "selected": 1
+      },
+      "grade": {
+        "options": [
+          -25,
+          0,
+          200
+        ],
+        "default": 0
+      }
+    },
+    "palette": {
+      "options": [
+        "monochrome",
+        "lemon",
+        "apple",
+        "raspberry",
+        "grape",
+        "blueberry",
+        "melon",
+        "lime",
+        "custom"
+      ],
+      "default": "monochrome",
+      "$comment": "monochrome = black and white. custom = the person sets --accent-light/-dark and --tint-light/-dark on <html>. An agent never picks a palette."
+    },
+    "theme": {
+      "options": [
+        "monochrome",
+        "lemon",
+        "apple",
+        "raspberry",
+        "grape",
+        "blueberry",
+        "melon",
+        "lime"
+      ],
+      "default": "monochrome"
     }
   },
-
   "color": {
     "$comment": "Monochrome. Colour only for status and for content (photos, a record's own colour).",
     "light": {
@@ -61,34 +155,105 @@
       "scrim": "rgba(0,0,0,0.40)"
     }
   },
-
   "tint": {
-    "$comment": "Percent of the tint colour mixed into each background in the tinted modes. The person sets --tint-light and --tint-dark; unset, the accent is used. An agent never picks it.",
-    "light": { "bg": 4, "surface": 10, "raised": 2 },
-    "dark": { "bg": 10, "surface": 16, "raised": 20 }
-  },
-
-  "space": [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80],
-
-  "size": {
-    "$comment": "Heights of controls and icon boxes.",
-    "control": { "s": 32, "m": 40, "l": 56 },
-    "icon": [16, 20, 24, 32, 40],
-    "holder": { "$comment": "A shape holding an icon. The icon is half the holder.", "sizes": [32, 40, 48, 64, 80] },
-    "touch": 44
-  },
-
-  "radius": {
-    "$comment": "Four roles. A preset fills them; the document picks the preset. full = pill.",
-    "roles": ["control", "field", "card", "sheet"],
-    "presets": {
-      "square": { "control": 0, "field": 0, "card": 0, "sheet": 0 },
-      "tight": { "control": 4, "field": 4, "card": 8, "sheet": 12 },
-      "soft": { "control": "full", "field": 8, "card": 12, "sheet": 16 },
-      "round": { "control": "full", "field": 12, "card": 16, "sheet": 24 }
+    "$comment": "Tinted modes: surface (cards) is the tint colour. bg (the base) is the tint mixed with white (light) or black (dark); raised (sheets) is the tint lightened a little more.",
+    "light": {
+      "bg": {
+        "mix": "#FFFFFF",
+        "pct": 60
+      },
+      "raised": {
+        "mix": "#FFFFFF",
+        "pct": 80
+      }
+    },
+    "dark": {
+      "bg": {
+        "mix": "#000000",
+        "pct": 35
+      },
+      "raised": {
+        "mix": "#FFFFFF",
+        "pct": 8
+      }
     }
   },
-
+  "space": [
+    0,
+    2,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    80
+  ],
+  "size": {
+    "$comment": "Heights of controls and icon boxes.",
+    "control": {
+      "s": 32,
+      "m": 40,
+      "l": 56
+    },
+    "icon": [
+      16,
+      20,
+      24,
+      32,
+      40
+    ],
+    "holder": {
+      "$comment": "A shape holding an icon. The icon is half the holder.",
+      "sizes": [
+        32,
+        40,
+        48,
+        64,
+        80
+      ]
+    },
+    "touch": 44
+  },
+  "radius": {
+    "$comment": "Four roles. A preset fills them; the document picks the preset. full = pill.",
+    "roles": [
+      "control",
+      "field",
+      "card",
+      "sheet"
+    ],
+    "presets": {
+      "square": {
+        "control": 0,
+        "field": 0,
+        "card": 0,
+        "sheet": 0
+      },
+      "tight": {
+        "control": 4,
+        "field": 4,
+        "card": 8,
+        "sheet": 12
+      },
+      "soft": {
+        "control": "full",
+        "field": 8,
+        "card": 12,
+        "sheet": 16
+      },
+      "round": {
+        "control": "full",
+        "field": 12,
+        "card": 16,
+        "sheet": 24
+      }
+    }
+  },
   "type": {
     "$comment": "Two faces. UI text is Inter. Display is the chosen face at its own tuned ramp. Line height: one-line text 100 %, wrapping text 1.5.",
     "ui": {
@@ -96,43 +261,276 @@
       "letterSpacing": "-0.02em",
       "lineHeight": 1,
       "paragraphLineHeight": 1.5,
-      "weights": { "regular": 400, "bold": 600 },
-      "sizes": [12, 14, 16, 18, 20]
+      "weights": {
+        "regular": 400,
+        "bold": 600
+      },
+      "sizes": [
+        12,
+        14,
+        16,
+        18,
+        20
+      ]
     },
     "title": {
       "family": "Inter",
       "weight": 700,
       "letterSpacing": "-0.03em",
       "lineHeight": 1.2,
-      "sizes": [20, 24, 28, 32, 40]
+      "sizes": [
+        20,
+        24,
+        28,
+        32,
+        40
+      ]
     },
     "display": {
-      "steps": [100, 200, 300, 400, 500, 600, 700, 800, 900],
-      "lineHeights": { "100": 20, "200": 24, "300": 28, "400": 36, "500": 44, "600": 52, "700": 60, "800": 68, "900": 76 },
+      "steps": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "lineHeights": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
       "source": "fonts/display/catalog.json"
     }
   },
-
   "elevation": {
     "$comment": "bg → surface → raised. Only raised casts a shadow.",
     "raised-shadow": "0 8px 64px rgba(0,0,0,0.16), 0 4px 32px rgba(0,0,0,0.12)"
   },
-
   "motion": {
     "press": {
       "$comment": "Scale by the size of the thing, so the movement reads the same at every size.",
-      "s": 0.965, "m": 0.975, "l": 0.99,
+      "s": 0.965,
+      "m": 0.975,
+      "l": 0.99,
       "down": "90ms cubic-bezier(0.4,0,0.2,1)",
       "up": "spring(damping 0.7, stiffness 700)"
     },
-    "appear": { "scale": 0.96, "in": "220ms cubic-bezier(0,0,0.2,1)", "out": "130ms cubic-bezier(0.4,0,1,1)" }
+    "appear": {
+      "scale": 0.96,
+      "in": "220ms cubic-bezier(0,0,0.2,1)",
+      "out": "130ms cubic-bezier(0.4,0,1,1)"
+    }
   },
-
-  "opacity": { "disabled": 0.4, "pressed": 0.8 },
-
+  "opacity": {
+    "disabled": 0.4,
+    "pressed": 0.8
+  },
   "layout": {
-    "breakpoints": { "tablet": 500, "desktop": 1100 },
-    "margin": { "mobile": 16, "tablet": 32, "desktop": 48 },
-    "content": [640, 768, 1024, 1280]
+    "breakpoints": {
+      "tablet": 500,
+      "desktop": 1100
+    },
+    "margin": {
+      "mobile": 16,
+      "tablet": 32,
+      "desktop": 48
+    },
+    "content": [
+      640,
+      768,
+      1024,
+      1280
+    ]
+  },
+  "palettes": {
+    "$comment": "Presets by Cornelius (Diet Branding, 2026-12-04). The person picks one; an agent never does. accent.light is used in light modes, accent.dark in dark modes; tint is the exact background of the tinted modes.",
+    "lemon": {
+      "accent": {
+        "light": "#9C6700",
+        "dark": "#FFCC00"
+      },
+      "tint": {
+        "light": "#E8EEF8",
+        "dark": "#2E273B"
+      }
+    },
+    "apple": {
+      "accent": {
+        "light": "#B63200",
+        "dark": "#FF5029"
+      },
+      "tint": {
+        "light": "#EFF1FA",
+        "dark": "#2B1A16"
+      }
+    },
+    "raspberry": {
+      "accent": {
+        "light": "#B1003E",
+        "dark": "#FF2969"
+      },
+      "tint": {
+        "light": "#F8F0DB",
+        "dark": "#1D232B"
+      }
+    },
+    "grape": {
+      "accent": {
+        "light": "#6300B1",
+        "dark": "#E47FFF"
+      },
+      "tint": {
+        "light": "#FDEAEA",
+        "dark": "#1B1E15"
+      }
+    },
+    "blueberry": {
+      "accent": {
+        "light": "#003DC1",
+        "dark": "#5197FF"
+      },
+      "tint": {
+        "light": "#EBF0F6",
+        "dark": "#2F2837"
+      }
+    },
+    "melon": {
+      "accent": {
+        "light": "#005761",
+        "dark": "#51FFA8"
+      },
+      "tint": {
+        "light": "#F8EAE8",
+        "dark": "#3B2E27"
+      }
+    },
+    "lime": {
+      "accent": {
+        "light": "#007F00",
+        "dark": "#BDF848",
+        "tintedLight": "#116D3B"
+      },
+      "tint": {
+        "light": "#F6F1E8",
+        "dark": "#2E273B"
+      }
+    }
+  },
+  "themes": {
+    "$comment": "A theme is a palette, a display typeface and the other settings. Typefaces follow the Diet Branding tagline cards. Any setting set on its own overrides the theme.",
+    "monochrome": {
+      "palette": "monochrome",
+      "display": "banner",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "lemon": {
+      "palette": "lemon",
+      "display": "circle",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "apple": {
+      "palette": "apple",
+      "display": "protein",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "raspberry": {
+      "palette": "raspberry",
+      "display": "mod",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "grape": {
+      "palette": "grape",
+      "display": "pleats",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "blueberry": {
+      "palette": "blueberry",
+      "display": "woolie",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "melon": {
+      "palette": "melon",
+      "display": "scrunchie",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    },
+    "lime": {
+      "palette": "lime",
+      "display": "windbreaker",
+      "displayCase": "standard",
+      "displayStyle": "regular",
+      "radius": "soft",
+      "icon": {
+        "family": "rounded",
+        "weight": 400,
+        "fill": 0,
+        "grade": 0
+      }
+    }
   }
 }

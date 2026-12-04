@@ -47,8 +47,15 @@ const palette = (mode, tinted) => {
   const acc = mode === 'light' ? `var(--accent-light, ${t.color.light.accent})` : `var(--accent-dark, ${t.color.dark.accent})`;
   c.accent = acc;
   c['on-accent'] = mode === 'light' ? `var(--on-accent-light, ${t.color.light['on-accent']})` : `var(--on-accent-dark, ${t.color.dark['on-accent']})`;
-  const tintVar = `var(--tint-${mode}, ${acc})`;
-  if (tinted) for (const [k, pct] of Object.entries(tint[mode])) c[k] = `color-mix(in oklab, ${tintVar} ${pct}%, ${t.color[mode][k]})`;
+  if (tinted) {
+    // surface (cards) is the tint colour (a palette's, or the person's; with none set, a faint wash of the accent).
+    // bg and raised step from it, as set in tokens.tint.
+    const tc = `var(--tint-${mode}, color-mix(in oklab, ${acc} ${mode === 'light' ? 8 : 16}%, ${t.color[mode].surface}))`;
+    c.surface = tc;
+    for (const k of ['bg', 'raised']) c[k] = `color-mix(in oklab, ${tint[mode][k].mix} ${tint[mode][k].pct}%, ${tc})`;
+    if (mode === 'dark') c.input = c.raised;
+    if (mode === 'light') c.accent = `var(--accent-tinted-light, ${acc})`;
+  }
   return `  color-scheme: ${mode};\n${Object.entries(c).map(([k, v]) => `  --${k}: ${v};`).join('\n')}`;
 };
 w(`:root, [data-mode="system"], [data-mode="light"] {\n${palette('light', false)}\n}\n`);
@@ -57,6 +64,16 @@ w(`@media (prefers-color-scheme: dark) {\n:root:not([data-mode]), [data-mode="sy
 w(`[data-mode="tinted-light"] {\n${palette('light', true)}\n}\n`);
 w(`[data-mode="tinted-dark"] {\n${palette('dark', true)}\n}\n`);
 
+// Palettes: presets the person picks. Inline --accent-* / --tint-* on <html> still win.
+const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+const onColor = h => (lum(h) > 0.179 ? '#000000' : '#FFFFFF');
+const paletteVars = p => {
+  const v = [`--accent-light: ${p.accent.light}`, `--accent-dark: ${p.accent.dark}`, `--on-accent-light: ${onColor(p.accent.light)}`, `--on-accent-dark: ${onColor(p.accent.dark)}`, `--tint-light: ${p.tint.light}`, `--tint-dark: ${p.tint.dark}`];
+  if (p.accent.tintedLight) v.push(`--accent-tinted-light: ${p.accent.tintedLight}`);
+  return v.join('; ');
+};
+// Emitted after the display typefaces (see Themes), so an explicit palette wins over a theme's.
+
 // Radius presets
 for (const [name, p] of Object.entries(t.radius.presets)) {
   const sel = name === t.settings.radius.default ? `:root, :root[data-radius="${name}"]` : `:root[data-radius="${name}"]`;
@@ -64,7 +81,7 @@ for (const [name, p] of Object.entries(t.radius.presets)) {
 }
 
 // Icon families
-for (const f of t.settings.icon.family.options) w(`[data-icon-family="${f}"] { --icon-font: 'Diet Symbols ${f}'; }`);
+for (const f of t.settings.icon.family.options) w(`:root[data-icon-family="${f}"] { --icon-font: 'Diet Symbols ${f}'; }`);
 w('');
 
 // Display faces
@@ -73,12 +90,37 @@ for (const f of cat.families) {
   const sel = f.key === t.settings.display.default ? `:root, :root[data-display="${f.key}"]` : `:root[data-display="${f.key}"]`;
   const base = f.cuts.standard ? 'standard' : 'caps';
   w(`${sel} {\n  --display-font: '${fam(f, base)}', 'Inter', sans-serif;\n  --display-weight: ${f.weight};\n  --display-tracking: ${f.letterSpacing}em;\n${Object.entries(f.sizes).map(([k, v]) => `  --display-${k}: ${v}px;`).join('\n')}\n}`);
-  const d = `:root[data-display="${f.key}"]`, dd = f.key === t.settings.display.default ? `:root:not([data-display])` : null;
+  const d = `:root[data-display="${f.key}"]`, dd = f.key === t.settings.display.default ? `:root:not([data-display]):not([data-theme])` : null;
   const both = s => (dd ? `${d}${s}, ${dd}${s}` : `${d}${s}`);
   if (f.cuts.caps && f.cuts.standard) w(`${both('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
   if (f.cuts[base + '-italic']) w(`${both('[data-display-style="italic"]')} { --display-font: '${fam(f, base + '-italic')}', 'Inter', sans-serif; }`);
   if (f.cuts.standard && f.cuts['caps-italic']) w(`${both('[data-display-case="caps"][data-display-style="italic"]')} { --display-font: '${fam(f, 'caps-italic')}', 'Inter', sans-serif; }`);
 }
+w('');
+
+// Themes: a palette, a display typeface and settings in one attribute. They come after the defaults and
+// before the explicit palettes, so data-palette, data-display (:root[...]) and data-radius (:root[...]) win.
+const faceVars = f => {
+  const base = f.cuts.standard ? 'standard' : 'caps';
+  return `--display-font: '${fam(f, base)}', 'Inter', sans-serif; --display-weight: ${f.weight}; --display-tracking: ${f.letterSpacing}em; ${Object.entries(f.sizes).map(([k, v]) => `--display-${k}: ${v}px`).join('; ')}`;
+};
+for (const [name, th] of Object.entries(t.themes)) {
+  if (name.startsWith('$')) continue;
+  const f = cat.families.find(x => x.key === th.display);
+  if (!f) throw new Error(`theme ${name}: no typeface ${th.display}`);
+  const pal = t.palettes[th.palette];
+  const r = t.radius.presets[th.radius];
+  const parts = [faceVars(f), t.radius.roles.map(k => `--radius-${k}: ${px(r[k])}`).join('; '), `--icon-font: 'Diet Symbols ${th.icon.family}'`];
+  if (pal) parts.unshift(paletteVars(pal));
+  w(`[data-theme="${name}"] { ${parts.join('; ')}; }`);
+  const base = f.cuts.standard ? 'standard' : 'caps';
+  const sel = s => `[data-theme="${name}"]:not([data-display])${s}`;
+  if (f.cuts.caps && f.cuts.standard) w(`${sel('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
+  if (f.cuts[base + '-italic']) w(`${sel('[data-display-style="italic"]')} { --display-font: '${fam(f, base + '-italic')}', 'Inter', sans-serif; }`);
+  if (f.cuts.standard && f.cuts['caps-italic']) w(`${sel('[data-display-case="caps"][data-display-style="italic"]')} { --display-font: '${fam(f, 'caps-italic')}', 'Inter', sans-serif; }`);
+}
+for (const [name, p] of Object.entries(t.palettes)) if (!name.startsWith('$')) w(`[data-palette="${name}"] { ${paletteVars(p)}; }`);
+w(`[data-palette="monochrome"] { --accent-light: initial; --accent-dark: initial; --on-accent-light: initial; --on-accent-dark: initial; --tint-light: initial; --tint-dark: initial; --accent-tinted-light: initial; }`);
 w('');
 
 // Base

@@ -44,6 +44,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 a { color: var(--text); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .field:focus-visible { outline: none; }
+[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -75,12 +76,14 @@ a { color: var(--text); }
     <h2 class="title28" style="margin:0">Settings</h2>
     <div class="studio">
       <div class="panel">
+        <label class="v gap-8" for="s-theme"><span class="ui14 c-text-muted">Theme</span><select class="field" id="s-theme"></select></label>
         <label class="v gap-8" for="s-mode"><span class="ui14 c-text-muted">Mode</span>
           <select class="field" id="s-mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="tinted-light">Tinted light</option><option value="tinted-dark">Tinted dark</option></select></label>
-        <div class="h center gap-8" id="s-tint-pick" hidden><input type="color" id="s-tl" value="#B5651D" aria-label="Tint in light mode"><span class="ui14 c-text-muted fill">Tint light</span><input type="color" id="s-td" value="#D08A4E" aria-label="Tint in dark mode"><span class="ui14 c-text-muted fill">Tint dark</span></div>
-        <label class="v gap-8" for="s-accent"><span class="ui14 c-text-muted">Accent</span>
-          <div class="segmented" id="s-accent" data-set="accent"><button type="button" data-v="mono">Mono</button><button type="button" data-v="custom">Colour</button></div></label>
-        <div class="h center gap-8" id="s-accent-pick" hidden><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light mode"><span class="ui14 c-text-muted fill">Light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark mode"><span class="ui14 c-text-muted fill">Dark</span></div>
+        <label class="v gap-8" for="s-palette"><span class="ui14 c-text-muted">Palette</span><select class="field" id="s-palette"></select></label>
+        <div class="v gap-8" id="s-custom" hidden>
+          <div class="h center gap-8"><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light modes"><span class="ui14 c-text-muted fill">Accent light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark modes"><span class="ui14 c-text-muted fill">Accent dark</span></div>
+          <div class="h center gap-8"><input type="color" id="s-tl" value="#E9E4F5" aria-label="Tint in tinted light"><span class="ui14 c-text-muted fill">Tint light</span><input type="color" id="s-td" value="#2B2A1E" aria-label="Tint in tinted dark"><span class="ui14 c-text-muted fill">Tint dark</span></div>
+        </div>
         <label class="v gap-8" for="s-display"><span class="ui14 c-text-muted">Display typeface</span><select class="field" id="s-display"></select></label>
         <label class="v gap-8" for="s-case"><span class="ui14 c-text-muted">Display case</span>
           <div class="segmented" id="s-case" data-set="dcase"><button type="button" data-v="standard">Standard</button><button type="button" data-v="caps">Caps</button></div></label>
@@ -215,9 +218,14 @@ a { color: var(--text); }
 
   // ---- settings
   const pageDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', tl: '#B5651D', td: '#D08A4E', display: 'banner', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
+  const st = { theme: 'monochrome', palette: 'monochrome', mode: 'system', al: '#1F6F54', ad: '#5BD69C', tl: '#E9E4F5', td: '#2B2A1E', display: 'banner', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
   const sel = $('s-display');
   for (const f of FACES) sel.add(new Option(f.name, f.key, false, f.key === st.display));
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const THEMES = Object.keys(T.themes).filter(k => !k.startsWith('$'));
+  for (const k of THEMES) $('s-theme').add(new Option(cap(k), k));
+  for (const k of T.settings.palette.options) $('s-palette').add(new Option(cap(k), k));
+  const useTheme = k => { const th = T.themes[k]; Object.assign(st, { theme: k, palette: th.palette, display: th.display, dcase: th.displayCase, dstyle: th.displayStyle, radius: th.radius, family: th.icon.family, weight: String(th.icon.weight), fill: String(th.icon.fill), grade: String(th.icon.grade) }); sel.value = th.display; $('s-weight').value = th.icon.weight; };
   const lum = h => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const onAccent = h => (lum(h) > 0.179 ? '#000000' : '#FFFFFF');
   function apply() {
@@ -230,18 +238,17 @@ a { color: var(--text); }
     if (!hasDrawn) st.dcase = 'caps'; else if (!hasCaps) st.dcase = 'standard';
     if (!hasItalic) st.dstyle = 'regular';
     pv.dataset.displayCase = st.dcase; pv.dataset.displayStyle = st.dstyle;
-    const accVars = { '--accent-light': st.al, '--accent-dark': st.ad, '--on-accent-light': onAccent(st.al), '--on-accent-dark': onAccent(st.ad) };
-    for (const [k, v] of Object.entries(accVars)) st.accent === 'custom' ? pv.style.setProperty(k, v) : pv.style.removeProperty(k);
+    const custom = st.palette === 'custom';
+    const vars = { '--accent-light': st.al, '--accent-dark': st.ad, '--on-accent-light': onAccent(st.al), '--on-accent-dark': onAccent(st.ad), '--tint-light': st.tl, '--tint-dark': st.td };
+    for (const [k, v] of Object.entries(vars)) custom ? pv.style.setProperty(k, v) : pv.style.removeProperty(k);
+    if (custom) delete pv.dataset.palette; else pv.dataset.palette = st.palette;
+    pv.dataset.theme = st.theme; $('s-theme').value = st.theme; $('s-palette').value = st.palette; $('s-custom').hidden = !custom;
     $('s-mode').value = st.mode;
-    const tinted = st.mode.startsWith('tinted');
-    $('s-tint-pick').hidden = !tinted;
-    if (tinted) { pv.style.setProperty('--tint-light', st.tl); pv.style.setProperty('--tint-dark', st.td); } else { pv.style.removeProperty('--tint-light'); pv.style.removeProperty('--tint-dark'); }
-    $('s-accent-pick').hidden = st.accent !== 'custom';
     pv.dataset.mode = st.mode; pv.dataset.display = st.display; pv.dataset.radius = st.radius; pv.dataset.iconFamily = st.family;
     pv.style.setProperty('--icon-weight', st.weight); pv.style.setProperty('--icon-fill', st.fill); pv.style.setProperty('--icon-grade', st.grade);
     document.querySelectorAll('.panel [data-set] button').forEach(b => b.setAttribute('aria-pressed', String(st[b.parentNode.dataset.set] === b.dataset.v)));
     $('s-weight-v').textContent = st.weight;
-    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="${st.accent === 'custom' ? `--accent-light:${st.al};\n    --accent-dark:${st.ad};\n    ` : ''}${st.mode.startsWith('tinted') ? `--tint-light:${st.tl};\n    --tint-dark:${st.td};\n    ` : ''}--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
+    $('s-code').textContent = `<html\n  data-theme="${st.theme}"\n  data-palette="${st.palette}"\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="${st.palette === 'custom' ? `--accent-light:${st.al};\n    --accent-dark:${st.ad};\n    --tint-light:${st.tl};\n    --tint-dark:${st.td};\n    ` : ''}--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
   }
   document.querySelectorAll('.panel [data-set] button').forEach(b => b.addEventListener('click', () => { st[b.parentNode.dataset.set] = b.dataset.v; apply(); }));
   $('s-weight').addEventListener('input', e => { st.weight = e.target.value; apply(); });
@@ -249,6 +256,8 @@ a { color: var(--text); }
   $('s-td').addEventListener('input', e => { st.td = e.target.value; apply(); });
   $('s-al').addEventListener('input', e => { st.al = e.target.value; apply(); });
   $('s-ad').addEventListener('input', e => { st.ad = e.target.value; apply(); });
+  $('s-theme').addEventListener('change', e => { useTheme(e.target.value); apply(); });
+  $('s-palette').addEventListener('change', e => { st.palette = e.target.value; apply(); });
   $('s-mode').addEventListener('change', e => { st.mode = e.target.value; apply(); });
   sel.addEventListener('change', () => { st.display = sel.value; apply(); });
   $('pv-icons').innerHTML = ['home', 'search', 'favorite', 'person', 'settings', 'add', 'close', 'check', 'delete', 'edit', 'share', 'calendar_month', 'photo_camera', 'mic', 'play_arrow'].map(n => `<span class="icon icon32">${n}</span>`).join('');
@@ -257,8 +266,10 @@ a { color: var(--text); }
   const S = T.settings;
   $('t-settings').innerHTML = `<tr><th>Setting</th><th>On &lt;html&gt;</th><th>Values</th><th>Default</th></tr>` + [
     ['Mode', 'data-mode', 'system · light · dark · tinted-light · tinted-dark', S.mode.default],
+    ['Theme', 'data-theme', 'monochrome · lemon · apple · raspberry · grape · blueberry · melon · lime', 'monochrome'],
+    ['Palette', 'data-palette', 'monochrome, a fruit, or custom', 'the theme\'s'],
     ['Accent', '--accent-light, --accent-dark', 'one colour per mode, set by you', 'black and white'],
-    ['Tint', '--tint-light, --tint-dark', 'one colour per mode for the tinted modes, set by you', 'the accent'],
+    ['Tint', '--tint-light, --tint-dark', 'the card colour in the tinted modes, set by you', 'the palette\'s'],
     ['Display typeface', 'data-display', 'any typeface in the library', S.display.default],
     ['Display case', 'data-display-case', 'standard · caps, where the typeface has it', 'standard'],
     ['Display style', 'data-display-style', 'regular · italic, where the typeface has it', 'regular'],
