@@ -22,6 +22,7 @@ const forbiddenStyle = [
   [/gradient\(/i, 'C4', 'gradient'],
   [/box-shadow\s*:/i, 'S4', 'shadow (only .sheet has one)'],
   [/(^|;|\s)border(-\w+)?\s*:/i, 'S3', 'border'],
+  [/(border[^;]*|box-shadow[^;]*inset[^;]*)var\(--(positive|warning|negative|info|accent)\)/i, 'U16', 'coloured outline (fill it, or colour the text)'],
   [/(gap|padding(-\w+)?)\s*:\s*(\d+)px/i, 'V2', 'spacing literal'],
 ];
 

@@ -478,9 +478,9 @@
 
 [data-mode="tinted-light"] {
   color-scheme: light;
-  --bg: color-mix(in oklab, var(--accent-light, #1A1A1A) 4%, #FFFFFF);
-  --surface: color-mix(in oklab, var(--accent-light, #1A1A1A) 10%, #F4F4F4);
-  --raised: color-mix(in oklab, var(--accent-light, #1A1A1A) 2%, #FFFFFF);
+  --bg: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 4%, #FFFFFF);
+  --surface: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 10%, #F4F4F4);
+  --raised: color-mix(in oklab, var(--tint-light, var(--accent-light, #1A1A1A)) 2%, #FFFFFF);
   --wash: rgba(0,0,0,0.04);
   --wash-strong: rgba(0,0,0,0.10);
   --line: rgba(0,0,0,0.10);
@@ -499,9 +499,9 @@
 
 [data-mode="tinted-dark"] {
   color-scheme: dark;
-  --bg: color-mix(in oklab, var(--accent-dark, #FFFFFF) 10%, #111111);
-  --surface: color-mix(in oklab, var(--accent-dark, #FFFFFF) 16%, #1F1F1F);
-  --raised: color-mix(in oklab, var(--accent-dark, #FFFFFF) 20%, #292929);
+  --bg: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 10%, #111111);
+  --surface: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 16%, #1F1F1F);
+  --raised: color-mix(in oklab, var(--tint-dark, var(--accent-dark, #FFFFFF)) 20%, #292929);
   --wash: rgba(255,255,255,0.10);
   --wash-strong: rgba(255,255,255,0.15);
   --line: rgba(255,255,255,0.15);

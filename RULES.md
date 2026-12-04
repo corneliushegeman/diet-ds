@@ -93,6 +93,7 @@ These are the defaults. Each one is wrong here even when every value in it is a 
 | U13 | Stat tiles: a huge number over a tiny label, repeated in a row, for things nobody asked to measure. |
 | U14 | Copy that explains the screen. See §8. |
 | U15 | Placeholder names like John Doe or Jane Smith, and lorem ipsum. |
+| U16 | A coloured outline around neutral text to show a state or category. Fill the shape and put white text on it, or colour the text. |
 
 If you need something and the system does not have it, say so. Name the need,
 build it from tokens and stacks, and flag it as new. Building it quietly is the

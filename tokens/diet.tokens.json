@@ -61,7 +61,7 @@
   },
 
   "tint": {
-    "$comment": "Percent of the accent mixed into each background in the tinted modes.",
+    "$comment": "Percent of the tint colour mixed into each background in the tinted modes. The person sets --tint-light and --tint-dark; unset, the accent is used. An agent never picks it.",
     "light": { "bg": 4, "surface": 10, "raised": 2 },
     "dark": { "bg": 10, "surface": 16, "raised": 20 }
   },

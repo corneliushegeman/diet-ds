@@ -34,8 +34,9 @@ code { background: var(--wash); padding: 2px 6px; border-radius: 4px; }
 select.field { padding-right: var(--space-32); background-image: none; }
 .lintout { background: var(--surface); border-radius: var(--radius-card); padding: var(--space-16); overflow-x: auto; white-space: pre; line-height: 1.6; }
 .pre { background: var(--surface); border-radius: var(--radius-card); padding: var(--space-16); overflow-x: auto; white-space: pre; line-height: 1.6; }
-.tag.mine { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted); }
-.tag.open { background: transparent; box-shadow: inset 0 0 0 1px var(--warning); color: var(--text); }
+.tag.mine { background: var(--wash); color: var(--text-muted); }
+.tag.open { background: var(--warning); color: #FFFFFF; }
+.tag.you { background: var(--accent); color: var(--on-accent); }
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: var(--space-12); display: flex; gap: var(--space-16); flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .nav a { color: var(--text-muted); text-decoration: none; }
@@ -76,6 +77,7 @@ a { color: var(--text); }
       <div class="panel">
         <label class="v gap-8" for="s-mode"><span class="ui14 c-text-muted">Mode</span>
           <select class="field" id="s-mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="tinted-light">Tinted light</option><option value="tinted-dark">Tinted dark</option></select></label>
+        <div class="h center gap-8" id="s-tint-pick" hidden><input type="color" id="s-tl" value="#B5651D" aria-label="Tint in light mode"><span class="ui14 c-text-muted fill">Tint light</span><input type="color" id="s-td" value="#D08A4E" aria-label="Tint in dark mode"><span class="ui14 c-text-muted fill">Tint dark</span></div>
         <label class="v gap-8" for="s-accent"><span class="ui14 c-text-muted">Accent</span>
           <div class="segmented" id="s-accent" data-set="accent"><button type="button" data-v="mono">Mono</button><button type="button" data-v="custom">Colour</button></div></label>
         <div class="h center gap-8" id="s-accent-pick" hidden><input type="color" id="s-al" value="#1F6F54" aria-label="Accent in light mode"><span class="ui14 c-text-muted fill">Light</span><input type="color" id="s-ad" value="#5BD69C" aria-label="Accent in dark mode"><span class="ui14 c-text-muted fill">Dark</span></div>
@@ -166,7 +168,7 @@ a { color: var(--text); }
     <h2 class="title28" style="margin:0">Rules</h2>
     <div class="grid3" id="t-rulesections"></div>
     <div class="v gap-12">
-      <div class="h center gap-12 wrap"><h3 class="title20" style="margin:0">Shapes never used</h3><span class="tag">From you</span><span class="tag mine">Proposed by Claude</span></div>
+      <div class="h center gap-12 wrap"><h3 class="title20" style="margin:0">Shapes never used</h3><span class="tag you">From you</span><span class="tag mine">Proposed</span></div>
     </div>
     <div class="card divided" id="t-unlearn"></div>
     <div class="h center gap-12 wrap"><h3 class="title20" style="margin:0">Content never</h3></div>
@@ -213,7 +215,7 @@ a { color: var(--text); }
 
   // ---- settings
   const pageDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
-  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', display: 'gantry', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
+  const st = { mode: 'system', accent: 'mono', al: '#1F6F54', ad: '#5BD69C', tl: '#B5651D', td: '#D08A4E', display: 'gantry', dcase: 'standard', dstyle: 'regular', radius: 'soft', family: 'rounded', weight: '400', fill: '0', grade: '0' };
   const sel = $('s-display');
   for (const f of FACES) sel.add(new Option(f.name, f.key, false, f.key === st.display));
   const lum = h => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -231,15 +233,20 @@ a { color: var(--text); }
     const accVars = { '--accent-light': st.al, '--accent-dark': st.ad, '--on-accent-light': onAccent(st.al), '--on-accent-dark': onAccent(st.ad) };
     for (const [k, v] of Object.entries(accVars)) st.accent === 'custom' ? pv.style.setProperty(k, v) : pv.style.removeProperty(k);
     $('s-mode').value = st.mode;
+    const tinted = st.mode.startsWith('tinted');
+    $('s-tint-pick').hidden = !tinted;
+    if (tinted) { pv.style.setProperty('--tint-light', st.tl); pv.style.setProperty('--tint-dark', st.td); } else { pv.style.removeProperty('--tint-light'); pv.style.removeProperty('--tint-dark'); }
     $('s-accent-pick').hidden = st.accent !== 'custom';
     pv.dataset.mode = st.mode; pv.dataset.display = st.display; pv.dataset.radius = st.radius; pv.dataset.iconFamily = st.family;
     pv.style.setProperty('--icon-weight', st.weight); pv.style.setProperty('--icon-fill', st.fill); pv.style.setProperty('--icon-grade', st.grade);
     document.querySelectorAll('.panel [data-set] button').forEach(b => b.setAttribute('aria-pressed', String(st[b.parentNode.dataset.set] === b.dataset.v)));
     $('s-weight-v').textContent = st.weight;
-    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="${st.accent === 'custom' ? `--accent-light:${st.al};\n    --accent-dark:${st.ad};\n    ` : ''}--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
+    $('s-code').textContent = `<html\n  data-mode="${st.mode}"\n  data-display="${st.display}"\n  data-display-case="${st.dcase}"\n  data-display-style="${st.dstyle}"\n  data-radius="${st.radius}"\n  data-icon-family="${st.family}"\n  style="${st.accent === 'custom' ? `--accent-light:${st.al};\n    --accent-dark:${st.ad};\n    ` : ''}${st.mode.startsWith('tinted') ? `--tint-light:${st.tl};\n    --tint-dark:${st.td};\n    ` : ''}--icon-weight:${st.weight};\n    --icon-fill:${st.fill};\n    --icon-grade:${st.grade}">`;
   }
   document.querySelectorAll('.panel [data-set] button').forEach(b => b.addEventListener('click', () => { st[b.parentNode.dataset.set] = b.dataset.v; apply(); }));
   $('s-weight').addEventListener('input', e => { st.weight = e.target.value; apply(); });
+  $('s-tl').addEventListener('input', e => { st.tl = e.target.value; apply(); });
+  $('s-td').addEventListener('input', e => { st.td = e.target.value; apply(); });
   $('s-al').addEventListener('input', e => { st.al = e.target.value; apply(); });
   $('s-ad').addEventListener('input', e => { st.ad = e.target.value; apply(); });
   $('s-mode').addEventListener('change', e => { st.mode = e.target.value; apply(); });
@@ -251,6 +258,7 @@ a { color: var(--text); }
   $('t-settings').innerHTML = `<tr><th>Setting</th><th>On &lt;html&gt;</th><th>Values</th><th>Default</th></tr>` + [
     ['Mode', 'data-mode', 'system · light · dark · tinted-light · tinted-dark', S.mode.default],
     ['Accent', '--accent-light, --accent-dark', 'one colour per mode, set by you', 'black and white'],
+    ['Tint', '--tint-light, --tint-dark', 'one colour per mode for the tinted modes, set by you', 'the accent'],
     ['Display typeface', 'data-display', 'any typeface in the library', S.display.default],
     ['Display case', 'data-display-case', 'standard · caps, where the typeface has it', 'standard'],
     ['Display style', 'data-display-style', 'regular · italic, where the typeface has it', 'regular'],
@@ -287,16 +295,16 @@ a { color: var(--text); }
   // ---- rules
   const sections = [['1', 'Values', 'Tokens only'], ['2', 'Colour', 'Monochrome; colour for status and content'], ['3', 'Type', 'Text styles, sentence case'], ['4', 'Surfaces', 'bg → surface → raised'], ['5', 'Layout', 'Stacks and gaps'], ['6', 'Shapes never used', 'Learned defaults'], ['7', 'Patterns', 'Need → pattern'], ['8', 'Content', 'Cut by default'], ['9', 'Hand-over', 'Checklist']];
   $('t-rulesections').innerHTML = sections.map(s => `<div class="node"><span class="ui14 c-text-faint">§${s[0]}</span><span class="ui16b">${s[1]}</span><span class="ui14 c-text-muted">${s[2]}</span></div>`).join('');
-  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon out of balance with its holder; the icon is half the holder', 1], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 0], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Choosing a colour the person did not set', 1], ['U9', 'Glow', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 0], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1]];
-  $('t-unlearn').innerHTML = unlearn.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
+  const unlearn = [['U1', 'A coloured bar down one side of a card, callout or quote', 1], ['U2', 'An icon out of balance with its holder; the icon is half the holder', 1], ['U3', 'Three or four feature cards in a row: icon, heading, sentence', 0], ['U5', 'Pills or badges on everything', 0], ['U6', 'Emoji in UI text', 0], ['U7', 'Small uppercase letter-spaced labels above sections', 1], ['U8', 'Choosing a colour the person did not set', 1], ['U9', 'Glow', 1], ['U10', 'Drop shadows on cards, buttons or inputs', 1], ['U11', 'Decorative dividers, dots or lines that separate nothing', 0], ['U12', 'Border plus fill plus shadow on one thing', 0], ['U13', 'Rows of stat tiles: huge number over a tiny label', 0], ['U14', 'Copy that explains the screen (see content)', 1], ['U15', 'John Doe, Jane Smith, lorem ipsum', 1], ['U16', 'A coloured outline around neutral text; fill it or colour the text', 1]];
+  $('t-unlearn').innerHTML = unlearn.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag you">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
   const content = [['W10', 'A line under a title that talks at you; a fact like a date is fine', 1], ['W11', 'An intro paragraph under a section heading', 1], ['W12', 'Text about the page: "Below", "Here you can", "Try it"', 1], ['W7', 'Describing how the system is built instead of what the reader needs', 1], ['W8', 'Counts the reader does nothing with', 1], ['W16', 'Reassurance and chatter: "You\x27re all set", "Oops"', 1], ['W13', 'Lists of three for rhythm', 0], ['W14', 'Praise words: simple, powerful, seamless, intuitive', 0], ['W15', 'Em dashes, "not X but Y", rhetorical questions', 0], ['W17', 'Helper text that repeats a field\x27s label', 0], ['W18', 'A caption that describes the picture, unless it settles a likely misreading', 1], ['W19', 'The same fact in a heading, its subtitle and its button', 0], ['W20', 'Naming the product, the user or the agent where "you" or nothing works', 0]];
-  $('t-content').innerHTML = content.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
+  $('t-content').innerHTML = content.map(u => `<div class="row"><code style="width:44px;flex:none">${u[0]}</code><div class="text"><span class="ui16">${esc(u[1])}</span></div>${u[2] ? '<span class="tag you">From you</span>' : '<span class="tag mine">Proposed</span>'}</div>`).join('');
 
   // ---- lint
   $('t-lint').innerHTML = [['1', 'S2', 'card inside a card'], ['3', 'V3', 'font set by style'], ['3', 'V3', 'letter spacing set by style'], ['3', 'T2', 'text-transform'], ['3', 'V1', 'colour literal #6d28d9'], ['6', 'T2', 'caps typed in: "FEATURES"'], ['7', 'V1', 'unknown class .fancy'], ['7', 'L2', 'margin (use the parent gap)'], ['8', 'U6', 'emoji'], ['8', 'U14', 'explaining or marketing copy'], ['8', 'U15', 'placeholder name'], ['10', 'S3', 'border'], ['10', 'S4', 'shadow (only .sheet has one)'], ['10', 'V1', 'colour literal rgba()']].map(r => `<span class="c-text-faint">line ${r[0].padEnd(3)}</span><span class="c-negative">${r[1].padEnd(4)}</span>${esc(r[2])}`).join('\n') + '\n\n<span class="c-text-muted">exit 1</span>';
 
   // ---- status
-  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display typeface is any typeface from the Crnl library'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Modes: system, light, dark, tinted light, tinted dark'], ['Decided', 'Accent: black and white unless you set a colour'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Gantry is the default display face'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Review', 'The proposed shapes in §6'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
-  $('t-status').innerHTML = status.map(s => `<div class="row"><span class="tag ${s[0] === 'Default' ? 'mine' : s[0] === 'Review' || s[0] === 'Next' ? 'open' : ''}" style="width:72px;justify-content:center;flex:none">${s[0]}</span><div class="text"><span class="ui16">${esc(s[1])}</span></div></div>`).join('');
+  const status = [['Decided', 'UI text is Inter at -0.02 em, titles at -0.03 em'], ['Decided', 'Display typeface is any typeface from the Crnl library'], ['Decided', 'Grey text is regular weight'], ['Decided', 'Modes: system, light, dark, tinted light, tinted dark'], ['Decided', 'Accent: black and white unless you set a colour'], ['Decided', 'One-line text 100 %, wrapping text 1.5'], ['Decided', 'Corners are a setting with presets'], ['Decided', 'Icons: family, weight, fill and grade are settings'], ['Default', 'Corners default to Soft'], ['Default', 'Icons default to Rounded, 400, empty, filled when selected'], ['Default', 'Gantry is the default display face'], ['Default', 'Titles at 1.2 line height so two lines do not touch'], ['Default', 'Colours are Crnl\'s base theme'], ['Next', 'Test: the same screen designed with and without the rules'], ['Next', 'SwiftUI and Compose output from the same tokens'], ['Next', 'Diet Layout: the document format, then the canvas']];
+  $('t-status').innerHTML = status.map(s => `<div class="row"><span class="tag ${s[0] === 'Decided' ? 'you' : s[0] === 'Review' ? 'open' : 'mine'}" style="width:72px;justify-content:center;flex:none">${s[0]}</span><div class="text"><span class="ui16">${esc(s[1])}</span></div></div>`).join('');
 })();
 </script>

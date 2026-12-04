@@ -47,7 +47,8 @@ const palette = (mode, tinted) => {
   const acc = mode === 'light' ? `var(--accent-light, ${t.color.light.accent})` : `var(--accent-dark, ${t.color.dark.accent})`;
   c.accent = acc;
   c['on-accent'] = mode === 'light' ? `var(--on-accent-light, ${t.color.light['on-accent']})` : `var(--on-accent-dark, ${t.color.dark['on-accent']})`;
-  if (tinted) for (const [k, pct] of Object.entries(tint[mode])) c[k] = `color-mix(in oklab, ${acc} ${pct}%, ${t.color[mode][k]})`;
+  const tintVar = `var(--tint-${mode}, ${acc})`;
+  if (tinted) for (const [k, pct] of Object.entries(tint[mode])) c[k] = `color-mix(in oklab, ${tintVar} ${pct}%, ${t.color[mode][k]})`;
   return `  color-scheme: ${mode};\n${Object.entries(c).map(([k, v]) => `  --${k}: ${v};`).join('\n')}`;
 };
 w(`:root, [data-mode="system"], [data-mode="light"] {\n${palette('light', false)}\n}\n`);
