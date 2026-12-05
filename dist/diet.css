@@ -288,22 +288,29 @@
 :root[data-radius="tight"] {
   --radius-control: 4px;
   --radius-field: 4px;
-  --radius-card: 8px;
-  --radius-sheet: 12px;
+  --radius-card: 6px;
+  --radius-sheet: 10px;
 }
 
-:root, :root[data-radius="soft"] {
-  --radius-control: 999px;
+:root, :root[data-radius="medium"] {
+  --radius-control: 8px;
   --radius-field: 8px;
   --radius-card: 12px;
   --radius-sheet: 16px;
 }
 
-:root[data-radius="round"] {
-  --radius-control: 999px;
+:root[data-radius="soft"] {
+  --radius-control: 12px;
   --radius-field: 12px;
   --radius-card: 16px;
   --radius-sheet: 24px;
+}
+
+:root[data-radius="round"] {
+  --radius-control: 999px;
+  --radius-field: 999px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
 }
 
 :root[data-icon-family="rounded"] { --icon-font: 'Diet Symbols rounded'; }

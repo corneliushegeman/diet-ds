@@ -46,10 +46,11 @@
       "options": [
         "square",
         "tight",
+        "medium",
         "soft",
         "round"
       ],
-      "default": "soft"
+      "default": "medium"
     },
     "icon": {
       "family": {
@@ -237,20 +238,26 @@
       "tight": {
         "control": 4,
         "field": 4,
-        "card": 8,
-        "sheet": 12
+        "card": 6,
+        "sheet": 10
       },
-      "soft": {
-        "control": "full",
+      "medium": {
+        "control": 8,
         "field": 8,
         "card": 12,
         "sheet": 16
       },
-      "round": {
-        "control": "full",
+      "soft": {
+        "control": 12,
         "field": 12,
         "card": 16,
         "sheet": 24
+      },
+      "round": {
+        "control": "full",
+        "field": "full",
+        "card": 24,
+        "sheet": 32
       }
     }
   },
