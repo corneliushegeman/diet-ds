@@ -372,7 +372,7 @@
   --display-800: 66px;
   --display-900: 74px;
 }
-:root[data-display="banner"][data-display-case="caps"], :root:not([data-display]):not([data-theme])[data-display-case="caps"] { --display-font: 'Diet Banner caps', 'Inter', sans-serif; }
+:root[data-display="banner"][data-display-case="caps"], :root:not([data-display])[data-display-case="caps"] { --display-font: 'Diet Banner caps', 'Inter', sans-serif; }
 :root[data-display="beacon"] {
   --display-font: 'Diet Beacon standard', 'Inter', sans-serif;
   --display-weight: 1000;

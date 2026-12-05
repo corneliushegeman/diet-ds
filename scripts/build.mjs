@@ -90,7 +90,7 @@ for (const f of cat.families) {
   const sel = f.key === t.settings.display.default ? `:root, :root[data-display="${f.key}"]` : `:root[data-display="${f.key}"]`;
   const base = f.cuts.standard ? 'standard' : 'caps';
   w(`${sel} {\n  --display-font: '${fam(f, base)}', 'Inter', sans-serif;\n  --display-weight: ${f.weight};\n  --display-tracking: ${f.letterSpacing}em;\n${Object.entries(f.sizes).map(([k, v]) => `  --display-${k}: ${v}px;`).join('\n')}\n}`);
-  const d = `:root[data-display="${f.key}"]`, dd = f.key === t.settings.display.default ? `:root:not([data-display]):not([data-theme])` : null;
+  const d = `:root[data-display="${f.key}"]`, dd = f.key === t.settings.display.default ? `:root:not([data-display])` : null;
   const both = s => (dd ? `${d}${s}, ${dd}${s}` : `${d}${s}`);
   if (f.cuts.caps && f.cuts.standard) w(`${both('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
   if (f.cuts[base + '-italic']) w(`${both('[data-display-style="italic"]')} { --display-font: '${fam(f, base + '-italic')}', 'Inter', sans-serif; }`);
