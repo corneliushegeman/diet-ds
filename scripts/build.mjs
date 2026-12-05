@@ -200,3 +200,6 @@ w('');
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/diet.css'), out.join('\n') + '\n');
 console.log(`dist/diet.css: ${out.length} lines, ${cat.families.length} display faces`);
+
+// The native token files come from the same JSON, so they never drift from the CSS.
+await import('./build-native.mjs');
