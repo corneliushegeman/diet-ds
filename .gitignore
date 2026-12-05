@@ -2,3 +2,6 @@
 node_modules/
 docs/explainer/index.html
 tests/modes/.chrome-*
+native/fonts/
+native/diet-ds-fonts.zip
+native/swift/.build/
