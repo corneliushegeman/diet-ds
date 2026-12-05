@@ -76,6 +76,7 @@ SwiftUI stacks.
 | L8 | Choose the layout by what the content is for. Things to browse and pick from (nearby items, products, photos, places) go in a `grid` of `tile`s. Things to manage, scan or act on in order (what you borrowed, settings, messages) go in `row`s. A screen made only of stacked row cards is wrong when any of it is for browsing. |
 | L9 | Vary the shape of a screen's sections: no more than two sections in a row with the same layout. |
 | L10 | A marker (a number, an icon, a holder) beside text that can wrap: align the row on the baseline (`base`, `align: baseline`), so the marker sits on the first line. Never `start` or `center`. |
+| L11 | Inside a row, a part that should stretch takes the rest of the row (`fill`), never full width. |
 
 ## 6. Shapes you have learned and must not use
 

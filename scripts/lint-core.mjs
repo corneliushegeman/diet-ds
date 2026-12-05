@@ -70,10 +70,12 @@ export function lintHTML(raw, cssText) {
     const cls = (attrs.match(/class\s*=\s*"([^"]*)"/i) || [, ''])[1].split(/\s+/);
     const parent = stack[stack.length - 1];
     if (parent) { if (cls.includes('holder') || cls.includes('icon')) parent.marker = true; if (cls.includes('para')) parent.para = true; }
+    // L11: inside a row, a part that should stretch takes the rest (fill), never 100% width.
+    if (parent?.horiz && cls.includes('fill-w')) add(t.index, 'L11', 'full width inside a row pushes its neighbours out: use fill');
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');
-    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), base: cls.includes('base'), at: t.index });
+    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), horiz: ['h', 'row', 'button', 'field', 'segmented', 'tag'].some(c => cls.includes(c)), base: cls.includes('base'), at: t.index });
   }
 
   // W10/W11: a paragraph straight after a heading or a title/display element.
