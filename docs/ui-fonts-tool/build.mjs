@@ -17,6 +17,7 @@ const theme = `@media (prefers-color-scheme: dark) { :root:not([data-theme="ligh
 const out = readFileSync(join(here, 'template.html'), 'utf8')
   .replace('/*DIET_CSS*/', css)
   .replace('/*PAGE_THEME*/', theme)
+  .replace('/*FACES*/', JSON.stringify(Object.fromEntries(Object.entries(tokens.type.uiFaces).filter(([k]) => k !== '$comment'))))
   .replace('/*PLANT*/', readFileSync(join(here, 'plant.part.html'), 'utf8'));
 writeFileSync(join(here, 'index.html'), out);
 console.log(`docs/ui-fonts-tool/index.html ${(out.length / 1024).toFixed(0)} KB`);

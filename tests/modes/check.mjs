@@ -1,4 +1,4 @@
-// Checks that text takes the colours of its nearest mode, however modes nest (a light preview on a dark page).
+// Checks that a region with its own setting gets its own colours (however modes nest) and its own UI typeface.
 // Usage: node tests/modes/check.mjs http://127.0.0.1:PORT/tests/modes/index.html   (needs Google Chrome)
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -26,6 +26,9 @@ await sleep(1500);
 const want = { outer: 'rgb(255, 255, 255)', 'in-light': 'rgb(0, 0, 0)', 'in-light-card': 'rgb(0, 0, 0)', 'in-dark-again': 'rgb(255, 255, 255)', 'in-tinted': 'rgb(0, 0, 0)' };
 const r = await send('Runtime.evaluate', { returnByValue: true, expression: `(${JSON.stringify(want)}) && Object.fromEntries(Object.keys(${JSON.stringify(want)}).map(k => [k, getComputedStyle(document.getElementById(k)).color]))` });
 const got = r.result.value;
+// A region with its own UI typeface: plain text inside it takes that typeface.
+want['serif-text'] = 'Literata';
+got['serif-text'] = (await send('Runtime.evaluate', { returnByValue: true, expression: `getComputedStyle(document.getElementById('serif-text')).fontFamily.split(',')[0].replace(/['"]/g, '')` })).result.value;
 let bad = 0;
 for (const [k, v] of Object.entries(want)) { const ok = got[k] === v; if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${k}: ${got[k]}`); }
 ws.close(); chrome.kill();
