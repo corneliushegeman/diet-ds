@@ -427,110 +427,30 @@
     }
   },
   "themes": {
-    "$comment": "A theme is a palette, a display typeface and the other settings. Typefaces follow the Diet Branding tagline cards. Any setting set on its own overrides the theme.",
+    "$comment": "A theme is a colourway: its palette. Typeface, corners and icons are separate settings.",
     "monochrome": {
-      "palette": "monochrome",
-      "display": "banner",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "monochrome"
     },
     "lemon": {
-      "palette": "lemon",
-      "display": "circle",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "lemon"
     },
     "apple": {
-      "palette": "apple",
-      "display": "protein",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "apple"
     },
     "raspberry": {
-      "palette": "raspberry",
-      "display": "mod",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "raspberry"
     },
     "grape": {
-      "palette": "grape",
-      "display": "pleats",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "grape"
     },
     "blueberry": {
-      "palette": "blueberry",
-      "display": "woolie",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "blueberry"
     },
     "melon": {
-      "palette": "melon",
-      "display": "scrunchie",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "melon"
     },
     "lime": {
-      "palette": "lime",
-      "display": "windbreaker",
-      "displayCase": "standard",
-      "displayStyle": "regular",
-      "radius": "soft",
-      "icon": {
-        "family": "rounded",
-        "weight": 400,
-        "fill": 0,
-        "grade": 0
-      }
+      "palette": "lime"
     }
   }
 }

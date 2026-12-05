@@ -98,26 +98,12 @@ for (const f of cat.families) {
 }
 w('');
 
-// Themes: a palette, a display typeface and settings in one attribute. They come after the defaults and
-// before the explicit palettes, so data-palette, data-display (:root[...]) and data-radius (:root[...]) win.
-const faceVars = f => {
-  const base = f.cuts.standard ? 'standard' : 'caps';
-  return `--display-font: '${fam(f, base)}', 'Inter', sans-serif; --display-weight: ${f.weight}; --display-tracking: ${f.letterSpacing}em; ${Object.entries(f.sizes).map(([k, v]) => `--display-${k}: ${v}px`).join('; ')}`;
-};
+// Themes: colourways. A theme sets its palette; typeface, corners and icons are separate settings.
+// data-palette (or --accent-*/--tint-* inline) after it still wins.
 for (const [name, th] of Object.entries(t.themes)) {
-  if (name.startsWith('$')) continue;
-  const f = cat.families.find(x => x.key === th.display);
-  if (!f) throw new Error(`theme ${name}: no typeface ${th.display}`);
+  if (name.startsWith("$")) continue;
   const pal = t.palettes[th.palette];
-  const r = t.radius.presets[th.radius];
-  const parts = [faceVars(f), t.radius.roles.map(k => `--radius-${k}: ${px(r[k])}`).join('; '), `--icon-font: 'Diet Symbols ${th.icon.family}'`];
-  if (pal) parts.unshift(paletteVars(pal));
-  w(`[data-theme="${name}"] { ${parts.join('; ')}; }`);
-  const base = f.cuts.standard ? 'standard' : 'caps';
-  const sel = s => `[data-theme="${name}"]:not([data-display])${s}`;
-  if (f.cuts.caps && f.cuts.standard) w(`${sel('[data-display-case="caps"]')} { --display-font: '${fam(f, 'caps')}', 'Inter', sans-serif; }`);
-  if (f.cuts[base + '-italic']) w(`${sel('[data-display-style="italic"]')} { --display-font: '${fam(f, base + '-italic')}', 'Inter', sans-serif; }`);
-  if (f.cuts.standard && f.cuts['caps-italic']) w(`${sel('[data-display-case="caps"][data-display-style="italic"]')} { --display-font: '${fam(f, 'caps-italic')}', 'Inter', sans-serif; }`);
+  w(pal ? `[data-theme="${name}"] { ${paletteVars(pal)}; }` : `[data-theme="${name}"] { }`);
 }
 for (const [name, p] of Object.entries(t.palettes)) if (!name.startsWith('$')) w(`[data-palette="${name}"] { ${paletteVars(p)}; }`);
 w(`[data-palette="monochrome"] { --accent-light: initial; --accent-dark: initial; --on-accent-light: initial; --on-accent-dark: initial; --tint-light: initial; --tint-dark: initial; --accent-tinted-light: initial; }`);
