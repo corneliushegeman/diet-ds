@@ -1025,6 +1025,7 @@
 [data-palette="monochrome"] { --accent-light: initial; --accent-dark: initial; --on-accent-light: initial; --on-accent-dark: initial; --tint-light: initial; --tint-dark: initial; --accent-tinted-light: initial; }
 
 html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
+[data-mode] { color: var(--text); } [data-mode]:not(html) { background: var(--bg); }
 body { margin: 0; }
 p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
 * { box-sizing: border-box; }

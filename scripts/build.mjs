@@ -111,6 +111,8 @@ w('');
 
 // Base
 w(`html { background: var(--bg); color: var(--text); font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }`);
+// A region with its own mode (a light preview on a dark page) takes its own colours; inherited text would keep the outer ones.
+w(`[data-mode] { color: var(--text); } [data-mode]:not(html) { background: var(--bg); }`);
 w(`body { margin: 0; }`);
 w(`p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }`);
 w(`* { box-sizing: border-box; }`);

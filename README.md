@@ -21,6 +21,7 @@ Early. Names will change; pin a commit.
 - `tokens/diet.tokens.json`: every value. Everything else is generated from it.
 - `scripts/build.mjs`: writes `dist/diet.css` (`node scripts/build.mjs`).
 - `specimen/`: every token, live, with the settings as controls.
+- `tests/modes/check.mjs`: checks that a region with its own mode (light inside dark and the reverse) gets its own colours.
 
 Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and
 Material Symbols. All OFL or Apache 2.0; licences in `fonts/licenses/`. Code: MIT.
