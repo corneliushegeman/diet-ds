@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="light" data-display="banner" data-radius="soft" data-icon-family="rounded">
+<html lang="en" data-mode="light" data-display="banner" data-radius="medium" data-icon-family="rounded">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
       <div class="segmented" data-set="mode"><button class="ui14b" data-v="light">Light</button><button class="ui14b" data-v="dark">Dark</button></div></label>
     <label class="v gap-8"><span class="ui14 c-text-muted">Display face</span><select class="field" id="display"></select></label>
     <label class="v gap-8"><span class="ui14 c-text-muted">Corners</span>
-      <div class="segmented" data-set="radius"><button class="ui14b" data-v="square">Square</button><button class="ui14b" data-v="tight">Tight</button><button class="ui14b" data-v="soft">Soft</button><button class="ui14b" data-v="round">Round</button></div></label>
+      <div class="segmented" data-set="radius"><button class="ui14b" data-v="square">Square</button><button class="ui14b" data-v="tight">Tight</button><button class="ui14b" data-v="medium">Medium</button><button class="ui14b" data-v="soft">Soft</button><button class="ui14b" data-v="round">Round</button></div></label>
     <label class="v gap-8"><span class="ui14 c-text-muted">Icons</span>
       <div class="segmented" data-set="iconFamily"><button class="ui14b" data-v="rounded">Rounded</button><button class="ui14b" data-v="outlined">Outlined</button><button class="ui14b" data-v="sharp">Sharp</button></div></label>
     <label class="v gap-8"><span class="h"><span class="ui14 c-text-muted fill">Icon weight</span><span class="ui14" id="wv">400</span></span><input type="range" min="100" max="700" step="100" value="400" id="iw"></label>
@@ -78,7 +78,7 @@
 </div>
 <script>
 const html = document.documentElement;
-const state = { mode: 'light', radius: 'soft', iconFamily: 'rounded', fill: '0', grade: '0' };
+const state = { mode: 'light', radius: 'medium', iconFamily: 'rounded', fill: '0', grade: '0' };
 const q = new URLSearchParams(location.search);
 for (const k of ['mode', 'radius', 'iconFamily', 'fill', 'grade', 'display', 'weight']) if (q.get(k)) state[k] = q.get(k);
 function apply() {
