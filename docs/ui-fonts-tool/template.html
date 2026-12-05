@@ -90,13 +90,7 @@ input[type=range] { width: 100%; }
   function column(name, tag) {
     const t = trackOf(name);
     return `<div class="col"><div class="col-head"><span class="ui16b">${tag ? tag + ' · ' : ''}${name}</span><span class="ui14 c-text-muted">${t >= 0 ? '+' : ''}${t.toFixed(3)} em</span></div>
-      <div class="pv phone" data-mode="${st.mode}" data-theme="${st.theme}" style="--ui-font:'${name}',system-ui,sans-serif;--ui-track:${t}em">${$('screen').innerHTML}
-      <div class="v gap-12 p-16 bg-bg">
-        <div class="h gap-12 base wrap"><span class="ui20b">Riverside Arena</span><span class="ui16">Doors at 7 pm</span></div>
-        <div class="h gap-12 base wrap"><span class="ui14b">Section 104, row F</span><span class="ui14 c-text-muted">Gates 2 and 3</span><span class="ui12 c-text-muted">Updated 2 min ago</span></div>
-        <p class="ui16 para">Gates open 90 minutes before kickoff. Bags must be clear and no larger than 12 by 12 inches.</p>
-        <div class="ui14">0123456789 · $1,248.50 · 3:45 pm · Il1 O0</div>
-      </div></div></div>`;
+      <div class="pv phone" data-mode="${st.mode}" data-theme="${st.theme}" style="--ui-font:'${name}',system-ui,sans-serif;--ui-track:${t}em">${$('screen').innerHTML}</div></div>`;
   }
   function stage() {
     $('stage').innerHTML = column(st.a, st.cmp ? 'A' : '') + (st.cmp ? column(st.b, 'B') : '');

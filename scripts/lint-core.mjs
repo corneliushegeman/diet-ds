@@ -63,6 +63,8 @@ export function lintHTML(raw, cssText) {
         // L10: a row pairing a marker (holder, icon) with wrapping text must align on the baseline.
         const s = stack[i];
         if (s.row && s.marker && s.para && !s.base) add(s.at, 'L10', 'marker beside wrapping text: align the row on the baseline (class base)');
+        // T6: text of different sizes side by side on one line.
+        if (s.horiz && s.sizes && s.sizes.size > 1) add(s.at, 'T6', 'text of different sizes on one line: stack them (label over detail)');
         stack.length = i;
       }
       continue;
@@ -72,6 +74,8 @@ export function lintHTML(raw, cssText) {
     if (parent) { if (cls.includes('holder') || cls.includes('icon')) parent.marker = true; if (cls.includes('para')) parent.para = true; }
     // L11: inside a row, a part that should stretch takes the rest (fill), never 100% width.
     if (parent?.horiz && cls.includes('fill-w')) add(t.index, 'L11', 'full width inside a row pushes its neighbours out: use fill');
+    const size = cls.map(c => (c.match(/^ui(\d+)b?$/) || c.match(/^title(\d+)$/) || c.match(/^display(\d)00$/) || [])[0]).find(Boolean);
+    if (parent?.horiz && size) (parent.sizes = parent.sizes || new Set()).add(size.replace(/b$/, ''));
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');

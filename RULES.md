@@ -47,6 +47,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | T3 | Write display text in sentence case too; a caps display face draws the caps itself. |
 | T4 | One weight change per pair: a bold label over a regular muted detail. Never bold + bold or muted + muted. |
 | T5 | Secondary text is `text-muted` at regular weight. |
+| T6 | Text of different sizes never sits side by side on one line. Stack it, label over detail. Details of one size may share a line, joined with " · ". |
 
 ## 4. Surfaces
 
