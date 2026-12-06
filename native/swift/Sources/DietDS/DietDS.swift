@@ -62,7 +62,12 @@ public struct DietSettings: Sendable {
 // MARK: - Theme
 
 public struct DietColors: Sendable {
-  public var bg, input, surface, raised, wash, washStrong, line, text, textMuted, textFaint, textOff, accent, onAccent, positive, warning, negative, info, scrim: Color
+  public var bg, input, surface, raised, wash, washStrong, line, text, textMuted, textFaint, textOff, accent, onAccent, positive, warning, negative, info, scrim, onStatus: Color
+  /// Dark-on-light swap (toasts, chosen chips): inverse is the text colour, onInverse the background.
+  public var inverse: Color { text }
+  public var onInverse: Color { bg }
+  /// Status colours mixed 14 % into the background (banners).
+  public var positiveWash, warningWash, negativeWash, infoWash: Color
   /// The chosen segment of a segmented control: raised on light, wash-strong on dark.
   public var segment: Color
 }
@@ -76,6 +81,8 @@ public struct DietRadius: Sendable {
   public var card: CGFloat { values[2] ?? 9999 }
   public var sheet: CGFloat { values[3] ?? 9999 }
   public var full: CGFloat { 9999 }
+  /// Small boxes (checkboxes): the field corner, at most 6.
+  public var small: CGFloat { min(values[1] ?? 9999, 6) }
   public func shape(_ role: DietRadiusRole) -> RoundedRectangle { RoundedRectangle(cornerRadius: values[role.rawValue] ?? 9999) }
 }
 
@@ -108,7 +115,10 @@ public struct DietTheme: Sendable {
     colors = DietColors(bg: k("bg"), input: k("input"), surface: k("surface"), raised: k("raised"), wash: k("wash"), washStrong: k("wash-strong"),
                         line: k("line"), text: k("text"), textMuted: k("text-muted"), textFaint: k("text-faint"), textOff: k("text-off"),
                         accent: k("accent"), onAccent: k("on-accent"), positive: k("positive"), warning: k("warning"), negative: k("negative"),
-                        info: k("info"), scrim: k("scrim"), segment: isDark ? k("wash-strong") : k("raised"))
+                        info: k("info"), scrim: k("scrim"), onStatus: k("on-status"),
+                        positiveWash: DietTheme.mix(c["positive"]!, 0.14, c["bg"]!).color, warningWash: DietTheme.mix(c["warning"]!, 0.14, c["bg"]!).color,
+                        negativeWash: DietTheme.mix(c["negative"]!, 0.14, c["bg"]!).color, infoWash: DietTheme.mix(c["info"]!, 0.14, c["bg"]!).color,
+                        segment: isDark ? k("wash-strong") : k("raised"))
     radius = DietRadius(values: DietTokens.radius[s.radius] ?? DietTokens.radius[DietTokens.radiusDefault]!)
   }
 
@@ -349,5 +359,33 @@ public extension View {
   /// The menu shadow (menus and popovers).
   func dietMenuShadow() -> some View {
     DietTokens.menuShadow.reduce(AnyView(self)) { v, s in AnyView(v.shadow(color: s.color.color, radius: s.blur / 2, x: s.x, y: s.y)) }
+  }
+}
+
+// MARK: - Progress
+
+/// A progress bar, value 0…100.
+public struct DietProgress: View {
+  let value: Double
+  @Environment(\.dietTheme) private var theme
+  public init(value: Double) { self.value = value }
+  public var body: some View {
+    Capsule().fill(theme.colors.washStrong).frame(height: 6)
+      .overlay(alignment: .leading) { GeometryReader { g in Capsule().fill(theme.colors.accent).frame(width: g.size.width * max(0, min(100, value)) / 100) } }
+      .clipShape(Capsule())
+  }
+}
+
+/// Step dots: the current step is a longer pill.
+public struct DietSteps: View {
+  let count: Int, current: Int
+  @Environment(\.dietTheme) private var theme
+  public init(count: Int, current: Int) { self.count = count; self.current = current }
+  public var body: some View {
+    HStack(spacing: 8) {
+      ForEach(0..<max(1, count), id: \.self) { i in
+        Capsule().fill(i == current ? theme.colors.text : theme.colors.washStrong).frame(width: i == current ? 24 : 8, height: 8)
+      }
+    }
   }
 }

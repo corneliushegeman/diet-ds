@@ -22,6 +22,10 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.offset
@@ -55,6 +59,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -115,9 +120,16 @@ class DietColors(
     val bg: Color, val input: Color, val surface: Color, val raised: Color, val wash: Color, val washStrong: Color, val line: Color,
     val text: Color, val textMuted: Color, val textFaint: Color, val textOff: Color, val accent: Color, val onAccent: Color,
     val positive: Color, val warning: Color, val negative: Color, val info: Color, val scrim: Color,
+    val onStatus: Color,
+    /** Status colours mixed 14 % into the background (banners). */
+    val positiveWash: Color, val warningWash: Color, val negativeWash: Color, val infoWash: Color,
     /** The chosen segment of a segmented control: raised on light, wash-strong on dark. */
     val segment: Color,
-)
+) {
+    /** Dark-on-light swap (toasts, chosen chips). */
+    val inverse: Color get() = text
+    val onInverse: Color get() = bg
+}
 
 class DietRadius(private val values: List<Int?>) {
     private fun shapeOf(v: Int?): Shape = if (v == null) CircleShape else RoundedCornerShape(v.dp)
@@ -126,6 +138,8 @@ class DietRadius(private val values: List<Int?>) {
     val card: Shape get() = shapeOf(values[2])
     val sheet: Shape get() = shapeOf(values[3])
     val full: Shape get() = CircleShape
+    /** Small boxes (checkboxes): the field corner, at most 6. */
+    val small: Shape get() = RoundedCornerShape(min(values[1] ?: 6, 6).dp)
 }
 
 enum class DietTextStyle(val size: Int, val kind: Int, val bold: Boolean) {
@@ -194,6 +208,9 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
             fun k(n: String) = c.getValue(n).color
             val colors = DietColors(k("bg"), k("input"), k("surface"), k("raised"), k("wash"), k("wash-strong"), k("line"), k("text"), k("text-muted"),
                 k("text-faint"), k("text-off"), k("accent"), k("on-accent"), k("positive"), k("warning"), k("negative"), k("info"), k("scrim"),
+                k("on-status"),
+                mix(c.getValue("positive"), 0.14f, c.getValue("bg")).color, mix(c.getValue("warning"), 0.14f, c.getValue("bg")).color,
+                mix(c.getValue("negative"), 0.14f, c.getValue("bg")).color, mix(c.getValue("info"), 0.14f, c.getValue("bg")).color,
                 if (dark) k("wash-strong") else k("raised"))
             return DietTheme(s, dark, colors, DietRadius(DietTokens.radius[s.radius] ?: DietTokens.radius.getValue(DietTokens.RADIUS_DEFAULT)), fonts)
         }
@@ -246,11 +263,11 @@ fun DietContent(color: Color, content: @Composable () -> Unit) = CompositionLoca
 // ---------- Text and icons ----------
 
 @Composable
-fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE, tabular: Boolean = false) {
+fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE, tabular: Boolean = false, textAlign: TextAlign? = null) {
     val theme = LocalDietTheme.current
     val c = if (color.isSpecified) color else LocalDietContentColor.current
     val shown = if (style.kind == 2 && theme.displayCaps) text.uppercase() else text
-    val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }
+    val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }.let { if (textAlign != null) it.copy(textAlign = textAlign) else it }
     // Compose will not make a line shorter than the font's own height; CSS does (UI text is line-height 1).
     // Measure the natural line once and trim the box to the Diet DS line height, keeping the text centred.
     val measurer = rememberTextMeasurer()
@@ -310,3 +327,21 @@ fun DietWrap(spacing: Dp, modifier: Modifier = Modifier, content: @Composable ()
 /** The menu shadow (menus and popovers). */
 fun Modifier.dietMenuShadow(shape: Shape): Modifier =
     shadow(elevation = 8.dp, shape = shape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.12f))
+
+/** A progress bar, value 0…100. */
+@Composable
+fun DietProgress(value: Float, modifier: Modifier = Modifier) {
+    val theme = LocalDietTheme.current
+    Box(modifier.height(6.dp).clip(CircleShape).background(theme.colors.washStrong)) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(max(0f, min(100f, value)) / 100f).clip(CircleShape).background(theme.colors.accent))
+    }
+}
+
+/** Step dots: the current step is a longer pill. */
+@Composable
+fun DietSteps(count: Int, current: Int, modifier: Modifier = Modifier) {
+    val theme = LocalDietTheme.current
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        repeat(max(1, count)) { i -> Box(Modifier.size(if (i == current) 24.dp else 8.dp, 8.dp).clip(CircleShape).background(if (i == current) theme.colors.text else theme.colors.washStrong)) }
+    }
+}
