@@ -138,12 +138,12 @@
       "line": "rgba(0,0,0,0.10)",
       "text": "#000000",
       "text-muted": "rgba(0,0,0,0.65)",
-      "text-faint": "rgba(0,0,0,0.40)",
+      "text-faint": "rgba(0,0,0,0.46)",
       "text-off": "rgba(0,0,0,0.15)",
       "accent": "#1A1A1A",
       "on-accent": "#FFFFFF",
       "positive": "#007A47",
-      "warning": "#D2811E",
+      "warning": "#B86A00",
       "negative": "#D42F21",
       "info": "#0671E5",
       "scrim": "rgba(0,0,0,0.40)"
@@ -164,7 +164,7 @@
       "on-accent": "#1A1A1A",
       "positive": "#00A96E",
       "warning": "#F6AF24",
-      "negative": "#E43E2F",
+      "negative": "#F2594B",
       "info": "#3892F3",
       "scrim": "rgba(0,0,0,0.40)"
     }

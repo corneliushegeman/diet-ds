@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Contrast audit</title>
+<link rel="stylesheet" href="../../dist/diet.css">
+<body>
+<script>
+// For every theme × mode, the contrast of the text roles on the surfaces they sit on. window.RESULT.
+const THEMES = ['monochrome', 'lemon', 'apple', 'raspberry', 'grape', 'blueberry', 'melon', 'lime'];
+const MODES = ['light', 'dark', 'tinted-light', 'tinted-dark'];
+const PAIRS = [['text', 'bg'], ['text-muted', 'bg'], ['text-muted', 'surface'], ['text-faint', 'surface'], ['on-accent', 'accent'], ['accent', 'bg'], ['accent', 'surface'], ['positive', 'surface'], ['warning', 'surface'], ['negative', 'surface'], ['info', 'surface'], ['text', 'raised'], ['line', 'surface']];
+function rgb(s) { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = s; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; }
+const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+function over(fg, bg) { const a = fg[3] / 255; return [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a)); }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const out = [];
+for (const t of THEMES) for (const m of MODES) {
+  const el = document.createElement('div'); el.dataset.theme = t; el.dataset.mode = m; document.body.appendChild(el);
+  const cs = getComputedStyle(el);
+  const v = k => { const p = document.createElement('div'); p.style.color = `var(--${k})`; el.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return rgb(c); };
+  const bgSolid = k => { const x = v(k); return x[3] < 255 ? over(x, v('bg')) : x; };
+  for (const [f, b] of PAIRS) { const base = bgSolid(b); out.push({ theme: t, mode: m, pair: `${f} on ${b}`, ratio: +ratio(over(v(f), base), base).toFixed(2) }); }
+  el.remove();
+}
+window.RESULT = out;
+</script>

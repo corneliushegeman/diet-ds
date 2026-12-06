@@ -22,6 +22,7 @@ Early. Names will change; pin a commit.
 - `scripts/build.mjs`: writes `dist/diet.css` (`node scripts/build.mjs`).
 - `specimen/`: every token, live, with the settings as controls.
 - `tests/modes/check.mjs`: checks that a region with its own mode (light inside dark and the reverse) gets its own colours.
+- `tests/contrast/check.mjs`: every palette in every mode keeps text and status colours readable on their surfaces (WCAG: 4.5 for text, 3 for faint, accent and status colours).
 
 Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and
 Material Symbols. All OFL or Apache 2.0; licences in `fonts/licenses/`. Code: MIT.
