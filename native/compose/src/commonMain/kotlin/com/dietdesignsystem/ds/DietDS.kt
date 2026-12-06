@@ -263,11 +263,11 @@ fun DietContent(color: Color, content: @Composable () -> Unit) = CompositionLoca
 // ---------- Text and icons ----------
 
 @Composable
-fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE, tabular: Boolean = false, textAlign: TextAlign? = null) {
+fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE, tabular: Boolean = false, textAlign: TextAlign? = null, styleOverride: (TextStyle) -> TextStyle = { it }) {
     val theme = LocalDietTheme.current
     val c = if (color.isSpecified) color else LocalDietContentColor.current
     val shown = if (style.kind == 2 && theme.displayCaps) text.uppercase() else text
-    val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }.let { if (textAlign != null) it.copy(textAlign = textAlign) else it }
+    val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }.let { if (textAlign != null) it.copy(textAlign = textAlign) else it }.let(styleOverride) // off-system type from Diet Layout
     // Compose will not make a line shorter than the font's own height; CSS does (UI text is line-height 1).
     // Measure the natural line once and trim the box to the Diet DS line height, keeping the text centred.
     val measurer = rememberTextMeasurer()
