@@ -16,7 +16,7 @@
     },
     "display": {
       "options": "fonts/display/catalog.json → families[].key",
-      "default": "banner"
+      "default": "mom-jeans"
     },
     "accent": {
       "options": [

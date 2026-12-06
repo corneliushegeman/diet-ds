@@ -1,68 +1,7 @@
 {
- "count": 44,
- "bytes": 8161380,
- "lineHeights": {
-  "100": 20,
-  "200": 24,
-  "300": 28,
-  "400": 36,
-  "500": 44,
-  "600": 52,
-  "700": 60,
-  "800": 68,
-  "900": 76
- },
- "families": [
-  {
-   "key": "almanac",
-   "name": "Almanac",
-   "category": "Serif",
-   "lane": "Modern / Didone",
-   "source": "Bitter",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.005,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "almanac-standard-italic.woff2",
-     "bytes": 65000
-    },
-    "caps-italic": {
-     "file": "almanac-caps-italic.woff2",
-     "bytes": 64572
-    },
-    "standard": {
-     "file": "almanac-standard.woff2",
-     "bytes": 64256
-    },
-    "caps": {
-     "file": "almanac-caps.woff2",
-     "bytes": 64080
-    }
-   }
-  },
-  {
-   "key": "annals",
-   "name": "Annals",
-   "category": "Serif",
-   "lane": "Slab",
-   "source": "Epunda Slab",
-   "license": "ofl",
-   "weight": 700,
-   "letterSpacing": 0.013,
-   "sizes": {
+  "count": 44,
+  "bytes": 8161380,
+  "lineHeights": {
     "100": 20,
     "200": 24,
     "300": 28,
@@ -72,1498 +11,1589 @@
     "700": 60,
     "800": 68,
     "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "annals-standard-italic.woff2",
-     "bytes": 24148
-    },
-    "caps-italic": {
-     "file": "annals-caps-italic.woff2",
-     "bytes": 23976
-    },
-    "standard": {
-     "file": "annals-standard.woff2",
-     "bytes": 22384
-    },
-    "caps": {
-     "file": "annals-caps.woff2",
-     "bytes": 22260
-    }
-   }
   },
-  {
-   "key": "anvil",
-   "name": "Anvil",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "BBH Hegarty",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": 0.02,
-   "sizes": {
-    "100": 16,
-    "200": 20,
-    "300": 23,
-    "400": 29,
-    "500": 36,
-    "600": 42,
-    "700": 49,
-    "800": 55,
-    "900": 62
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "anvil-standard.woff2",
-     "bytes": 12956
+  "families": [
+    {
+      "key": "wicker",
+      "name": "Wicker",
+      "category": "Serif",
+      "lane": "Modern / Didone",
+      "source": "Bitter",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0.005,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "wicker-standard-italic.woff2",
+          "bytes": 65000
+        },
+        "caps-italic": {
+          "file": "wicker-caps-italic.woff2",
+          "bytes": 64572
+        },
+        "standard": {
+          "file": "wicker-standard.woff2",
+          "bytes": 64256
+        },
+        "caps": {
+          "file": "wicker-caps.woff2",
+          "bytes": 64080
+        }
+      }
+    },
+    {
+      "key": "turtleneck",
+      "name": "Turtleneck",
+      "category": "Serif",
+      "lane": "Slab",
+      "source": "Epunda Slab",
+      "license": "ofl",
+      "weight": 700,
+      "letterSpacing": 0.013,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "turtleneck-standard-italic.woff2",
+          "bytes": 24148
+        },
+        "caps-italic": {
+          "file": "turtleneck-caps-italic.woff2",
+          "bytes": 23976
+        },
+        "standard": {
+          "file": "turtleneck-standard.woff2",
+          "bytes": 22384
+        },
+        "caps": {
+          "file": "turtleneck-caps.woff2",
+          "bytes": 22260
+        }
+      }
+    },
+    {
+      "key": "magazine",
+      "name": "Magazine",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "BBH Hegarty",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": 0.02,
+      "sizes": {
+        "100": 16,
+        "200": 20,
+        "300": 23,
+        "400": 29,
+        "500": 36,
+        "600": 42,
+        "700": 49,
+        "800": 55,
+        "900": 62
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "magazine-standard.woff2",
+          "bytes": 12956
+        }
+      }
+    },
+    {
+      "key": "mom-jeans",
+      "name": "Mom Jeans",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "Stack Sans Headline",
+      "license": "ofl",
+      "weight": 700,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "mom-jeans-standard.woff2",
+          "bytes": 30396
+        },
+        "caps": {
+          "file": "mom-jeans-caps.woff2",
+          "bytes": 30220
+        }
+      }
+    },
+    {
+      "key": "fro-yo",
+      "name": "Fro-Yo",
+      "category": "Sans-serif",
+      "lane": "Geometric",
+      "source": "Afacad Flux",
+      "license": "ofl",
+      "weight": 1000,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "fro-yo-standard-italic.woff2",
+          "bytes": 31932
+        },
+        "caps-italic": {
+          "file": "fro-yo-caps-italic.woff2",
+          "bytes": 31748
+        },
+        "standard": {
+          "file": "fro-yo-standard.woff2",
+          "bytes": 30772
+        },
+        "caps": {
+          "file": "fro-yo-caps.woff2",
+          "bytes": 30512
+        }
+      }
+    },
+    {
+      "key": "aerobics",
+      "name": "Aerobics",
+      "category": "Sans-serif",
+      "lane": "Neo-grotesque",
+      "source": "Golos Text",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0.005,
+      "sizes": {
+        "100": 18,
+        "200": 21,
+        "300": 25,
+        "400": 32,
+        "500": 39,
+        "600": 47,
+        "700": 54,
+        "800": 61,
+        "900": 68
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "aerobics-standard.woff2",
+          "bytes": 26260
+        },
+        "caps": {
+          "file": "aerobics-caps.woff2",
+          "bytes": 26164
+        }
+      }
+    },
+    {
+      "key": "asteroids",
+      "name": "Asteroids",
+      "category": "Sans-serif",
+      "lane": "Unclassified sans",
+      "source": "Science Gothic",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.035,
+      "sizes": {
+        "100": 17,
+        "200": 20,
+        "300": 24,
+        "400": 30,
+        "500": 37,
+        "600": 44,
+        "700": 51,
+        "800": 57,
+        "900": 64
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "asteroids-standard-italic.woff2",
+          "bytes": 55676
+        },
+        "caps-italic": {
+          "file": "asteroids-caps-italic.woff2",
+          "bytes": 55272
+        },
+        "standard": {
+          "file": "asteroids-standard.woff2",
+          "bytes": 52512
+        },
+        "caps": {
+          "file": "asteroids-caps.woff2",
+          "bytes": 52336
+        }
+      }
+    },
+    {
+      "key": "cassette",
+      "name": "Cassette",
+      "category": "Sans-serif",
+      "lane": "Geometric",
+      "source": "SUSE",
+      "license": "ofl",
+      "weight": 800,
+      "letterSpacing": -0.025,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "cassette-standard-italic.woff2",
+          "bytes": 38032
+        },
+        "caps-italic": {
+          "file": "cassette-caps-italic.woff2",
+          "bytes": 37744
+        },
+        "standard": {
+          "file": "cassette-standard.woff2",
+          "bytes": 36380
+        },
+        "caps": {
+          "file": "cassette-caps.woff2",
+          "bytes": 35940
+        }
+      }
+    },
+    {
+      "key": "khakis",
+      "name": "Khakis",
+      "category": "Sans-serif",
+      "lane": "Neo-grotesque",
+      "source": "Roboto Flex",
+      "license": "ofl",
+      "weight": 1000,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "khakis-standard-italic.woff2",
+          "bytes": 34044
+        },
+        "caps-italic": {
+          "file": "khakis-caps-italic.woff2",
+          "bytes": 34144
+        },
+        "standard": {
+          "file": "khakis-standard.woff2",
+          "bytes": 34164
+        },
+        "caps": {
+          "file": "khakis-caps.woff2",
+          "bytes": 34012
+        }
+      }
+    },
+    {
+      "key": "roller-blades",
+      "name": "Roller Blades",
+      "category": "Sans-serif",
+      "lane": "Unclassified sans",
+      "source": "Finlandica",
+      "license": "ofl",
+      "weight": 700,
+      "letterSpacing": -0.025,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "roller-blades-standard-italic.woff2",
+          "bytes": 28848
+        },
+        "caps-italic": {
+          "file": "roller-blades-caps-italic.woff2",
+          "bytes": 28644
+        },
+        "standard": {
+          "file": "roller-blades-standard.woff2",
+          "bytes": 26796
+        },
+        "caps": {
+          "file": "roller-blades-caps.woff2",
+          "bytes": 26480
+        }
+      }
+    },
+    {
+      "key": "chronicle",
+      "name": "Chronicle",
+      "category": "Serif",
+      "lane": "Modern / Didone",
+      "source": "Playfair Display",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "chronicle-standard-italic.woff2",
+          "bytes": 59656
+        },
+        "standard": {
+          "file": "chronicle-standard.woff2",
+          "bytes": 63864
+        }
+      }
+    },
+    {
+      "key": "circle",
+      "name": "Circle",
+      "category": "Display",
+      "lane": "Display sans",
+      "source": "Boldonse",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 13,
+        "200": 16,
+        "300": 18,
+        "400": 24,
+        "500": 29,
+        "600": 34,
+        "700": 39,
+        "800": 45,
+        "900": 50
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "circle-standard.woff2",
+          "bytes": 31460
+        }
+      }
+    },
+    {
+      "key": "rugby",
+      "name": "Rugby",
+      "category": "Serif",
+      "lane": "Transitional serif",
+      "source": "Coustard",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.015,
+      "sizes": {
+        "100": 17,
+        "200": 20,
+        "300": 24,
+        "400": 30,
+        "500": 37,
+        "600": 44,
+        "700": 51,
+        "800": 57,
+        "900": 64
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "rugby-standard.woff2",
+          "bytes": 34436
+        },
+        "caps": {
+          "file": "rugby-caps.woff2",
+          "bytes": 34356
+        }
+      }
+    },
+    {
+      "key": "crt",
+      "name": "CRT",
+      "category": "Display",
+      "lane": "Display serif & slab",
+      "source": "Calistoga",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.02,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "crt-standard.woff2",
+          "bytes": 94408
+        }
+      }
+    },
+    {
+      "key": "wizard",
+      "name": "Wizard",
+      "category": "Serif",
+      "lane": "Old style serif",
+      "source": "Young Serif",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 17,
+        "200": 21,
+        "300": 24,
+        "400": 31,
+        "500": 38,
+        "600": 45,
+        "700": 52,
+        "800": 59,
+        "900": 66
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "wizard-standard.woff2",
+          "bytes": 40084
+        },
+        "caps": {
+          "file": "wizard-caps.woff2",
+          "bytes": 39872
+        }
+      }
+    },
+    {
+      "key": "sofa-cover",
+      "name": "Sofa Cover",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "Mona Sans",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 18,
+        "200": 22,
+        "300": 26,
+        "400": 33,
+        "500": 41,
+        "600": 48,
+        "700": 55,
+        "800": 63,
+        "900": 70
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "sofa-cover-standard-italic.woff2",
+          "bytes": 41588
+        },
+        "caps-italic": {
+          "file": "sofa-cover-caps-italic.woff2",
+          "bytes": 41444
+        },
+        "standard": {
+          "file": "sofa-cover-standard.woff2",
+          "bytes": 39696
+        },
+        "caps": {
+          "file": "sofa-cover-caps.woff2",
+          "bytes": 39704
+        }
+      }
+    },
+    {
+      "key": "renaissance",
+      "name": "Renaissance",
+      "category": "Serif",
+      "lane": "Old style serif",
+      "source": "Eczar",
+      "license": "ofl",
+      "weight": 800,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 18,
+        "200": 22,
+        "300": 26,
+        "400": 33,
+        "500": 41,
+        "600": 48,
+        "700": 55,
+        "800": 63,
+        "900": 70
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "renaissance-standard.woff2",
+          "bytes": 79016
+        },
+        "caps": {
+          "file": "renaissance-caps.woff2",
+          "bytes": 78876
+        }
+      }
+    },
+    {
+      "key": "heritage",
+      "name": "Heritage",
+      "category": "Serif",
+      "lane": "Unclassified serif",
+      "source": "Grenze",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "heritage-standard-italic.woff2",
+          "bytes": 29948
+        },
+        "caps-italic": {
+          "file": "heritage-caps-italic.woff2",
+          "bytes": 29636
+        },
+        "standard": {
+          "file": "heritage-standard.woff2",
+          "bytes": 27492
+        },
+        "caps": {
+          "file": "heritage-caps.woff2",
+          "bytes": 27336
+        }
+      }
+    },
+    {
+      "key": "turkey-jerky",
+      "name": "Turkey Jerky",
+      "category": "Serif",
+      "lane": "Transitional serif",
+      "source": "Holtwood One SC",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.02,
+      "sizes": {
+        "100": 15,
+        "200": 18,
+        "300": 21,
+        "400": 27,
+        "500": 32,
+        "600": 38,
+        "700": 44,
+        "800": 50,
+        "900": 56
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "turkey-jerky-standard.woff2",
+          "bytes": 23412
+        },
+        "caps": {
+          "file": "turkey-jerky-caps.woff2",
+          "bytes": 23352
+        }
+      }
+    },
+    {
+      "key": "laura",
+      "name": "Laura",
+      "category": "Serif",
+      "lane": "Old style serif",
+      "source": "Cinzel",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.015,
+      "sizes": {
+        "100": 17,
+        "200": 21,
+        "300": 24,
+        "400": 31,
+        "500": 38,
+        "600": 45,
+        "700": 52,
+        "800": 59,
+        "900": 66
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "laura-standard.woff2",
+          "bytes": 28096
+        },
+        "caps": {
+          "file": "laura-caps.woff2",
+          "bytes": 28156
+        }
+      }
+    },
+    {
+      "key": "ledger",
+      "name": "Ledger",
+      "category": "Serif",
+      "lane": "Modern / Didone",
+      "source": "Roboto Serif",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "ledger-standard-italic.woff2",
+          "bytes": 79472
+        },
+        "caps-italic": {
+          "file": "ledger-caps-italic.woff2",
+          "bytes": 79088
+        },
+        "standard": {
+          "file": "ledger-standard.woff2",
+          "bytes": 75276
+        },
+        "caps": {
+          "file": "ledger-caps.woff2",
+          "bytes": 75196
+        }
+      }
+    },
+    {
+      "key": "minivan",
+      "name": "Minivan",
+      "category": "Sans-serif",
+      "lane": "Superellipse",
+      "source": "Saira Semi Condensed",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "minivan-standard.woff2",
+          "bytes": 34924
+        },
+        "caps": {
+          "file": "minivan-caps.woff2",
+          "bytes": 34692
+        }
+      }
+    },
+    {
+      "key": "mixtape",
+      "name": "Mixtape",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "TikTok Sans",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.025,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "mixtape-standard-italic.woff2",
+          "bytes": 79200
+        },
+        "caps-italic": {
+          "file": "mixtape-caps-italic.woff2",
+          "bytes": 79112
+        },
+        "standard": {
+          "file": "mixtape-standard.woff2",
+          "bytes": 79212
+        },
+        "caps": {
+          "file": "mixtape-caps.woff2",
+          "bytes": 78812
+        }
+      }
+    },
+    {
+      "key": "mod",
+      "name": "Mod",
+      "category": "Display",
+      "lane": "Wood type & western",
+      "source": "Dela Gothic One",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.015,
+      "sizes": {
+        "100": 16,
+        "200": 19,
+        "300": 22,
+        "400": 28,
+        "500": 35,
+        "600": 41,
+        "700": 47,
+        "800": 54,
+        "900": 60
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "mod-standard.woff2",
+          "bytes": 1186156
+        },
+        "caps": {
+          "file": "mod-caps.woff2",
+          "bytes": 1185704
+        }
+      }
+    },
+    {
+      "key": "panorama",
+      "name": "Panorama",
+      "category": "Sans-serif",
+      "lane": "Humanist sans",
+      "source": "Georama",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0.005,
+      "sizes": {
+        "100": 18,
+        "200": 22,
+        "300": 26,
+        "400": 33,
+        "500": 41,
+        "600": 48,
+        "700": 55,
+        "800": 63,
+        "900": 70
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "panorama-standard-italic.woff2",
+          "bytes": 46776
+        },
+        "caps-italic": {
+          "file": "panorama-caps-italic.woff2",
+          "bytes": 46512
+        },
+        "standard": {
+          "file": "panorama-standard.woff2",
+          "bytes": 44636
+        },
+        "caps": {
+          "file": "panorama-caps.woff2",
+          "bytes": 44356
+        }
+      }
+    },
+    {
+      "key": "smoothie",
+      "name": "Smoothie",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "Special Gothic",
+      "license": "ofl",
+      "weight": 700,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "smoothie-standard.woff2",
+          "bytes": 34600
+        },
+        "caps": {
+          "file": "smoothie-caps.woff2",
+          "bytes": 34276
+        }
+      }
+    },
+    {
+      "key": "pleats",
+      "name": "Pleats",
+      "category": "Serif",
+      "lane": "Old style serif",
+      "source": "Fraunces",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 18,
+        "200": 22,
+        "300": 26,
+        "400": 33,
+        "500": 41,
+        "600": 48,
+        "700": 55,
+        "800": 63,
+        "900": 70
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "pleats-standard-italic.woff2",
+          "bytes": 36624
+        },
+        "caps-italic": {
+          "file": "pleats-caps-italic.woff2",
+          "bytes": 36408
+        },
+        "standard": {
+          "file": "pleats-standard.woff2",
+          "bytes": 30144
+        },
+        "caps": {
+          "file": "pleats-caps.woff2",
+          "bytes": 29964
+        }
+      }
+    },
+    {
+      "key": "gigapet",
+      "name": "Gigapet",
+      "category": "Display",
+      "lane": "Display sans",
+      "source": "Tilt Warp",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.04,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "gigapet-standard.woff2",
+          "bytes": 24320
+        }
+      }
+    },
+    {
+      "key": "grocery",
+      "name": "Grocery",
+      "category": "Sans-serif",
+      "lane": "Neo-grotesque",
+      "source": "Geist",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.015,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 34,
+        "500": 42,
+        "600": 49,
+        "700": 57,
+        "800": 64,
+        "900": 72
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "grocery-standard-italic.woff2",
+          "bytes": 34460
+        },
+        "caps-italic": {
+          "file": "grocery-caps-italic.woff2",
+          "bytes": 34364
+        },
+        "standard": {
+          "file": "grocery-standard.woff2",
+          "bytes": 33160
+        },
+        "caps": {
+          "file": "grocery-caps.woff2",
+          "bytes": 33072
+        }
+      }
+    },
+    {
+      "key": "protein-powder",
+      "name": "Protein Powder",
+      "category": "Display",
+      "lane": "Blobby & rounded",
+      "source": "Shrikhand",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": 0.011,
+      "sizes": {
+        "100": 17,
+        "200": 21,
+        "300": 24,
+        "400": 31,
+        "500": 38,
+        "600": 45,
+        "700": 52,
+        "800": 59,
+        "900": 66
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "protein-powder-standard.woff2",
+          "bytes": 60580
+        }
+      }
+    },
+    {
+      "key": "produce",
+      "name": "Produce",
+      "category": "Sans-serif",
+      "lane": "Glyphic",
+      "source": "Farro",
+      "license": "ofl",
+      "weight": 700,
+      "letterSpacing": -0.02,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 34,
+        "500": 42,
+        "600": 49,
+        "700": 57,
+        "800": 64,
+        "900": 72
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "produce-standard.woff2",
+          "bytes": 26888
+        },
+        "caps": {
+          "file": "produce-caps.woff2",
+          "bytes": 26804
+        }
+      }
+    },
+    {
+      "key": "record",
+      "name": "Record",
+      "category": "Serif",
+      "lane": "Transitional serif",
+      "source": "Noto Serif",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.002,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "record-standard-italic.woff2",
+          "bytes": 204200
+        },
+        "caps-italic": {
+          "file": "record-caps-italic.woff2",
+          "bytes": 206884
+        },
+        "standard": {
+          "file": "record-standard.woff2",
+          "bytes": 178128
+        },
+        "caps": {
+          "file": "record-caps.woff2",
+          "bytes": 180940
+        }
+      }
+    },
+    {
+      "key": "co-op",
+      "name": "Co-Op",
+      "category": "Sans-serif",
+      "lane": "Humanist sans",
+      "source": "Recursive",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 34,
+        "500": 42,
+        "600": 49,
+        "700": 57,
+        "800": 64,
+        "900": 72
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "co-op-standard-italic.woff2",
+          "bytes": 74464
+        },
+        "caps-italic": {
+          "file": "co-op-caps-italic.woff2",
+          "bytes": 74324
+        },
+        "standard": {
+          "file": "co-op-standard.woff2",
+          "bytes": 75224
+        },
+        "caps": {
+          "file": "co-op-caps.woff2",
+          "bytes": 75116
+        }
+      }
+    },
+    {
+      "key": "scrunchie",
+      "name": "Scrunchie",
+      "category": "Display",
+      "lane": "Brush & marker",
+      "source": "Ranchers",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": 0.015,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "scrunchie-standard.woff2",
+          "bytes": 47008
+        },
+        "caps": {
+          "file": "scrunchie-caps.woff2",
+          "bytes": 46880
+        }
+      }
+    },
+    {
+      "key": "shoulder-pads",
+      "name": "Shoulder Pads",
+      "category": "Display",
+      "lane": "Display sans",
+      "source": "Big Shoulders",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 18,
+        "200": 22,
+        "300": 26,
+        "400": 33,
+        "500": 41,
+        "600": 48,
+        "700": 55,
+        "800": 63,
+        "900": 70
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "shoulder-pads-standard.woff2",
+          "bytes": 34304
+        },
+        "caps": {
+          "file": "shoulder-pads-caps.woff2",
+          "bytes": 34092
+        }
+      }
+    },
+    {
+      "key": "skyline",
+      "name": "Skyline",
+      "category": "Sans-serif",
+      "lane": "Neo-grotesque",
+      "source": "Zalando Sans Expanded",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 16,
+        "200": 19,
+        "300": 22,
+        "400": 28,
+        "500": 35,
+        "600": 41,
+        "700": 47,
+        "800": 54,
+        "900": 60
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "skyline-standard-italic.woff2",
+          "bytes": 29024
+        },
+        "caps-italic": {
+          "file": "skyline-caps-italic.woff2",
+          "bytes": 28860
+        },
+        "standard": {
+          "file": "skyline-standard.woff2",
+          "bytes": 28404
+        },
+        "caps": {
+          "file": "skyline-caps.woff2",
+          "bytes": 28152
+        }
+      }
+    },
+    {
+      "key": "low-carb",
+      "name": "Low Carb",
+      "category": "Sans-serif",
+      "lane": "Neo-grotesque",
+      "source": "Roboto Condensed",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.02,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "low-carb-standard-italic.woff2",
+          "bytes": 71576
+        },
+        "caps-italic": {
+          "file": "low-carb-caps-italic.woff2",
+          "bytes": 71616
+        },
+        "standard": {
+          "file": "low-carb-standard.woff2",
+          "bytes": 64892
+        },
+        "caps": {
+          "file": "low-carb-caps.woff2",
+          "bytes": 64844
+        }
+      }
+    },
+    {
+      "key": "tofu",
+      "name": "Tofu",
+      "category": "Sans-serif",
+      "lane": "Humanist sans",
+      "source": "Commissioner",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "tofu-standard-italic.woff2",
+          "bytes": 56372
+        },
+        "caps-italic": {
+          "file": "tofu-caps-italic.woff2",
+          "bytes": 55820
+        },
+        "standard": {
+          "file": "tofu-standard.woff2",
+          "bytes": 52680
+        },
+        "caps": {
+          "file": "tofu-caps.woff2",
+          "bytes": 52088
+        }
+      }
+    },
+    {
+      "key": "surge",
+      "name": "Surge",
+      "category": "Display",
+      "lane": "Display sans",
+      "source": "Phudu",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": 0,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": true,
+      "cuts": {
+        "caps": {
+          "file": "surge-caps.woff2",
+          "bytes": 21352
+        }
+      }
+    },
+    {
+      "key": "turkey-burger",
+      "name": "Turkey Burger",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "Hubot Sans",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 17,
+        "200": 21,
+        "300": 24,
+        "400": 31,
+        "500": 38,
+        "600": 45,
+        "700": 52,
+        "800": 59,
+        "900": 66
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "turkey-burger-standard-italic.woff2",
+          "bytes": 41396
+        },
+        "caps-italic": {
+          "file": "turkey-burger-caps-italic.woff2",
+          "bytes": 41144
+        },
+        "standard": {
+          "file": "turkey-burger-standard.woff2",
+          "bytes": 39864
+        },
+        "caps": {
+          "file": "turkey-burger-caps.woff2",
+          "bytes": 39744
+        }
+      }
+    },
+    {
+      "key": "sushi",
+      "name": "Sushi",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "Barlow Semi Condensed",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.005,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "sushi-standard-italic.woff2",
+          "bytes": 42912
+        },
+        "caps-italic": {
+          "file": "sushi-caps-italic.woff2",
+          "bytes": 42820
+        },
+        "standard": {
+          "file": "sushi-standard.woff2",
+          "bytes": 40716
+        },
+        "caps": {
+          "file": "sushi-caps.woff2",
+          "bytes": 40476
+        }
+      }
+    },
+    {
+      "key": "salad",
+      "name": "Salad",
+      "category": "Sans-serif",
+      "lane": "Geometric",
+      "source": "Red Hat Display",
+      "license": "ofl",
+      "weight": 900,
+      "letterSpacing": -0.01,
+      "sizes": {
+        "100": 19,
+        "200": 23,
+        "300": 27,
+        "400": 35,
+        "500": 43,
+        "600": 51,
+        "700": 58,
+        "800": 66,
+        "900": 74
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard-italic": {
+          "file": "salad-standard-italic.woff2",
+          "bytes": 20028
+        },
+        "caps-italic": {
+          "file": "salad-caps-italic.woff2",
+          "bytes": 20032
+        },
+        "standard": {
+          "file": "salad-standard.woff2",
+          "bytes": 19416
+        },
+        "caps": {
+          "file": "salad-caps.woff2",
+          "bytes": 19200
+        }
+      }
+    },
+    {
+      "key": "windbreaker",
+      "name": "Windbreaker",
+      "category": "Sans-serif",
+      "lane": "Grotesque",
+      "source": "BBH Bogle",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": 0.03,
+      "sizes": {
+        "100": 20,
+        "200": 24,
+        "300": 28,
+        "400": 36,
+        "500": 44,
+        "600": 52,
+        "700": 60,
+        "800": 68,
+        "900": 76
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "windbreaker-standard.woff2",
+          "bytes": 7184
+        }
+      }
+    },
+    {
+      "key": "woolie",
+      "name": "Woolie",
+      "category": "Display",
+      "lane": "Wood type & western",
+      "source": "Chango",
+      "license": "ofl",
+      "weight": 400,
+      "letterSpacing": -0.05,
+      "sizes": {
+        "100": 17,
+        "200": 21,
+        "300": 24,
+        "400": 31,
+        "500": 38,
+        "600": 45,
+        "700": 52,
+        "800": 59,
+        "900": 66
+      },
+      "capsOnly": false,
+      "cuts": {
+        "standard": {
+          "file": "woolie-standard.woff2",
+          "bytes": 15868
+        }
+      }
     }
-   }
-  },
-  {
-   "key": "banner",
-   "name": "Banner",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "Stack Sans Headline",
-   "license": "ofl",
-   "weight": 700,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "banner-standard.woff2",
-     "bytes": 30396
-    },
-    "caps": {
-     "file": "banner-caps.woff2",
-     "bytes": 30220
-    }
-   }
-  },
-  {
-   "key": "beacon",
-   "name": "Beacon",
-   "category": "Sans-serif",
-   "lane": "Geometric",
-   "source": "Afacad Flux",
-   "license": "ofl",
-   "weight": 1000,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "beacon-standard-italic.woff2",
-     "bytes": 31932
-    },
-    "caps-italic": {
-     "file": "beacon-caps-italic.woff2",
-     "bytes": 31748
-    },
-    "standard": {
-     "file": "beacon-standard.woff2",
-     "bytes": 30772
-    },
-    "caps": {
-     "file": "beacon-caps.woff2",
-     "bytes": 30512
-    }
-   }
-  },
-  {
-   "key": "bollard",
-   "name": "Bollard",
-   "category": "Sans-serif",
-   "lane": "Neo-grotesque",
-   "source": "Golos Text",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.005,
-   "sizes": {
-    "100": 18,
-    "200": 21,
-    "300": 25,
-    "400": 32,
-    "500": 39,
-    "600": 47,
-    "700": 54,
-    "800": 61,
-    "900": 68
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "bollard-standard.woff2",
-     "bytes": 26260
-    },
-    "caps": {
-     "file": "bollard-caps.woff2",
-     "bytes": 26164
-    }
-   }
-  },
-  {
-   "key": "bulwark",
-   "name": "Bulwark",
-   "category": "Sans-serif",
-   "lane": "Unclassified sans",
-   "source": "Science Gothic",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.035,
-   "sizes": {
-    "100": 17,
-    "200": 20,
-    "300": 24,
-    "400": 30,
-    "500": 37,
-    "600": 44,
-    "700": 51,
-    "800": 57,
-    "900": 64
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "bulwark-standard-italic.woff2",
-     "bytes": 55676
-    },
-    "caps-italic": {
-     "file": "bulwark-caps-italic.woff2",
-     "bytes": 55272
-    },
-    "standard": {
-     "file": "bulwark-standard.woff2",
-     "bytes": 52512
-    },
-    "caps": {
-     "file": "bulwark-caps.woff2",
-     "bytes": 52336
-    }
-   }
-  },
-  {
-   "key": "cassette",
-   "name": "Cassette",
-   "category": "Sans-serif",
-   "lane": "Geometric",
-   "source": "SUSE",
-   "license": "ofl",
-   "weight": 800,
-   "letterSpacing": -0.025,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "cassette-standard-italic.woff2",
-     "bytes": 38032
-    },
-    "caps-italic": {
-     "file": "cassette-caps-italic.woff2",
-     "bytes": 37744
-    },
-    "standard": {
-     "file": "cassette-standard.woff2",
-     "bytes": 36380
-    },
-    "caps": {
-     "file": "cassette-caps.woff2",
-     "bytes": 35940
-    }
-   }
-  },
-  {
-   "key": "chassis",
-   "name": "Chassis",
-   "category": "Sans-serif",
-   "lane": "Neo-grotesque",
-   "source": "Roboto Flex",
-   "license": "ofl",
-   "weight": 1000,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "chassis-standard-italic.woff2",
-     "bytes": 34044
-    },
-    "caps-italic": {
-     "file": "chassis-caps-italic.woff2",
-     "bytes": 34144
-    },
-    "standard": {
-     "file": "chassis-standard.woff2",
-     "bytes": 34164
-    },
-    "caps": {
-     "file": "chassis-caps.woff2",
-     "bytes": 34012
-    }
-   }
-  },
-  {
-   "key": "chisel",
-   "name": "Chisel",
-   "category": "Sans-serif",
-   "lane": "Unclassified sans",
-   "source": "Finlandica",
-   "license": "ofl",
-   "weight": 700,
-   "letterSpacing": -0.025,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "chisel-standard-italic.woff2",
-     "bytes": 28848
-    },
-    "caps-italic": {
-     "file": "chisel-caps-italic.woff2",
-     "bytes": 28644
-    },
-    "standard": {
-     "file": "chisel-standard.woff2",
-     "bytes": 26796
-    },
-    "caps": {
-     "file": "chisel-caps.woff2",
-     "bytes": 26480
-    }
-   }
-  },
-  {
-   "key": "chronicle",
-   "name": "Chronicle",
-   "category": "Serif",
-   "lane": "Modern / Didone",
-   "source": "Playfair Display",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "chronicle-standard-italic.woff2",
-     "bytes": 59656
-    },
-    "standard": {
-     "file": "chronicle-standard.woff2",
-     "bytes": 63864
-    }
-   }
-  },
-  {
-   "key": "circle",
-   "name": "Circle",
-   "category": "Display",
-   "lane": "Display sans",
-   "source": "Boldonse",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 13,
-    "200": 16,
-    "300": 18,
-    "400": 24,
-    "500": 29,
-    "600": 34,
-    "700": 39,
-    "800": 45,
-    "900": 50
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "circle-standard.woff2",
-     "bytes": 31460
-    }
-   }
-  },
-  {
-   "key": "cornerstone",
-   "name": "Cornerstone",
-   "category": "Serif",
-   "lane": "Transitional serif",
-   "source": "Coustard",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.015,
-   "sizes": {
-    "100": 17,
-    "200": 20,
-    "300": 24,
-    "400": 30,
-    "500": 37,
-    "600": 44,
-    "700": 51,
-    "800": 57,
-    "900": 64
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "cornerstone-standard.woff2",
-     "bytes": 34436
-    },
-    "caps": {
-     "file": "cornerstone-caps.woff2",
-     "bytes": 34356
-    }
-   }
-  },
-  {
-   "key": "esteemed",
-   "name": "Esteemed",
-   "category": "Display",
-   "lane": "Display serif & slab",
-   "source": "Calistoga",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.02,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "esteemed-standard.woff2",
-     "bytes": 94408
-    }
-   }
-  },
-  {
-   "key": "founders",
-   "name": "Founders",
-   "category": "Serif",
-   "lane": "Old style serif",
-   "source": "Young Serif",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 17,
-    "200": 21,
-    "300": 24,
-    "400": 31,
-    "500": 38,
-    "600": 45,
-    "700": 52,
-    "800": 59,
-    "900": 66
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "founders-standard.woff2",
-     "bytes": 40084
-    },
-    "caps": {
-     "file": "founders-caps.woff2",
-     "bytes": 39872
-    }
-   }
-  },
-  {
-   "key": "foundry",
-   "name": "Foundry",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "Mona Sans",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 18,
-    "200": 22,
-    "300": 26,
-    "400": 33,
-    "500": 41,
-    "600": 48,
-    "700": 55,
-    "800": 63,
-    "900": 70
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "foundry-standard-italic.woff2",
-     "bytes": 41588
-    },
-    "caps-italic": {
-     "file": "foundry-caps-italic.woff2",
-     "bytes": 41444
-    },
-    "standard": {
-     "file": "foundry-standard.woff2",
-     "bytes": 39696
-    },
-    "caps": {
-     "file": "foundry-caps.woff2",
-     "bytes": 39704
-    }
-   }
-  },
-  {
-   "key": "herald",
-   "name": "Herald",
-   "category": "Serif",
-   "lane": "Old style serif",
-   "source": "Eczar",
-   "license": "ofl",
-   "weight": 800,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 18,
-    "200": 22,
-    "300": 26,
-    "400": 33,
-    "500": 41,
-    "600": 48,
-    "700": 55,
-    "800": 63,
-    "900": 70
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "herald-standard.woff2",
-     "bytes": 79016
-    },
-    "caps": {
-     "file": "herald-caps.woff2",
-     "bytes": 78876
-    }
-   }
-  },
-  {
-   "key": "heritage",
-   "name": "Heritage",
-   "category": "Serif",
-   "lane": "Unclassified serif",
-   "source": "Grenze",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "heritage-standard-italic.woff2",
-     "bytes": 29948
-    },
-    "caps-italic": {
-     "file": "heritage-caps-italic.woff2",
-     "bytes": 29636
-    },
-    "standard": {
-     "file": "heritage-standard.woff2",
-     "bytes": 27492
-    },
-    "caps": {
-     "file": "heritage-caps.woff2",
-     "bytes": 27336
-    }
-   }
-  },
-  {
-   "key": "jerky",
-   "name": "Jerky",
-   "category": "Serif",
-   "lane": "Transitional serif",
-   "source": "Holtwood One SC",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.02,
-   "sizes": {
-    "100": 15,
-    "200": 18,
-    "300": 21,
-    "400": 27,
-    "500": 32,
-    "600": 38,
-    "700": 44,
-    "800": 50,
-    "900": 56
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "jerky-standard.woff2",
-     "bytes": 23412
-    },
-    "caps": {
-     "file": "jerky-caps.woff2",
-     "bytes": 23352
-    }
-   }
-  },
-  {
-   "key": "laurel",
-   "name": "Laurel",
-   "category": "Serif",
-   "lane": "Old style serif",
-   "source": "Cinzel",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.015,
-   "sizes": {
-    "100": 17,
-    "200": 21,
-    "300": 24,
-    "400": 31,
-    "500": 38,
-    "600": 45,
-    "700": 52,
-    "800": 59,
-    "900": 66
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "laurel-standard.woff2",
-     "bytes": 28096
-    },
-    "caps": {
-     "file": "laurel-caps.woff2",
-     "bytes": 28156
-    }
-   }
-  },
-  {
-   "key": "ledger",
-   "name": "Ledger",
-   "category": "Serif",
-   "lane": "Modern / Didone",
-   "source": "Roboto Serif",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "ledger-standard-italic.woff2",
-     "bytes": 79472
-    },
-    "caps-italic": {
-     "file": "ledger-caps-italic.woff2",
-     "bytes": 79088
-    },
-    "standard": {
-     "file": "ledger-standard.woff2",
-     "bytes": 75276
-    },
-    "caps": {
-     "file": "ledger-caps.woff2",
-     "bytes": 75196
-    }
-   }
-  },
-  {
-   "key": "minivan",
-   "name": "Minivan",
-   "category": "Sans-serif",
-   "lane": "Superellipse",
-   "source": "Saira Semi Condensed",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "minivan-standard.woff2",
-     "bytes": 34924
-    },
-    "caps": {
-     "file": "minivan-caps.woff2",
-     "bytes": 34692
-    }
-   }
-  },
-  {
-   "key": "mixtape",
-   "name": "Mixtape",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "TikTok Sans",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.025,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "mixtape-standard-italic.woff2",
-     "bytes": 79200
-    },
-    "caps-italic": {
-     "file": "mixtape-caps-italic.woff2",
-     "bytes": 79112
-    },
-    "standard": {
-     "file": "mixtape-standard.woff2",
-     "bytes": 79212
-    },
-    "caps": {
-     "file": "mixtape-caps.woff2",
-     "bytes": 78812
-    }
-   }
-  },
-  {
-   "key": "mod",
-   "name": "Mod",
-   "category": "Display",
-   "lane": "Wood type & western",
-   "source": "Dela Gothic One",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.015,
-   "sizes": {
-    "100": 16,
-    "200": 19,
-    "300": 22,
-    "400": 28,
-    "500": 35,
-    "600": 41,
-    "700": 47,
-    "800": 54,
-    "900": 60
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "mod-standard.woff2",
-     "bytes": 1186156
-    },
-    "caps": {
-     "file": "mod-caps.woff2",
-     "bytes": 1185704
-    }
-   }
-  },
-  {
-   "key": "panorama",
-   "name": "Panorama",
-   "category": "Sans-serif",
-   "lane": "Humanist sans",
-   "source": "Georama",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.005,
-   "sizes": {
-    "100": 18,
-    "200": 22,
-    "300": 26,
-    "400": 33,
-    "500": 41,
-    "600": 48,
-    "700": 55,
-    "800": 63,
-    "900": 70
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "panorama-standard-italic.woff2",
-     "bytes": 46776
-    },
-    "caps-italic": {
-     "file": "panorama-caps-italic.woff2",
-     "bytes": 46512
-    },
-    "standard": {
-     "file": "panorama-standard.woff2",
-     "bytes": 44636
-    },
-    "caps": {
-     "file": "panorama-caps.woff2",
-     "bytes": 44356
-    }
-   }
-  },
-  {
-   "key": "placard",
-   "name": "Placard",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "Special Gothic",
-   "license": "ofl",
-   "weight": 700,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "placard-standard.woff2",
-     "bytes": 34600
-    },
-    "caps": {
-     "file": "placard-caps.woff2",
-     "bytes": 34276
-    }
-   }
-  },
-  {
-   "key": "pleats",
-   "name": "Pleats",
-   "category": "Serif",
-   "lane": "Old style serif",
-   "source": "Fraunces",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 18,
-    "200": 22,
-    "300": 26,
-    "400": 33,
-    "500": 41,
-    "600": 48,
-    "700": 55,
-    "800": 63,
-    "900": 70
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "pleats-standard-italic.woff2",
-     "bytes": 36624
-    },
-    "caps-italic": {
-     "file": "pleats-caps-italic.woff2",
-     "bytes": 36408
-    },
-    "standard": {
-     "file": "pleats-standard.woff2",
-     "bytes": 30144
-    },
-    "caps": {
-     "file": "pleats-caps.woff2",
-     "bytes": 29964
-    }
-   }
-  },
-  {
-   "key": "pocket-pet",
-   "name": "Pocket Pet",
-   "category": "Display",
-   "lane": "Display sans",
-   "source": "Tilt Warp",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.04,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "pocket-pet-standard.woff2",
-     "bytes": 24320
-    }
-   }
-  },
-  {
-   "key": "precinct",
-   "name": "Precinct",
-   "category": "Sans-serif",
-   "lane": "Neo-grotesque",
-   "source": "Geist",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.015,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 34,
-    "500": 42,
-    "600": 49,
-    "700": 57,
-    "800": 64,
-    "900": 72
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "precinct-standard-italic.woff2",
-     "bytes": 34460
-    },
-    "caps-italic": {
-     "file": "precinct-caps-italic.woff2",
-     "bytes": 34364
-    },
-    "standard": {
-     "file": "precinct-standard.woff2",
-     "bytes": 33160
-    },
-    "caps": {
-     "file": "precinct-caps.woff2",
-     "bytes": 33072
-    }
-   }
-  },
-  {
-   "key": "protein",
-   "name": "Protein",
-   "category": "Display",
-   "lane": "Blobby & rounded",
-   "source": "Shrikhand",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": 0.011,
-   "sizes": {
-    "100": 17,
-    "200": 21,
-    "300": 24,
-    "400": 31,
-    "500": 38,
-    "600": 45,
-    "700": 52,
-    "800": 59,
-    "900": 66
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "protein-standard.woff2",
-     "bytes": 60580
-    }
-   }
-  },
-  {
-   "key": "quarry",
-   "name": "Quarry",
-   "category": "Sans-serif",
-   "lane": "Glyphic",
-   "source": "Farro",
-   "license": "ofl",
-   "weight": 700,
-   "letterSpacing": -0.02,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 34,
-    "500": 42,
-    "600": 49,
-    "700": 57,
-    "800": 64,
-    "900": 72
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "quarry-standard.woff2",
-     "bytes": 26888
-    },
-    "caps": {
-     "file": "quarry-caps.woff2",
-     "bytes": 26804
-    }
-   }
-  },
-  {
-   "key": "record",
-   "name": "Record",
-   "category": "Serif",
-   "lane": "Transitional serif",
-   "source": "Noto Serif",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.002,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "record-standard-italic.woff2",
-     "bytes": 204200
-    },
-    "caps-italic": {
-     "file": "record-caps-italic.woff2",
-     "bytes": 206884
-    },
-    "standard": {
-     "file": "record-standard.woff2",
-     "bytes": 178128
-    },
-    "caps": {
-     "file": "record-caps.woff2",
-     "bytes": 180940
-    }
-   }
-  },
-  {
-   "key": "riff",
-   "name": "Riff",
-   "category": "Sans-serif",
-   "lane": "Humanist sans",
-   "source": "Recursive",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 34,
-    "500": 42,
-    "600": 49,
-    "700": 57,
-    "800": 64,
-    "900": 72
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "riff-standard-italic.woff2",
-     "bytes": 74464
-    },
-    "caps-italic": {
-     "file": "riff-caps-italic.woff2",
-     "bytes": 74324
-    },
-    "standard": {
-     "file": "riff-standard.woff2",
-     "bytes": 75224
-    },
-    "caps": {
-     "file": "riff-caps.woff2",
-     "bytes": 75116
-    }
-   }
-  },
-  {
-   "key": "scrunchie",
-   "name": "Scrunchie",
-   "category": "Display",
-   "lane": "Brush & marker",
-   "source": "Ranchers",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": 0.015,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "scrunchie-standard.woff2",
-     "bytes": 47008
-    },
-    "caps": {
-     "file": "scrunchie-caps.woff2",
-     "bytes": 46880
-    }
-   }
-  },
-  {
-   "key": "shoulder-pad",
-   "name": "Shoulder Pad",
-   "category": "Display",
-   "lane": "Display sans",
-   "source": "Big Shoulders",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 18,
-    "200": 22,
-    "300": 26,
-    "400": 33,
-    "500": 41,
-    "600": 48,
-    "700": 55,
-    "800": 63,
-    "900": 70
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "shoulder-pad-standard.woff2",
-     "bytes": 34304
-    },
-    "caps": {
-     "file": "shoulder-pad-caps.woff2",
-     "bytes": 34092
-    }
-   }
-  },
-  {
-   "key": "skyline",
-   "name": "Skyline",
-   "category": "Sans-serif",
-   "lane": "Neo-grotesque",
-   "source": "Zalando Sans Expanded",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 16,
-    "200": 19,
-    "300": 22,
-    "400": 28,
-    "500": 35,
-    "600": 41,
-    "700": 47,
-    "800": 54,
-    "900": 60
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "skyline-standard-italic.woff2",
-     "bytes": 29024
-    },
-    "caps-italic": {
-     "file": "skyline-caps-italic.woff2",
-     "bytes": 28860
-    },
-    "standard": {
-     "file": "skyline-standard.woff2",
-     "bytes": 28404
-    },
-    "caps": {
-     "file": "skyline-caps.woff2",
-     "bytes": 28152
-    }
-   }
-  },
-  {
-   "key": "slim",
-   "name": "Slim",
-   "category": "Sans-serif",
-   "lane": "Neo-grotesque",
-   "source": "Roboto Condensed",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.02,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "slim-standard-italic.woff2",
-     "bytes": 71576
-    },
-    "caps-italic": {
-     "file": "slim-caps-italic.woff2",
-     "bytes": 71616
-    },
-    "standard": {
-     "file": "slim-standard.woff2",
-     "bytes": 64892
-    },
-    "caps": {
-     "file": "slim-caps.woff2",
-     "bytes": 64844
-    }
-   }
-  },
-  {
-   "key": "steward",
-   "name": "Steward",
-   "category": "Sans-serif",
-   "lane": "Humanist sans",
-   "source": "Commissioner",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "steward-standard-italic.woff2",
-     "bytes": 56372
-    },
-    "caps-italic": {
-     "file": "steward-caps-italic.woff2",
-     "bytes": 55820
-    },
-    "standard": {
-     "file": "steward-standard.woff2",
-     "bytes": 52680
-    },
-    "caps": {
-     "file": "steward-caps.woff2",
-     "bytes": 52088
-    }
-   }
-  },
-  {
-   "key": "surge",
-   "name": "Surge",
-   "category": "Display",
-   "lane": "Display sans",
-   "source": "Phudu",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": 0.0,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": true,
-   "cuts": {
-    "caps": {
-     "file": "surge-caps.woff2",
-     "bytes": 21352
-    }
-   }
-  },
-  {
-   "key": "torque",
-   "name": "Torque",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "Hubot Sans",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 17,
-    "200": 21,
-    "300": 24,
-    "400": 31,
-    "500": 38,
-    "600": 45,
-    "700": 52,
-    "800": 59,
-    "900": 66
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "torque-standard-italic.woff2",
-     "bytes": 41396
-    },
-    "caps-italic": {
-     "file": "torque-caps-italic.woff2",
-     "bytes": 41144
-    },
-    "standard": {
-     "file": "torque-standard.woff2",
-     "bytes": 39864
-    },
-    "caps": {
-     "file": "torque-caps.woff2",
-     "bytes": 39744
-    }
-   }
-  },
-  {
-   "key": "transit",
-   "name": "Transit",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "Barlow Semi Condensed",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.005,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "transit-standard-italic.woff2",
-     "bytes": 42912
-    },
-    "caps-italic": {
-     "file": "transit-caps-italic.woff2",
-     "bytes": 42820
-    },
-    "standard": {
-     "file": "transit-standard.woff2",
-     "bytes": 40716
-    },
-    "caps": {
-     "file": "transit-caps.woff2",
-     "bytes": 40476
-    }
-   }
-  },
-  {
-   "key": "vector",
-   "name": "Vector",
-   "category": "Sans-serif",
-   "lane": "Geometric",
-   "source": "Red Hat Display",
-   "license": "ofl",
-   "weight": 900,
-   "letterSpacing": -0.01,
-   "sizes": {
-    "100": 19,
-    "200": 23,
-    "300": 27,
-    "400": 35,
-    "500": 43,
-    "600": 51,
-    "700": 58,
-    "800": 66,
-    "900": 74
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard-italic": {
-     "file": "vector-standard-italic.woff2",
-     "bytes": 20028
-    },
-    "caps-italic": {
-     "file": "vector-caps-italic.woff2",
-     "bytes": 20032
-    },
-    "standard": {
-     "file": "vector-standard.woff2",
-     "bytes": 19416
-    },
-    "caps": {
-     "file": "vector-caps.woff2",
-     "bytes": 19200
-    }
-   }
-  },
-  {
-   "key": "windbreaker",
-   "name": "Windbreaker",
-   "category": "Sans-serif",
-   "lane": "Grotesque",
-   "source": "BBH Bogle",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": 0.03,
-   "sizes": {
-    "100": 20,
-    "200": 24,
-    "300": 28,
-    "400": 36,
-    "500": 44,
-    "600": 52,
-    "700": 60,
-    "800": 68,
-    "900": 76
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "windbreaker-standard.woff2",
-     "bytes": 7184
-    }
-   }
-  },
-  {
-   "key": "woolie",
-   "name": "Woolie",
-   "category": "Display",
-   "lane": "Wood type & western",
-   "source": "Chango",
-   "license": "ofl",
-   "weight": 400,
-   "letterSpacing": -0.05,
-   "sizes": {
-    "100": 17,
-    "200": 21,
-    "300": 24,
-    "400": 31,
-    "500": 38,
-    "600": 45,
-    "700": 52,
-    "800": 59,
-    "900": 66
-   },
-   "capsOnly": false,
-   "cuts": {
-    "standard": {
-     "file": "woolie-standard.woff2",
-     "bytes": 15868
-    }
-   }
+  ],
+  "aliases": {
+    "almanac": "wicker",
+    "annals": "turtleneck",
+    "anvil": "magazine",
+    "banner": "mom-jeans",
+    "beacon": "fro-yo",
+    "bollard": "aerobics",
+    "bulwark": "asteroids",
+    "chassis": "khakis",
+    "chisel": "roller-blades",
+    "cornerstone": "rugby",
+    "esteemed": "crt",
+    "founders": "wizard",
+    "foundry": "sofa-cover",
+    "herald": "renaissance",
+    "jerky": "turkey-jerky",
+    "laurel": "laura",
+    "placard": "smoothie",
+    "pocket-pet": "gigapet",
+    "precinct": "grocery",
+    "protein": "protein-powder",
+    "quarry": "produce",
+    "riff": "co-op",
+    "shoulder-pad": "shoulder-pads",
+    "slim": "low-carb",
+    "steward": "tofu",
+    "torque": "turkey-burger",
+    "transit": "sushi",
+    "vector": "salad"
   }
- ]
 }

@@ -7,7 +7,7 @@ will do.
 Early. Names will change; pin a commit.
 
 ```html
-<html data-mode="system" data-display="banner" data-radius="soft" data-icon-family="rounded">
+<html data-mode="system" data-display="mom-jeans" data-radius="soft" data-icon-family="rounded">
 <link rel="stylesheet" href="dist/diet.css">
 ```
 
