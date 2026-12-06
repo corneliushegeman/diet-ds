@@ -211,7 +211,8 @@ public enum DietFonts {
   /// The height a line of this font takes in SwiftUI (ascent + descent + leading).
   public static func naturalLineHeight(file: String, size: CGFloat, axes: [String: Double] = [:]) -> CGFloat {
     guard let f = ctFont(file: file, size: size, axes: axes) else { return (size * 1.2).rounded() }
-    return CTFontGetAscent(f) + CTFontGetDescent(f) + CTFontGetLeading(f)
+    // SwiftUI rounds ascent, descent and leading to whole points each (measured), then adds them.
+    return CTFontGetAscent(f).rounded() + CTFontGetDescent(f).rounded() + CTFontGetLeading(f).rounded()
   }
 }
 
