@@ -1,6 +1,6 @@
 // The Diet DS checks, without file access: usable in Node, a browser or a Worker.
 // lintHTML(html, cssText) -> { errors: [{ line, id, msg }], warnings: [...] }. Rule ids match RULES.md.
-const allowCaps = new Set(['OK', 'TV', 'UI', 'UX', 'USB', 'URL', 'API', 'FAQ', 'PDF', 'CSV', 'SVG', 'PNG', 'HTML', 'CSS', 'MIDI', 'GPS', 'NYC', 'USA', 'UK', 'EU', 'AM', 'PM', 'ID', 'PIN', 'SMS', 'TONEX', 'STOMP', 'NASA', 'DJ', 'EQ', 'AI']);
+const allowCaps = new Set(['PETG', 'PLA', 'ABS', 'TPU', 'CNC', 'LED', 'CRT', 'OK', 'TV', 'UI', 'UX', 'USB', 'URL', 'API', 'FAQ', 'PDF', 'CSV', 'SVG', 'PNG', 'HTML', 'CSS', 'MIDI', 'GPS', 'NYC', 'USA', 'UK', 'EU', 'AM', 'PM', 'ID', 'PIN', 'SMS', 'TONEX', 'STOMP', 'NASA', 'DJ', 'EQ', 'AI']);
 
 const forbiddenStyle = [
   [/#[0-9a-f]{3,8}\b/i, 'V1', 'colour literal'],
@@ -19,7 +19,7 @@ const forbiddenStyle = [
 ];
 
 const copy = [
-  [/\p{Extended_Pictographic}/u, 'U6', 'emoji'],
+  [/(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}/u, 'U6', 'emoji'], // © ® ™ are not emoji
   [/lorem ipsum|john doe|jane doe|jane smith|john smith/i, 'U15', 'placeholder name or lorem ipsum'],
   [/\bwelcome to\b|\btip:|\bunlock\b|\bsupercharge\b|\belevate\b|\bget started\b/i, 'U14', 'explaining or marketing copy'],
   [/\b(below|above you'll|here you can|this (section|page|screen) (shows|lets|is)|try (it|them)|learn more)\b/i, 'W12', 'text about the page'],

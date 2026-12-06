@@ -255,7 +255,7 @@ await import('./build-native.mjs');
 .sectionhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); padding: var(--space-24) 0 var(--space-8); }
 /* Feedback */
 .banner { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-card); background: var(--info-wash); }
-.banner.positive { background: var(--positive-wash); } .banner.warning { background: var(--warning-wash); } .banner.negative { background: var(--negative-wash); }
+.banner.info { background: var(--info-wash); } .banner.positive { background: var(--positive-wash); } .banner.warning { background: var(--warning-wash); } .banner.negative { background: var(--negative-wash); }
 .toast { display: inline-flex; align-items: center; gap: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: var(--radius-control); background: var(--inverse); color: var(--on-inverse); box-shadow: var(--menu-shadow); }
 .empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-24); text-align: center; }
 .progress { display: block; height: 6px; border-radius: 999px; background: var(--wash-strong); overflow: hidden; }
