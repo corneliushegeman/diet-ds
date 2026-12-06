@@ -161,6 +161,9 @@
   --icon-40: 40px;
   --touch: 44px;
   --raised-shadow: 0 8px 64px rgba(0,0,0,0.16), 0 4px 32px rgba(0,0,0,0.12);
+  --menu-shadow: 0 2px 8px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.12);
+  --focus-width: 2px;
+  --focus-offset: 2px;
   --opacity-disabled: 0.4;
   --opacity-pressed: 0.8;
   --press-s: 0.965;
@@ -1106,6 +1109,11 @@ input, select, textarea, button { accent-color: var(--accent); }
 .field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); width: 100%; outline: none; appearance: none; }
 select.field { appearance: none; -webkit-appearance: none; padding-right: var(--space-40); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M12 15.4 6.6 10 8 8.6l4 4 4-4 1.4 1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-12) center; background-size: 20px; cursor: pointer; }
 .field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }
+:where(.button, .segmented > *, .row, .tile, .switch, .tag, a):focus-visible { outline: var(--focus-width) solid var(--text); outline-offset: var(--focus-offset); }
+.field:focus-visible { box-shadow: inset 0 0 0 var(--focus-width) var(--text); }
+.field[aria-invalid="true"], .field.error { box-shadow: inset 0 0 0 1px var(--negative); }
+.selected-fill, [aria-selected="true"]:where(.row, .tag) { background: var(--wash-strong); }
+.tabular { font-variant-numeric: tabular-nums; }
 .segmented { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); gap: var(--space-2); }
 .segmented > * { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text-muted); border-radius: var(--radius-control); font: 600 14px/1 var(--ui-font); letter-spacing: var(--track-ui-14); cursor: pointer; padding: 0 var(--space-12); }
 .segmented > [aria-pressed="true"], .segmented > [aria-selected="true"] { background: var(--raised); color: var(--text); }

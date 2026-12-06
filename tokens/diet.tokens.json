@@ -493,11 +493,16 @@
         },
         "wordSpacing": 0.04
       }
+    },
+    "numbers": {
+      "$comment": "tabular: digits of equal width, for prices, times and tables (class .tabular).",
+      "tabular": "tnum"
     }
   },
   "elevation": {
-    "$comment": "bg → surface → raised. Only raised casts a shadow.",
-    "raised-shadow": "0 8px 64px rgba(0,0,0,0.16), 0 4px 32px rgba(0,0,0,0.12)"
+    "$comment": "bg → surface → raised. Sheets cast the raised shadow; menus and popovers the smaller menu shadow.",
+    "raised-shadow": "0 8px 64px rgba(0,0,0,0.16), 0 4px 32px rgba(0,0,0,0.12)",
+    "menu-shadow": "0 2px 8px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.12)"
   },
   "motion": {
     "press": {
@@ -635,5 +640,15 @@
     "lime": {
       "palette": "lime"
     }
+  },
+  "state": {
+    "$comment": "How things look when focused, wrong or chosen. Disabled is opacity (opacity.disabled).",
+    "focus": {
+      "width": 2,
+      "offset": 2,
+      "color": "text"
+    },
+    "error": "negative",
+    "selected": "wash-strong"
   }
 }

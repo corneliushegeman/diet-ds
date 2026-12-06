@@ -246,11 +246,11 @@ fun DietContent(color: Color, content: @Composable () -> Unit) = CompositionLoca
 // ---------- Text and icons ----------
 
 @Composable
-fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE) {
+fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified, para: Boolean = false, maxLines: Int = Int.MAX_VALUE, tabular: Boolean = false) {
     val theme = LocalDietTheme.current
     val c = if (color.isSpecified) color else LocalDietContentColor.current
     val shown = if (style.kind == 2 && theme.displayCaps) text.uppercase() else text
-    val ts = theme.textStyle(style, para)
+    val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }
     // Compose will not make a line shorter than the font's own height; CSS does (UI text is line-height 1).
     // Measure the natural line once and trim the box to the Diet DS line height, keeping the text centred.
     val measurer = rememberTextMeasurer()
@@ -306,3 +306,7 @@ fun Modifier.dietShadow(shape: Shape): Modifier =
 @Composable
 fun DietWrap(spacing: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) =
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(spacing), verticalArrangement = Arrangement.spacedBy(spacing)) { content() }
+
+/** The menu shadow (menus and popovers). */
+fun Modifier.dietMenuShadow(shape: Shape): Modifier =
+    shadow(elevation = 8.dp, shape = shape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.12f))

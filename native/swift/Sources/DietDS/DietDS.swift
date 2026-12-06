@@ -344,3 +344,10 @@ public struct DietWrap: Layout {
     return rows
   }
 }
+
+public extension View {
+  /// The menu shadow (menus and popovers).
+  func dietMenuShadow() -> some View {
+    DietTokens.menuShadow.reduce(AnyView(self)) { v, s in AnyView(v.shadow(color: s.color.color, radius: s.blur / 2, x: s.x, y: s.y)) }
+  }
+}

@@ -21,10 +21,11 @@ function rgba(c) {
 const camel = k => k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 const num = v => (Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(5)));
 const ROLES = Object.keys(t.color.light);
-const shadow = t.elevation['raised-shadow'].split(/,(?![^(]*\))/).map(s => {
+const parseShadow = s0 => s0.split(/,(?![^(]*\))/).map(s => {
   const m = s.trim().match(/^(-?\d+)(?:px)? (-?\d+)(?:px)? (\d+)(?:px)? (rgba\([^)]+\))$/);
   return { x: +m[1], y: +m[2], blur: +m[3], color: rgba(m[4]) };
 });
+const shadow = parseShadow(t.elevation['raised-shadow']), menuShadow = parseShadow(t.elevation['menu-shadow']);
 const faces = strip(t.type.uiFaces);
 const palettes = strip(t.palettes);
 const themes = strip(t.themes);
@@ -49,6 +50,7 @@ public enum DietTokens {
   public static let opacityDisabled: Double = ${t.opacity.disabled}
   public static let press: [String: CGFloat] = [${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}": ${v}`).join(', ')}]
   public static let raisedShadow: [DietShadow] = [${shadow.map(s => `DietShadow(x: ${s.x}, y: ${s.y}, blur: ${s.blur}, color: ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')}]
+  public static let menuShadow: [DietShadow] = [${menuShadow.map(s => `DietShadow(x: ${s.x}, y: ${s.y}, blur: ${s.blur}, color: ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')}]
 
   public static let light: [String: DietRGBA] = ${roles('light')}
   public static let dark: [String: DietRGBA] = ${roles('dark')}
@@ -106,6 +108,7 @@ object DietTokens {
     const val OPACITY_DISABLED = ${t.opacity.disabled}f
     val press = mapOf(${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}" to ${v}f`).join(', ')})
     val raisedShadow = listOf(${shadow.map(s => `DietShadow(${s.x}f, ${s.y}f, ${s.blur}f, ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')})
+    val menuShadow = listOf(${menuShadow.map(s => `DietShadow(${s.x}f, ${s.y}f, ${s.blur}f, ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')})
 
     val light = ${roles('light')}
     val dark = ${roles('dark')}

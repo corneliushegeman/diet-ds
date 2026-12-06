@@ -32,6 +32,8 @@ for (const [k, v] of Object.entries(t.size.control)) s.push(`  --control-${k}: $
 for (const v of t.size.icon) s.push(`  --icon-${v}: ${v}px;`);
 s.push(`  --touch: ${t.size.touch}px;`);
 s.push(`  --raised-shadow: ${t.elevation['raised-shadow']};`);
+s.push(`  --menu-shadow: ${t.elevation['menu-shadow']};`);
+s.push(`  --focus-width: ${t.state.focus.width}px;`, `  --focus-offset: ${t.state.focus.offset}px;`);
 s.push(`  --opacity-disabled: ${t.opacity.disabled};`, `  --opacity-pressed: ${t.opacity.pressed};`);
 for (const [k, v] of Object.entries(t.motion.press)) if (!k.startsWith('$') && typeof v === 'number') s.push(`  --press-${k}: ${v};`);
 const faceVars = f => [...Object.entries(f.ui).map(([s, v]) => `--track-ui-${s}: ${v}em;`), ...Object.entries(f.title).map(([s, v]) => `--track-title-${s}: ${v}em;`), `--word-space: ${f.wordSpacing}em;`].join(' ');
@@ -156,6 +158,12 @@ w(`.card.divided > * + * { border-top: 1px solid var(--line); }`);
 w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); width: 100%; outline: none; appearance: none; }`);
 w(`select.field { appearance: none; -webkit-appearance: none; padding-right: var(--space-40); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M12 15.4 6.6 10 8 8.6l4 4 4-4 1.4 1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-12) center; background-size: 20px; cursor: pointer; }`);
 w(`.field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }`);
+// States: focus (keyboard), error, selected. One look everywhere.
+w(`:where(.button, .segmented > *, .row, .tile, .switch, .tag, a):focus-visible { outline: var(--focus-width) solid var(--${t.state.focus.color}); outline-offset: var(--focus-offset); }`);
+w(`.field:focus-visible { box-shadow: inset 0 0 0 var(--focus-width) var(--${t.state.focus.color}); }`);
+w(`.field[aria-invalid="true"], .field.error { box-shadow: inset 0 0 0 1px var(--${t.state.error}); }`);
+w(`.selected-fill, [aria-selected="true"]:where(.row, .tag) { background: var(--${t.state.selected}); }`);
+w(`.tabular { font-variant-numeric: tabular-nums; }`);
 w(`.segmented { display: flex; background: var(--wash); border-radius: var(--radius-control); padding: var(--space-2); gap: var(--space-2); }`);
 w(`.segmented > * { flex: 1; height: var(--control-s); border: 0; background: transparent; color: var(--text-muted); border-radius: var(--radius-control); font: ${t.type.ui.weights.bold} 14px/1 var(--ui-font); letter-spacing: var(--track-ui-14); cursor: pointer; padding: 0 var(--space-12); }`);
 w(`.segmented > [aria-pressed="true"], .segmented > [aria-selected="true"] { background: var(--raised); color: var(--text); }`);
