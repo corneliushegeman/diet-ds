@@ -102,12 +102,12 @@ a { color: var(--text); }
       </div>
 
       <div class="pv" id="pv">
-        <div class="v gap-8"><div class="display600">Season tickets</div><div class="ui16 c-text-muted">2025–26 season</div></div>
+        <div class="v gap-8"><div class="display600">Fresh produce</div><div class="ui16 c-text-muted">2025–26 season</div></div>
         <div class="grid2">
           <div class="card divided">
             <div class="p-20"><div class="title20">Saturday games</div></div>
             <div class="row"><span class="icon icon24">event</span><div class="text"><span class="ui16b">Nov 14</span><span class="ui14 c-text-muted">Doors 7 pm</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
-            <div class="row"><span class="icon icon24">location_on</span><div class="text"><span class="ui16b">Riverside Arena</span><span class="ui14 c-text-muted">Section 104</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
+            <div class="row"><span class="icon icon24">location_on</span><div class="text"><span class="ui16b">Saturday market</span><span class="ui14 c-text-muted">Stall 12</span></div><span class="icon icon20 c-text-faint">chevron_right</span></div>
             <div class="row"><span class="icon icon24">notifications</span><div class="text"><span class="ui16b">Reminders</span></div><input type="checkbox" class="switch" checked aria-label="Reminders"></div>
             <div class="h center gap-8 p-20"><button class="button primary" type="button">Buy</button><button class="button secondary" type="button">Details</button></div>
           </div>
@@ -117,7 +117,7 @@ a { color: var(--text); }
             <div class="h center gap-8 wrap"><span class="tag">Playoffs</span><span class="tag">Family</span></div>
             <div class="h center gap-8 wrap"><button class="button primary l" type="button">Large</button><button class="button primary" type="button">Medium</button><button class="button primary s" type="button">Small</button></div>
             <div class="h center gap-8 wrap"><button class="button secondary" type="button"><span class="icon">add</span>Add</button><button class="button tertiary" type="button">Cancel</button></div>
-            <div class="sheet"><div class="title20">2 tickets</div><div class="ui14 c-text-muted">Section 104, row F</div><button class="button primary" type="button">Checkout</button></div>
+            <div class="sheet"><div class="title20">2 loaves</div><div class="ui14 c-text-muted">Stall 12, Pine Street</div><button class="button primary" type="button">Checkout</button></div>
           </div>
         </div>
         <div class="h center gap-20 wrap" id="pv-icons"></div>
@@ -162,7 +162,7 @@ a { color: var(--text); }
       <div class="node"><code>switch</code><input type="checkbox" class="switch" checked aria-label="Example switch"></div>
       <div class="node"><code>tag</code><div class="h gap-8"><span class="tag" style="background:var(--bg)">Web</span></div><span class="ui14 c-text-muted">Real categories only</span></div>
       <div class="node"><code>holder</code><div class="h center gap-12 wrap"><span class="holder holder32 bg-bg"><span class="icon">bolt</span></span><span class="holder holder40 bg-bg"><span class="icon">bolt</span></span><span class="holder holder48 bg-bg"><span class="icon">bolt</span></span><span class="holder holder64 square bg-bg"><span class="icon">bolt</span></span><span class="holder holder80 bg-bg"><span class="icon">bolt</span></span></div><span class="ui14 c-text-muted">Icon is half the holder</span></div>
-      <div class="node"><code>sheet</code><div class="sheet p-16"><span class="ui16b">Remove card?</span><div class="h gap-8"><button class="button primary s" type="button">Remove</button><button class="button tertiary s" type="button">Cancel</button></div></div></div>
+      <div class="node"><code>sheet</code><div class="sheet p-16"><span class="ui16b">Remove this plant?</span><div class="h gap-8"><button class="button primary s" type="button">Remove</button><button class="button tertiary s" type="button">Cancel</button></div></div></div>
     </div>
   </section>
 
@@ -283,11 +283,11 @@ a { color: var(--text); }
   // ---- type
   const ty = T.type, rows = [];
   const lhD = ty.display.lineHeights;
-  for (const k of [900, 700, 500, 300, 100]) rows.push([`display${k}`, `<span class="display${k}">Season tickets</span>`, `typeface's own · ${lhD[k]} px`, 'Screen titles, big numbers']);
+  for (const k of [900, 700, 500, 300, 100]) rows.push([`display${k}`, `<span class="display${k}">Fresh produce</span>`, `typeface's own · ${lhD[k]} px`, 'Screen titles, big numbers']);
   for (const v of [...ty.title.sizes].reverse()) rows.push([`title${v}`, `<span class="title${v}">Saturday games</span>`, `${v} · 700 · ${ty.title.lineHeight}`, 'Section and card headings']);
-  for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}b`, `<span class="ui${v}b">Riverside Arena</span>`, `${v} · 600 · 100 %`, 'Labels, buttons, values']);
-  for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}`, `<span class="ui${v}">Doors open at 7 pm</span>`, `${v} · 400 · 100 %`, 'Details, secondary text']);
-  rows.push(['+ para', `<span class="ui16 para">Gates open 90 minutes before kickoff. Bags must be clear and no larger than 12 by 12 inches.</span>`, 'line height 1.5', 'Any text that can wrap']);
+  for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}b`, `<span class="ui${v}b">Saturday market</span>`, `${v} · 600 · 100 %`, 'Labels, buttons, values']);
+  for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}`, `<span class="ui${v}">Opens at 9 am</span>`, `${v} · 400 · 100 %`, 'Details, secondary text']);
+  rows.push(['+ para', `<span class="ui16 para">Stalls open at 9 and close when the bread runs out. Bring your own bags.</span>`, 'line height 1.5', 'Any text that can wrap']);
   $('t-type').innerHTML = `<tr><th>Class</th><th>Sample</th><th>Size · weight · line</th><th>Use</th></tr>` + rows.map(r => `<tr><td><code>${r[0]}</code></td><td style="max-width:420px">${r[1]}</td><td class="ui14 c-text-muted">${r[2]}</td><td class="ui14 c-text-muted">${r[3]}</td></tr>`).join('');
 
   // ---- colour
