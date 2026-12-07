@@ -251,8 +251,10 @@ public extension DietTheme {
     }
     let w = s.isBold ? DietTokens.uiWeights.bold : DietTokens.uiWeights.regular
     let axes: [String: Double] = ["wght": w, "opsz": Double(size)]
-    return (size, size, (face.ui[s.number] ?? -0.02) * size,
-            DietFonts.font(file: face.file, size: size, axes: axes, fallbackWeight: s.isBold ? .semibold : .regular), DietFonts.naturalLineHeight(file: face.file, size: size, axes: axes))
+    let natural = DietFonts.naturalLineHeight(file: face.file, size: size, axes: axes)
+    // UI text: the typeface's own default line height (CSS "normal", Figma "Auto").
+    return (size, natural, (face.ui[s.number] ?? -0.02) * size,
+            DietFonts.font(file: face.file, size: size, axes: axes, fallbackWeight: s.isBold ? .semibold : .regular), natural)
   }
 }
 
@@ -261,7 +263,7 @@ struct DietTextModifier: ViewModifier {
   @Environment(\.dietTheme) private var theme
   func body(content: Content) -> some View {
     let m = theme.metrics(style)
-    // Line boxes as in CSS: UI text 1, titles 1.2, display its own, paragraphs 1.5.
+    // Line boxes as in CSS: UI text the typeface's default, titles 1.2, display its own, paragraphs 1.5.
     let target = para ? m.size * DietTokens.paragraphLineHeight : m.lineHeight
     content
       .font(m.font)

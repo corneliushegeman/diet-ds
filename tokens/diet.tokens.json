@@ -281,7 +281,8 @@
     "ui": {
       "family": "Inter",
       "letterSpacing": "-0.02em",
-      "lineHeight": 1,
+      "lineHeight": "normal",
+      "$lineHeightComment": "UI text uses the typeface's own default line height (as Figma's Auto), not 1.",
       "paragraphLineHeight": 1.5,
       "weights": {
         "regular": 400,

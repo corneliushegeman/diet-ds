@@ -1064,16 +1064,16 @@ p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul,
 input, select, textarea, button { accent-color: var(--accent); }
 
 /* Text: one class per style. Add .para for text that wraps. */
-.ui12 { font: 400 12px/1 var(--ui-font); letter-spacing: var(--track-ui-12); }
-.ui12b { font: 600 12px/1 var(--ui-font); letter-spacing: var(--track-ui-12); }
-.ui14 { font: 400 14px/1 var(--ui-font); letter-spacing: var(--track-ui-14); }
-.ui14b { font: 600 14px/1 var(--ui-font); letter-spacing: var(--track-ui-14); }
-.ui16 { font: 400 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); }
-.ui16b { font: 600 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); }
-.ui18 { font: 400 18px/1 var(--ui-font); letter-spacing: var(--track-ui-18); }
-.ui18b { font: 600 18px/1 var(--ui-font); letter-spacing: var(--track-ui-18); }
-.ui20 { font: 400 20px/1 var(--ui-font); letter-spacing: var(--track-ui-20); }
-.ui20b { font: 600 20px/1 var(--ui-font); letter-spacing: var(--track-ui-20); }
+.ui12 { font: 400 12px/normal var(--ui-font); letter-spacing: var(--track-ui-12); }
+.ui12b { font: 600 12px/normal var(--ui-font); letter-spacing: var(--track-ui-12); }
+.ui14 { font: 400 14px/normal var(--ui-font); letter-spacing: var(--track-ui-14); }
+.ui14b { font: 600 14px/normal var(--ui-font); letter-spacing: var(--track-ui-14); }
+.ui16 { font: 400 16px/normal var(--ui-font); letter-spacing: var(--track-ui-16); }
+.ui16b { font: 600 16px/normal var(--ui-font); letter-spacing: var(--track-ui-16); }
+.ui18 { font: 400 18px/normal var(--ui-font); letter-spacing: var(--track-ui-18); }
+.ui18b { font: 600 18px/normal var(--ui-font); letter-spacing: var(--track-ui-18); }
+.ui20 { font: 400 20px/normal var(--ui-font); letter-spacing: var(--track-ui-20); }
+.ui20b { font: 600 20px/normal var(--ui-font); letter-spacing: var(--track-ui-20); }
 .title20 { font: 700 20px/1.2 var(--ui-font); letter-spacing: var(--track-title-20); }
 .title24 { font: 700 24px/1.2 var(--ui-font); letter-spacing: var(--track-title-24); }
 .title28 { font: 700 28px/1.2 var(--ui-font); letter-spacing: var(--track-title-28); }

@@ -64,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlin.math.cbrt
 import kotlin.math.max
@@ -174,10 +175,11 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
         val size = s.size.toFloat()
         val weight = if (s.kind == 1) DietTokens.TITLE_WEIGHT else if (s.bold) DietTokens.UI_BOLD else DietTokens.UI_REGULAR
         val tracking = if (s.kind == 1) face.title[s.size] ?: -0.03f else face.ui[s.size] ?: -0.02f
-        val lh = if (para) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else 1f
+        // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto").
+        val lh: Float? = if (para) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else null
         val fallback = if (face.serif) FontFamily.Serif else FontFamily.SansSerif
         return TextStyle(fontFamily = family(face.file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
-            fontSize = size.sp, letterSpacing = tracking.em, lineHeight = (size * lh).sp, lineHeightStyle = trim)
+            fontSize = size.sp, letterSpacing = tracking.em, lineHeight = if (lh != null) (size * lh).sp else TextUnit.Unspecified, lineHeightStyle = trim)
     }
 
     internal fun iconFamily(size: Int, on: Boolean): FontFamily {
