@@ -84,7 +84,7 @@ data class DietRGBA(val r: Float, val g: Float, val b: Float, val a: Float = 1f)
 }
 data class DietShadow(val x: Float, val y: Float, val blur: Float, val color: DietRGBA)
 data class DietPalette(val accentLight: DietRGBA, val accentDark: DietRGBA, val accentTintedLight: DietRGBA?, val tintLight: DietRGBA, val tintDark: DietRGBA)
-data class DietUIFace(val family: String, val file: String, val serif: Boolean, val ui: Map<Int, Float>, val title: Map<Int, Float>, val wordSpacing: Float)
+data class DietUIFace(val family: String, val file: String, val serif: Boolean, val ui: Map<Int, Float>, val title: Map<Int, Float>, val wordSpacing: Float, val normal: Map<Int, Float> = emptyMap())
 data class DietDisplayFace(val name: String, val weight: Int, val tracking: Float, val capsOnly: Boolean, val sizes: Map<Int, Float>, val cuts: Map<String, String>)
 
 // ---------- Settings ----------
@@ -175,11 +175,11 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
         val size = s.size.toFloat()
         val weight = if (s.kind == 1) DietTokens.TITLE_WEIGHT else if (s.bold) DietTokens.UI_BOLD else DietTokens.UI_REGULAR
         val tracking = if (s.kind == 1) face.title[s.size] ?: -0.03f else face.ui[s.size] ?: -0.02f
-        // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto").
-        val lh: Float? = if (para) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else null
+        // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto"), read from the font at build time.
+        val lh: Float = if (para) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (face.normal[s.size] ?: (size * 1.2f)) / size
         val fallback = if (face.serif) FontFamily.Serif else FontFamily.SansSerif
         return TextStyle(fontFamily = family(face.file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
-            fontSize = size.sp, letterSpacing = tracking.em, lineHeight = if (lh != null) (size * lh).sp else TextUnit.Unspecified, lineHeightStyle = trim)
+            fontSize = size.sp, letterSpacing = tracking.em, lineHeight = (size * lh).sp, lineHeightStyle = trim)
     }
 
     internal fun iconFamily(size: Int, on: Boolean): FontFamily {
@@ -270,12 +270,13 @@ fun DietText(text: String, style: DietTextStyle, modifier: Modifier = Modifier, 
     val c = if (color.isSpecified) color else LocalDietContentColor.current
     val shown = if (style.kind == 2 && theme.displayCaps) text.uppercase() else text
     val ts = theme.textStyle(style, para).let { if (tabular) it.copy(fontFeatureSettings = "tnum") else it }.let { if (textAlign != null) it.copy(textAlign = textAlign) else it }.let(styleOverride) // off-system type from Diet Layout
-    // Compose will not make a line shorter than the font's own height; CSS does (UI text is line-height 1).
+    // Compose will not make a line shorter than the font's own height; CSS does (display at its own line height).
     // Measure the natural line once and trim the box to the Diet DS line height, keeping the text centred.
+    // UI text has no set line height: it keeps the font's own, so nothing to trim.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val natural = remember(ts, density) { measurer.measure("Hg", ts).size.height }
-    val target = with(density) { ts.lineHeight.toPx() }
+    val target = if (ts.lineHeight.isSp) with(density) { ts.lineHeight.toPx() } else Float.MAX_VALUE
     val trim = if (natural <= target + 0.5f) Modifier else Modifier.layout { m, c ->
         val p = m.measure(c)
         val lines = max(1, (p.height / natural.toFloat()).roundToInt())

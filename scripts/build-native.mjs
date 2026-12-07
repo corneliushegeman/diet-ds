@@ -27,6 +27,18 @@ const parseShadow = s0 => s0.split(/,(?![^(]*\))/).map(s => {
 });
 const shadow = parseShadow(t.elevation['raised-shadow']), menuShadow = parseShadow(t.elevation['menu-shadow']);
 const faces = strip(t.type.uiFaces);
+// Each UI face's default line height as a multiple of its size: what browsers use for line-height "normal"
+// (hhea ascender − descender + line gap, or the OS/2 typo values when the font asks for them), read from the TTF.
+function normalLineHeight(ttf) {
+  const b = readFileSync(ttf), n = b.readUInt16BE(4), tab = {};
+  for (let i = 0; i < n; i++) { const o = 12 + i * 16; tab[b.toString('latin1', o, o + 4)] = b.readUInt32BE(o + 8); }
+  const upm = b.readUInt16BE(tab.head + 18);
+  const os2 = tab['OS/2'], typo = os2 != null && (b.readUInt16BE(os2 + 62) & 0x80);
+  const [a, d, g] = typo ? [b.readInt16BE(os2 + 68), b.readInt16BE(os2 + 70), b.readInt16BE(os2 + 72)] : [b.readInt16BE(tab.hhea + 4), b.readInt16BE(tab.hhea + 6), b.readInt16BE(tab.hhea + 8)];
+  // Browsers round the ascent, descent and gap to whole pixels separately: do the same for each UI size.
+  return Object.fromEntries([12, 14, 16, 18, 20].map(px => [px, Math.round(a / upm * px) + Math.round(-d / upm * px) + Math.round(g / upm * px)]));
+}
+for (const f of Object.values(faces)) f.normal = normalLineHeight(join(root, 'native/fonts', f.file.replace('.woff2', '.ttf')));
 const palettes = strip(t.palettes);
 const themes = strip(t.themes);
 const presets = t.radius.presets;
@@ -133,7 +145,7 @@ ${Object.entries(palettes).map(([k, p]) => `        "${k}" to DietPalette(${c(p.
     const val PARAGRAPH_LINE_HEIGHT = ${t.type.ui.paragraphLineHeight}f
     const val UI_FONT_DEFAULT = "${t.settings.uiFont.default}"
     val uiFaces = mapOf(
-${Object.entries(faces).map(([k, f]) => `        "${k}" to DietUIFace("${f.family}", "${f.file.split('/').pop().replace('.woff2', '.ttf')}", ${f.kind === 'serif'}, ${map(f.ui)}, ${map(f.title)}, ${f.wordSpacing}f)`).join(',\n')}
+${Object.entries(faces).map(([k, f]) => `        "${k}" to DietUIFace("${f.family}", "${f.file.split('/').pop().replace('.woff2', '.ttf')}", ${f.kind === 'serif'}, ${map(f.ui)}, ${map(f.title)}, ${f.wordSpacing}f, ${map(f.normal)})`).join(',\n')}
     )
 
     const val DISPLAY_DEFAULT = "${t.settings.display.default}"
