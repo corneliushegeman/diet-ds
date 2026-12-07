@@ -175,8 +175,6 @@ w(`[data-mode="dark"] .segmented > [aria-pressed="true"], [data-mode="dark"] .se
 w(`.switch { appearance: none; width: 52px; height: 32px; border-radius: 999px; background: var(--wash-strong); position: relative; cursor: pointer; flex: none; margin: 0; transition: background 120ms; }`);
 w(`.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); transition: transform 160ms cubic-bezier(0.2,0,0,1); }`);
 w(`.switch:checked, .switch[aria-checked="true"] { background: var(--accent); } .switch:checked::after, .switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--on-accent); }`);
-// Small switch for dense tool panels (inspectors, settings sheets): 36 × 20.
-w(`.switch.s { width: 36px; height: 20px; } .switch.s::after { top: 2px; left: 2px; width: 16px; height: 16px; } .switch.s:checked::after, .switch.s[aria-checked="true"]::after { transform: translateX(16px); }`);
 w(`.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--space-8); border-radius: var(--radius-field); background: var(--wash); font: ${t.type.ui.weights.bold} 12px/1 var(--ui-font); letter-spacing: var(--track-ui-12); color: var(--text); }`);
 w(`.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }`);
 w(`.tile { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none; }`);

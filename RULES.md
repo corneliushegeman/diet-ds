@@ -118,7 +118,7 @@ you can edit like any other. In HTML it is one class on the outer element.
 | Things to browse | `grid` (2–4 columns) of `tile`s: a media area (image, or an icon on `wash`) over a text pair |
 | Text entry | `field` |
 | One of a few options | `segmented` |
-| On/off | `switch` (`switch s` in dense tool panels) |
+| On/off | `switch` |
 | A category | `tag` |
 | On top of the page | `sheet` (the only `raised` with a shadow) |
 | An icon that needs a shape | `holder` (sizes 32–80, icon half; `square` for the field radius) |
