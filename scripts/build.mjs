@@ -179,7 +179,7 @@ w(`.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 va
 w(`.sheet { background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }`);
 w(`.tile { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none; }`);
 w(`.tile > .media { aspect-ratio: 4 / 3; background: var(--wash); display: flex; align-items: center; justify-content: center; } .tile > .media > img { width: 100%; height: 100%; object-fit: cover; display: block; }`);
-w(`.tile > .text { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12); }`);
+w(`.tile > .text { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-16); }`);
 w(`.holder { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--wash); color: var(--text); }`);
 w(`.holder.square { border-radius: var(--radius-field); } .holder > .icon { font-size: 20px; }`);
 for (const v of t.size.holder.sizes) w(`.holder${v} { width: ${v}px; height: ${v}px; } .holder${v} > .icon { font-size: ${v / 2}px; }`);
