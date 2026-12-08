@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+PROVISIONAL (issue #6, needs Cornelius):
+- Hero copy is option 1 of 3 (see the comment on the issue). Not chosen yet.
+- Hero settings are the dist/diet.css defaults, not chosen yet: mode system, display typeface
+  mom-jeans, corners soft, icons rounded. Set once, on <html>.
+- Stylesheet is linked at ../dist/diet.css. Hosting is unknown, so the final path is open.
+- The "How it works" link is dead (href="#") until that page exists (#7).
+- Download and Rules link to the GitHub repo; they assume it is public.
+-->
+<html lang="en" data-mode="system" data-display="mom-jeans" data-radius="soft" data-icon-family="rounded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet DS</title>
+<link rel="stylesheet" href="../dist/diet.css">
+<!-- NEW, flagged: dist/diet.css has no link reset, so bare links render blue and underlined. Keywords only, no values. -->
+<style>a { color: inherit; text-decoration: none; }</style>
+</head>
+<body>
+<header class="topbar content-1024">
+  <a class="display200 fill px-8" href="index.html" aria-label="Diet DS home">Diet DS</a>
+  <!-- Dead until the How it works page exists (#7). -->
+  <a class="button tertiary" href="#" aria-disabled="true">How it works</a>
+  <a class="button tertiary" href="https://github.com/corneliushegeman/diet-ds">GitHub</a>
+</header>
+
+<main class="v content-1024 gap-64 px-16 pb-64">
+  <!-- PROVISIONAL: hero option 1 of 3, awaiting Cornelius's choice (issue #6). -->
+  <section class="v gap-24 py-48">
+    <div class="v gap-8">
+      <h1 class="display900">Rules you can check</h1>
+      <p class="ui18 c-text-muted">A design system for agents</p>
+    </div>
+    <div class="h gap-12 wrap">
+      <a class="button primary l" href="https://github.com/corneliushegeman/diet-ds/releases">Download</a>
+      <a class="button secondary l" href="https://github.com/corneliushegeman/diet-ds/blob/main/RULES.md">Rules</a>
+    </div>
+  </section>
+
+  <section class="v gap-8">
+    <h2 class="title24">Settings</h2>
+    <div class="card divided">
+      <div class="row"><div class="text"><span class="ui16b">Mode</span><span class="ui14 c-text-muted">System, light, dark, tinted light, tinted dark</span></div></div>
+      <div class="row"><div class="text"><span class="ui16b">Display typeface</span><span class="ui14 c-text-muted">Any typeface in the catalogue</span></div></div>
+      <div class="row"><div class="text"><span class="ui16b">Corners</span><span class="ui14 c-text-muted">Square, tight, soft, round</span></div></div>
+      <div class="row"><div class="text"><span class="ui16b">Icons</span><span class="ui14 c-text-muted">Rounded, outlined, sharp</span></div></div>
+    </div>
+  </section>
+
+  <section class="v gap-8">
+    <h2 class="title24">Checks</h2>
+    <div class="card divided">
+      <div class="row"><div class="text"><span class="ui16b">Lint</span><span class="ui14 c-text-muted">node scripts/lint.mjs page.html</span></div></div>
+      <div class="row"><div class="text"><span class="ui16b">Contrast</span><span class="ui14 c-text-muted">Every colourway in every mode</span></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="content-1024 p-16">
+  <p class="ui12 c-text-muted">Open licences</p>
+</footer>
+</body>
+</html>
