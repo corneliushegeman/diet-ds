@@ -10,6 +10,15 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.3.0
+
+New:
+- Picker (new pattern): for one choice from many where seeing the options helps. A trigger styled like `select.field` opens a `.menu` listbox; each option shows a sample, a label and a check on the chosen one. Colourway options show a swatch from that colourway's own tokens in the current mode; typeface options show the name in that typeface, loaded only as it scrolls into view. Keyboard: arrows, Page Up/Down, Home/End, Enter, Escape, type-ahead; lists longer than 12 get a search field. Behaviour ships as `dist/picker.mjs` (the first script in Diet DS); classes: `picker`, `picker-trigger`, `picker-menu`, `picker-list`, `picker-option`, `picker-swatch`, `picker-label`, `picker-check`, `picker-search`, `picker-empty`.
+- RULES §7 lists the picker.
+
+Looks different:
+- Nothing existing changes. Specimen: the display face control is now a picker, with a colourway picker beside it.
+
 ## 0.2.0
 
 Looks different:

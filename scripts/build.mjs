@@ -159,7 +159,7 @@ w(`.row > .text { display: flex; flex-direction: column; gap: var(--space-2); fl
 w(`.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }`);
 w(`.card.divided > * + * { border-top: 1px solid var(--line); }`);
 w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); width: 100%; outline: none; appearance: none; }`);
-w(`select.field { appearance: none; -webkit-appearance: none; padding-right: var(--space-40); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M12 15.4 6.6 10 8 8.6l4 4 4-4 1.4 1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-12) center; background-size: 20px; cursor: pointer; }`);
+w(`select.field, .field.picker-trigger { appearance: none; -webkit-appearance: none; padding-right: var(--space-40); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M12 15.4 6.6 10 8 8.6l4 4 4-4 1.4 1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-12) center; background-size: 20px; cursor: pointer; }`);
 w(`.field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }`);
 // States: focus (keyboard), error, selected. One look everywhere.
 w(`:where(.button, .segmented > *, .row, .tile, .switch, .tag, a):focus-visible { outline: var(--focus-width) solid var(--${t.state.focus.color}); outline-offset: var(--focus-offset); }`);
@@ -279,3 +279,32 @@ await import('./build-native.mjs');
 .table > * { display: flex; align-items: center; gap: var(--space-16); padding: var(--space-12) var(--space-16); }
 .table > * + * { box-shadow: inset 0 1px 0 var(--line); }`);
 }
+
+// ---------- Picker (0.3.0): one of many where seeing helps. RULES §7. Behaviour: dist/picker.mjs ----------
+{
+  const add = s => appendFileSync(join(root, 'dist/diet.css'), s + '\n');
+  add(`/* Picker: a trigger like select.field opens a .menu listbox; each option is a sample, a label and a check. */
+.picker { position: relative; display: block; }
+.field.picker-trigger { display: flex; align-items: center; gap: var(--space-8); text-align: start; cursor: pointer; }
+.picker-trigger > .picker-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-menu { position: absolute; z-index: 1; top: calc(100% + var(--space-4)); left: 0; right: 0; gap: var(--space-4); }
+.picker-menu[hidden] { display: none; } .picker.up > .picker-menu { top: auto; bottom: calc(100% + var(--space-4)); }
+/* Parts of the menu, not menu items: undo .menu > * so they keep their own layout. */
+.picker-menu > [hidden] { display: none; }
+.picker-menu > .picker-list { align-items: stretch; gap: 0; min-height: 0; padding: 0; border-radius: 0; }
+.picker-menu > .picker-search { display: block; border-radius: var(--radius-field); }
+.picker-list { display: flex; flex-direction: column; max-height: calc(var(--control-m) * 8); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.picker-option { display: flex; align-items: center; gap: var(--space-12); flex: none; min-height: var(--control-m); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--text); cursor: pointer; }
+.picker-option.active { background: var(--wash); }
+.picker-option > .picker-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-check { visibility: hidden; flex: none; } .picker-option[aria-selected="true"] > .picker-check { visibility: visible; }
+.picker-swatch { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--icon-24); height: var(--icon-24); border-radius: min(var(--radius-field), 6px); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.picker-swatch > span { width: 50%; height: 50%; border-radius: 50%; background: var(--accent); }
+.picker-empty { padding: var(--space-12); }
+@media (pointer: coarse) { .field.picker-trigger, .picker-option { min-height: var(--touch); } }`);
+}
+
+// Behaviour for the patterns that need it, copied as ES modules.
+mkdirSync(join(root, 'dist'), { recursive: true });
+for (const f of ['picker.mjs']) writeFileSync(join(root, 'dist', f), readFileSync(join(root, 'js', f)));
+console.log('dist/picker.mjs copied');
