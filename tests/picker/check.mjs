@@ -80,12 +80,31 @@ await key('b');
 check(`type-ahead on the closed trigger: ${await val('light', 'theme')}`, /Blueberry/.test(await val('light', 'theme')));
 
 // Swatches come from each palette in the region's mode
-const accent = (m, v) => ev(`(() => { ${trig(m, 'theme')}.click(); const s = [...document.querySelectorAll('${region(m)} [role=option]')].find(o => o.textContent.startsWith('${v}')).querySelector('.picker-swatch > span'); const c = getComputedStyle(s).backgroundColor; ${trig(m, 'theme')}.click(); return c; })()`);
+const accent = (m, v) => ev(`(() => { ${trig(m, 'theme')}.click(); const s = [...document.querySelectorAll('${region(m)} [role=option]')].find(o => o.textContent.startsWith('${v}')).querySelector('.picker-swatch'); const c = getComputedStyle(s).backgroundColor; ${trig(m, 'theme')}.click(); return c; })()`);
 check(`lemon swatch, light region: ${await accent('light', 'Lemon')}`, await accent('light', 'Lemon') === 'rgb(156, 103, 0)');
 check(`lemon swatch, dark region: ${await accent('dark', 'Lemon')}`, await accent('dark', 'Lemon') === 'rgb(255, 204, 0)');
 await ev(`document.documentElement.dataset.theme = 'apple'`);
 check(`monochrome swatch ignores the page's colourway: ${await accent('light', 'Monochrome')}`, /rgb\((0|17|26), \1, \1\)/.test(await accent('light', 'Monochrome')));
 await ev(`delete document.documentElement.dataset.theme`);
+// Tinted modes: the swatch splits into the colourway's tint and its accent.
+const split = await ev(`(async () => {
+  const reg = document.querySelector('${region('light')}');
+  reg.dataset.mode = 'tinted-light';
+  await new Promise(r => setTimeout(r, 100));
+  const t = reg.querySelector('.js-theme .picker-trigger');
+  t.click();
+  const s = [...reg.querySelectorAll('.js-theme [role=option]')].find(o => o.textContent.startsWith('Lemon')).querySelector('.picker-swatch');
+  const r = [getComputedStyle(s).backgroundColor, getComputedStyle(s.firstChild).backgroundColor, getComputedStyle(s.firstChild).display, s.dataset.mode];
+  t.click();
+  reg.dataset.mode = 'light';
+  return r;
+})()`);
+check(`tinted-light lemon swatch splits tint | accent: ${split}`, split?.[0] === 'rgb(232, 238, 248)' && split?.[1] === 'rgb(156, 103, 0)' && split?.[2] === 'block');
+
+// Switching the page's mode must not hang the page, and swatches in a region without its own mode follow it.
+const t0 = Date.now();
+const followed = await ev(`(async () => { document.documentElement.dataset.mode = 'dark'; await new Promise(r => setTimeout(r, 100)); const m = document.querySelector('#themePick .picker-swatch').dataset.mode; document.documentElement.dataset.mode = 'light'; await new Promise(r => setTimeout(r, 100)); return m; })()`);
+check(`page mode switch: sidebar swatch follows (${followed}), no hang (${Date.now() - t0} ms)`, followed === 'dark' && Date.now() - t0 < 2000);
 
 // Long list (display faces): search, lazy fonts
 await ev(`${trig('dark', 'face')}.focus()`);

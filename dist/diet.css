@@ -1297,7 +1297,10 @@ select.field, .field.picker-trigger { appearance: none; -webkit-appearance: none
 .picker-option.active { background: var(--wash); }
 .picker-option > .picker-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .picker-check { visibility: hidden; flex: none; } .picker-option[aria-selected="true"] > .picker-check { visibility: visible; }
-.picker-swatch { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--icon-24); height: var(--icon-24); border-radius: min(var(--radius-field), 6px); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
-.picker-swatch > span { width: 50%; height: 50%; border-radius: 50%; background: var(--accent); }
+/* Swatch: the colourway's accent. In tinted modes, where the colourway also tints the backgrounds, it splits: tint | accent. */
+.picker-swatch[data-mode] { display: inline-flex; justify-content: flex-end; flex: none; width: var(--icon-24); height: var(--icon-24); border-radius: min(var(--radius-field), 6px); overflow: hidden; background: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
+.picker-swatch > span { display: none; }
+.picker-swatch:is([data-mode="tinted-light"], [data-mode="tinted-dark"]) { background: var(--surface); }
+.picker-swatch:is([data-mode="tinted-light"], [data-mode="tinted-dark"]) > span { display: block; width: 50%; height: 100%; background: var(--accent); }
 .picker-empty { padding: var(--space-12); }
 @media (pointer: coarse) { .field.picker-trigger, .picker-option { min-height: var(--touch); } }

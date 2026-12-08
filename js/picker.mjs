@@ -227,9 +227,11 @@ export function picker(root, opts) {
   search?.addEventListener('input', () => renderList());
 
   // Swatches follow mode changes on the page.
-  const mo = new MutationObserver(() => {
+  // Ignore the swatches' own data-mode changes (that would loop), and only write when the mode differs.
+  const mo = new MutationObserver(records => {
+    if (records.every(r => r.target.classList?.contains('picker-swatch'))) return;
     const m = mode();
-    for (const s of root.querySelectorAll('.picker-swatch')) s.dataset.mode = m;
+    for (const s of root.querySelectorAll('.picker-swatch')) if (s.dataset.mode !== m) s.dataset.mode = m;
   });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'], subtree: true });
 
