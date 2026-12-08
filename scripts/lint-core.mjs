@@ -102,6 +102,26 @@ export function lintHTML(raw, cssText) {
     if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), horiz: ['h', 'row', 'button', 'field', 'segmented', 'tag'].some(c => cls.includes(c)), base: cls.includes('base'), at: t.index, sidePad: sidePad(cls, attrs), textBox: ['dialog', 'sheet', 'empty'].find(c => cls.includes(c)) });
   }
 
+  // I1: a clickable element whose component has no hover. Components with hover are read from the stylesheet.
+  {
+    const hoverable = new Set([...cssText.matchAll(/(^|[\s,{])[^{},]*?\.([a-zA-Z][\w-]*)[^{},]*:hover/g)].map(m => m[2]));
+    const containers = ['segmented', 'menu', 'sidebar', 'tabs', 'tabbar'];
+    const components = ['row', 'tile', 'card', 'tag', 'button', 'field', 'switch', 'checkbox', 'radio', 'banner', 'stat', 'table', 'toast', 'holder', 'avatar', 'empty', 'sheet', 'dialog', 'bubble', 'message', 'progress', 'steps', 'badge', 'sectionhead', 'img-ph', 'stepper', 'chips', 'topbar', 'sidebar', 'tabs', 'tabbar', 'menu', 'segmented'];
+    const open = [];
+    for (const m of src.matchAll(/<(\/?)([a-z][\w-]*)([^>]*?)(\/?)>/gi)) {
+      const [, close, name, attrs, self] = m;
+      if (close) { const i = open.map(o => o.name).lastIndexOf(name.toLowerCase()); if (i >= 0) open.length = i; continue; }
+      const cls = (attrs.match(/class\s*=\s*"([^"]*)"/i) || [, ''])[1].split(/\s+/).filter(Boolean);
+      const clickable = (name === 'a' && /\bhref\s*=/.test(attrs)) || name === 'button' || /\b(onclick|role\s*=\s*"(button|option|tab|menuitem)"|tabindex\s*=\s*"0")/i.test(attrs);
+      const parent = open[open.length - 1];
+      const inContainer = parent && parent.cls.some(c => containers.includes(c) && hoverable.has(c));
+      const comp = cls.filter(c => components.includes(c));
+      if (clickable && comp.length && !inContainer && !comp.some(c => hoverable.has(c)))
+        add(m.index, 'I1', `clickable .${comp[0]} has no hover state: use a component with hover (RULES I1), or make it not clickable`);
+      if (!self && !/^(br|img|input|meta|link|hr|source|area|col|embed|wbr)$/i.test(name)) open.push({ name: name.toLowerCase(), cls });
+    }
+  }
+
   // U17: a button or link that holds only an icon but is not a .button (no size, no hit area).
   for (const m of src.matchAll(/<(button|a)\b([^>]*)>\s*<span[^>]*class="[^"]*\bicon\b[^"]*"[^>]*>[^<]*<\/span>\s*<\/\1>/gi)) {
     const c = (m[2].match(/class\s*=\s*"([^"]*)"/i) || [, ''])[1].split(/\s+/);

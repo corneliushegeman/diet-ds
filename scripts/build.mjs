@@ -164,7 +164,7 @@ w(`.field { height: var(--control-m); border-radius: var(--radius-field); backgr
 w(`select.field, .field.picker-trigger { appearance: none; -webkit-appearance: none; padding-right: var(--space-40); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23888888' d='M12 15.4 6.6 10 8 8.6l4 4 4-4 1.4 1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-12) center; background-size: 20px; cursor: pointer; }`);
 w(`.field::placeholder { color: var(--text-faint); } .field:focus { box-shadow: inset 0 0 0 1px var(--text); outline: none; }`);
 // States: focus (keyboard), error, selected. One look everywhere.
-w(`:where(.button, .segmented > *, .row, .tile, .switch, .tag, a):focus-visible { outline: var(--focus-width) solid var(--${t.state.focus.color}); outline-offset: var(--focus-offset); }`);
+w(`:where(.button, .segmented > *, .row, .tile, .switch, .tag, a, .menu > *, .sidebar > *, .tabs > *, .tabbar > *, .card):focus-visible, :where(.checkbox, .radio):focus-within, .is-focus { outline: var(--focus-width) solid var(--${t.state.focus.color}); outline-offset: var(--focus-offset); }`);
 w(`.field:focus-visible { box-shadow: inset 0 0 0 var(--focus-width) var(--${t.state.focus.color}); }`);
 w(`.field[aria-invalid="true"], .field.error { box-shadow: inset 0 0 0 1px var(--${t.state.error}); }`);
 w(`.selected-fill, [aria-selected="true"]:where(.row, .tag) { background: var(--${t.state.selected}); }`);
@@ -329,12 +329,27 @@ await import('./build-native.mjs');
 // ---------- Tappable icons (0.5.0): hover, hit area, dismiss and stepper. RULES U17. ----------
 {
   const add = s => appendFileSync(join(root, 'dist/diet.css'), s + '\n');
-  add(`/* Hover: mouse pointers only. Transparent buttons take a fill (state.hover). Primary buttons: see RULES §7 hover. */
-@media (hover: hover) {
-  .button.secondary:hover, .button.tertiary:hover { background: var(--${t.state.hover}); }
-  .toast .button.tertiary:hover { background: var(--wash-inverse); }
-}
-/* .button.icon also matches .icon (the glyph class). Keep its box: no clipping, so the touch hit area below can reach past it. */
+  // Hover, RULES I1: one fill (state.hover) layered over whatever the component already has, mouse pointers only.
+  // Each rule also answers to .is-hover, so the specimen and design tools can show the state at rest.
+  const H = t.state.hover, layer = `background-image: linear-gradient(var(--${H}), var(--${H}))`;
+  const hover = [
+    ['.button.secondary{h}, .button.tertiary{h}', `background: var(--${H})`],
+    ['.toast .button.tertiary{h}', 'background: var(--wash-inverse)'],
+    [':is(a, button, [role="button"], [tabindex]).row{h}, :is(a, button, [role="button"], [tabindex]).tile{h}, :is(a, button).card{h}', layer],
+    ['.segmented > :not([aria-pressed="true"]):not([aria-selected="true"]){h}', layer],
+    ['.menu > *{h}, .sidebar > :not([aria-selected="true"]){h}, .tag.chip:not([aria-selected="true"]){h}', layer],
+    ['.tabs > :not([aria-selected="true"]){h}, .tabbar > :not([aria-selected="true"]){h}', 'color: var(--text)'],
+    ['.field:not(:focus){h}', 'box-shadow: inset 0 0 0 1px var(--text-faint)'],
+    ['.checkbox{h} .checkmark:not([aria-checked="true"]), .radio{h} .radiomark:not([aria-checked="true"])', 'box-shadow: inset 0 0 0 1.5px var(--text-muted)'],
+  ];
+  add(`/* Hover: mouse pointers only (RULES I1). */\n@media (hover: hover) {\n${hover.map(([sel, d]) => `  ${sel.replaceAll('{h}', ':hover')} { ${d}; }`).join('\n')}\n}\n${hover.map(([sel, d]) => `${sel.replaceAll('{h}', '.is-hover')} { ${d}; }`).join('\n')}`);
+  // Items of menus, sidebars and tabs are often <button> or <a>: drop the browser's button look and link underline, as .row does.
+  add(`:is(.menu, .sidebar, .tabs, .tabbar) > :is(button, a) { appearance: none; border: 0; background-color: transparent; font: inherit; color: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+:is(.tabs, .tabbar) > :is(button, a):not([aria-selected="true"]), .sidebar > :is(button, a):not([aria-selected="true"]) { color: var(--text-muted); }`);
+  add(`.button.is-press { transform: scale(var(--press-m)); } .button.s.is-press { transform: scale(var(--press-s)); }
+/* Disabled: anything interactive that is not a native control takes aria-disabled. */
+[aria-disabled="true"]:where(.row, .tile, .card, .tag, .menu > *, .sidebar > *, .tabs > *, .tabbar > *, .checkbox, .radio), .field:disabled { opacity: var(--opacity-disabled); pointer-events: none; }`);
+  add(`/* .button.icon also matches .icon (the glyph class). Keep its box: no clipping, so the touch hit area below can reach past it. */
 .button.icon { overflow: visible; }
 /* Touch: every button reaches --touch (44 px) for the finger, whatever it shows (32 px small, 40 px medium). */
 @media (pointer: coarse) {

@@ -10,6 +10,22 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.6.0
+
+Looks different:
+- Hover on every interactive component that sits on a surface (RULES I1, mouse pointers only): rows, tiles and tappable cards (`a`, `button`, `[role=button]`, `[tabindex]`), unselected segments, menu items, unselected sidebar items and chips take a `wash` layer over what they show. Tabs turn their text to `text`. Fields darken their outline to `text-faint`, and checkbox and radio marks to `text-muted`.
+- Focus ring now also on menu items, sidebar items, tabs, tab bar items, tappable cards, and checkboxes and radios (`:focus-within`).
+- Disabled: `aria-disabled="true"` on rows, tiles, cards, tags, menu, sidebar and tab items, checkboxes and radios, and `.field:disabled`, use `opacity.disabled`.
+- Buttons and links inside `.menu`, `.sidebar`, `.tabs` and `.tabbar` lose the browser's button look and link underline, as `.row` already did.
+
+New:
+- `.is-hover`, `.is-focus` and `.is-press` (buttons) show a state at rest, for specimens and design tools.
+- RULES I1 (hover, press, focus, disabled: which token each uses). Lint I1 flags a clickable element whose component has no hover (read from the stylesheet).
+- `tests/hover/check.mjs`: text contrast on every hover fill, light and dark; a real hover matches `.is-hover`. `tests/lint`: I1 fixtures.
+- Specimen: a state strip (rest, hover, press, focus, disabled) per interactive component, light and dark.
+
+Not yet (waiting on token names): hover on filled controls (primary button, a switch that is on, a selected chip or segment) and a press state for components other than buttons.
+
 ## 0.5.0
 
 Looks different:
