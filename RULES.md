@@ -79,6 +79,7 @@ SwiftUI stacks.
 | L10 | A marker (a number, an icon, a holder) beside text that can wrap: align the row on the baseline (`base`, `align: baseline`), so the marker sits on the first line. Never `start` or `center`. |
 | L11 | Inside a row, a part that should stretch takes the rest of the row (`fill`), never full width. |
 | L12 | A top bar or tab bar runs edge to edge: it sits outside the screen's side padding (in Diet Layout, in the screen's top or bottom area), with the padded content between. It brings its own side padding, which lines its icons up with content padded 16. |
+| L13 | A title over a sublabel in a `dialog`, `sheet` or `empty` state sits in `.text`: 8 px between them. The container's gap (16 px in a dialog) separates the text from the actions. |
 
 ## 6. Shapes you have learned and must not use
 

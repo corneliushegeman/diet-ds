@@ -24,6 +24,8 @@ Early. Names will change; pin a release (see Versions).
 - `tests/modes/check.mjs`: checks that a region with its own mode (light inside dark and the reverse) gets its own colours.
 - `dist/picker.mjs`: behaviour for the `picker` pattern (keyboard, type-ahead, search, lazy typeface loading). `picker(el, { label, options, value, onChange, loadFont })`. An option is `{ value, label, group?, sample? }`; a sample is `{ palette, mode? }`, `{ font }`, `{ mode }`, `{ radius }` or `{ iconFamily }`. `themeOptions(tokens)`, `displayFaceOptions(catalog)`, `modeOptions(tokens)`, `radiusOptions(tokens)` and `iconFamilyOptions(tokens)` build the lists; each takes a `labels` map to rename options. Source in `js/`, copied by the build.
 - `tests/picker/check.mjs`: the picker in a real browser: roles, keyboard, search, fonts loading as they scroll in, swatches in each mode.
+- `tests/lint/check.mjs`: lint catches what it claims: each `<rule>-*.bad.html` in `tests/lint/` must fail with that rule, each `.good.html` must pass.
+- `tests/dialog/check.mjs`: measures the specimen dialog: 8 px title to sublabel, 16 px to the actions, light and dark.
 - `tests/contrast/check.mjs`: every palette in every mode keeps text and status colours readable on their surfaces (WCAG: 4.5 for text, 3 for faint, accent and status colours).
 
 Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and

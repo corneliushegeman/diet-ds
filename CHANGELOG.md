@@ -10,6 +10,17 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.4.1
+
+New:
+- Title over sublabel in a `dialog`, `sheet` or `empty` state: wrap them in `.text`. 8 px between title and sublabel (`--space-8`); the container's gap still separates the text from the actions (16 px in a dialog). RULES L13.
+- Lint L13 flags a title or sublabel placed straight inside `.dialog`, `.sheet` or `.empty`.
+- `tests/lint/check.mjs` (each `<rule>-*.bad.html` must fail with that rule, each `.good.html` must pass) and `tests/dialog/check.mjs` (measures the specimen dialog).
+
+Looks different:
+- Only where markup adopts `.text`: title and sublabel move from 16 px to 8 px apart. Existing markup is unchanged; lint now asks for `.text`.
+- Specimen: the Sheet example uses `.text`, and a Dialog example is added in light and dark.
+
 ## 0.4.0
 
 New:
