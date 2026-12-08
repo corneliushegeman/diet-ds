@@ -1,6 +1,6 @@
 {
   "$comment": "Diet DS tokens. The only source of visual values. CSS, SwiftUI and Compose are generated from this file. Names are values where a scale exists (space.16 is 16), roles where a choice exists (color.text).",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "settings": {
     "$comment": "Set once per document or app, never per element.",
     "mode": {
@@ -645,13 +645,20 @@
     }
   },
   "state": {
-    "$comment": "How things look when focused, wrong or chosen. Disabled is opacity (opacity.disabled).",
+    "$comment": "How things look when focused, wrong, chosen or highlighted (the row under the pointer or keyboard in a menu). Disabled is opacity (opacity.disabled).",
     "focus": {
       "width": 2,
       "offset": 2,
       "color": "text"
     },
     "error": "negative",
-    "selected": "wash-strong"
+    "selected": "wash-strong",
+    "highlight": "wash"
+  },
+  "menu": {
+    "$comment": "Menus and pickers. maxRows: rows shown before the list scrolls. layer: stacking order above the page. optionText: text style of an option's label.",
+    "maxRows": 8,
+    "layer": 1,
+    "optionText": "ui16"
   }
 }

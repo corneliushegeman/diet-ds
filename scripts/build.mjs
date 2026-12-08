@@ -34,6 +34,7 @@ s.push(`  --touch: ${t.size.touch}px;`);
 s.push(`  --raised-shadow: ${t.elevation['raised-shadow']};`);
 s.push(`  --menu-shadow: ${t.elevation['menu-shadow']};`);
 s.push(`  --focus-width: ${t.state.focus.width}px;`, `  --focus-offset: ${t.state.focus.offset}px;`);
+s.push(`  --menu-rows: ${t.menu.maxRows};`, `  --layer-menu: ${t.menu.layer};`);
 s.push(`  --opacity-disabled: ${t.opacity.disabled};`, `  --opacity-pressed: ${t.opacity.pressed};`);
 for (const [k, v] of Object.entries(t.motion.press)) if (!k.startsWith('$') && typeof v === 'number') s.push(`  --press-${k}: ${v};`);
 const faceVars = f => [...Object.entries(f.ui).map(([s, v]) => `--track-ui-${s}: ${v}em;`), ...Object.entries(f.title).map(([s, v]) => `--track-title-${s}: ${v}em;`), `--word-space: ${f.wordSpacing}em;`].join(' ');
@@ -287,15 +288,15 @@ await import('./build-native.mjs');
 .picker { position: relative; display: block; }
 .field.picker-trigger { display: flex; align-items: center; gap: var(--space-8); text-align: start; cursor: pointer; }
 .picker-trigger > .picker-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.picker-menu { position: absolute; z-index: 1; top: calc(100% + var(--space-4)); left: 0; right: 0; gap: var(--space-4); }
+.picker-menu { position: absolute; z-index: var(--layer-menu); top: calc(100% + var(--space-4)); left: 0; right: 0; gap: var(--space-4); }
 .picker-menu[hidden] { display: none; } .picker.up > .picker-menu { top: auto; bottom: calc(100% + var(--space-4)); }
 /* Parts of the menu, not menu items: undo .menu > * so they keep their own layout. */
 .picker-menu > [hidden] { display: none; }
 .picker-menu > .picker-list { align-items: stretch; gap: 0; min-height: 0; padding: 0; border-radius: 0; }
 .picker-menu > .picker-search { display: block; border-radius: var(--radius-field); }
-.picker-list { display: flex; flex-direction: column; max-height: calc(var(--control-m) * 8); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.picker-list { display: flex; flex-direction: column; max-height: calc(var(--control-m) * var(--menu-rows)); overflow-y: auto; overscroll-behavior: contain; outline: none; }
 .picker-option { display: flex; align-items: center; gap: var(--space-12); flex: none; min-height: var(--control-m); padding: 0 var(--space-12); border-radius: var(--radius-control); color: var(--text); cursor: pointer; }
-.picker-option.active { background: var(--wash); }
+.picker-option.active { background: var(--${t.state.highlight}); }
 .picker-option > .picker-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .picker-check { visibility: hidden; flex: none; } .picker-option[aria-selected="true"] > .picker-check { visibility: visible; }
 /* Swatch: the colourway's accent. In tinted modes, where the colourway also tints the backgrounds, it splits: tint | accent. */
@@ -309,5 +310,6 @@ await import('./build-native.mjs');
 
 // Behaviour for the patterns that need it, copied as ES modules.
 mkdirSync(join(root, 'dist'), { recursive: true });
-for (const f of ['picker.mjs']) writeFileSync(join(root, 'dist', f), readFileSync(join(root, 'js', f)));
+// The option text style comes from tokens.menu.optionText.
+for (const f of ['picker.mjs']) writeFileSync(join(root, 'dist', f), readFileSync(join(root, 'js', f), 'utf8').replace(/const OPTION_TEXT = '[^']*'/, `const OPTION_TEXT = '${t.menu.optionText}'`));
 console.log('dist/picker.mjs copied');
