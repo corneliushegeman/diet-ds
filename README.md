@@ -4,7 +4,7 @@ A small design system written for agents first. One token file, a short list of
 rules that can each be checked, and nothing to choose between where one answer
 will do.
 
-Early. Names will change; pin a commit.
+Early. Names will change; pin a release (see Versions).
 
 ```html
 <html data-mode="system" data-display="mom-jeans" data-radius="soft" data-icon-family="rounded">
@@ -26,3 +26,7 @@ Early. Names will change; pin a commit.
 
 Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and
 Material Symbols. All OFL or Apache 2.0; licences in `fonts/licenses/`. Code: MIT.
+
+## Versions
+
+Releases are tags named `vX.Y.Z`, each with a zip of `dist/`, `fonts/`, `tokens/` and `RULES.md` on its GitHub release page. `CHANGELOG.md` says what looks different in each one and what the numbers mean. Pin the tag you have tested and adopt a newer one when you choose; `main` is for apps that follow every change.
