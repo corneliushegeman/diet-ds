@@ -18,12 +18,11 @@ New:
   - `sample.radius`: the top-left corner of a shape drawn with that step's card radius, at full size.
   - `sample.iconFamily`: a real glyph (`menu.iconSample`, `folder`) in that family, with the page's icon weight, fill and grade.
 - Picker groups: options with a `group` sit under a heading (`menu.groupText`, `ui14`, muted). Each group is `role=group`, labelled by its heading. Arrows, Page Up/Down, Home/End and type-ahead skip headings; search filters across groups and hides empty ones.
-- `displayFaceOptions(catalog)` groups faces by category: Sans-serif, Serif, Display.
 - `modeOptions(tokens)`, `radiusOptions(tokens)`, `iconFamilyOptions(tokens)`.
 - Tokens: `menu.groupText` (`ui14`), `menu.sampleStroke` (2, CSS `--sample-stroke`), `menu.iconSample` (`folder`).
 
 Looks different:
-- The Display face picker now shows group headings. Colourway and typeface options look the same as before.
+- Nothing existing changes: colourway and typeface options, and the Display face list, look the same as before.
 - Specimen: the picker examples are 280 px wide and add Mode, Corners and Icons.
 
 ## 0.3.1

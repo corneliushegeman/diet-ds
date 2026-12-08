@@ -30,16 +30,12 @@ export function themeOptions(tokens, labels = {}) {
 
 const sentence = k => (k[0].toUpperCase() + k.slice(1)).replace(/-/g, ' ');
 
-// Display typeface options from fonts/display/catalog.json, grouped by category. Each label is drawn in its own face.
-export function displayFaceOptions(catalog, { groups = ['Sans-serif', 'Serif', 'Display'] } = {}) {
-  const rank = c => { const i = groups.indexOf(c); return i < 0 ? groups.length : i; };
-  return catalog.families
-    .map((f, i) => ({ f, i }))
-    .sort((a, b) => rank(a.f.category) - rank(b.f.category) || a.i - b.i)
-    .map(({ f }) => {
-      const cut = f.cuts.standard ? 'standard' : 'caps';
-      return { value: f.key, label: f.name, group: f.category, sample: { font: `Diet ${f.name} ${cut}` } };
-    });
+// Display typeface options from fonts/display/catalog.json: one list, in catalog order. Each label is drawn in its own face.
+export function displayFaceOptions(catalog) {
+  return catalog.families.map(f => {
+    const cut = f.cuts.standard ? 'standard' : 'caps';
+    return { value: f.key, label: f.name, sample: { font: `Diet ${f.name} ${cut}` } };
+  });
 }
 
 // Mode options from tokens.settings.mode: each shows that mode's background.
