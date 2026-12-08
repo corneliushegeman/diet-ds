@@ -4,11 +4,14 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { closeOnExit } from '../lib/chrome-cleanup.mjs';
 
 const url = process.argv[2];
 const port = 9600 + Math.floor(Math.random() * 300);
+const profile = mkdtempSync(join(process.env.CHROME_PROFILE_DIR || join(process.cwd(), "tests", "modes"), ".chrome-"));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(process.env.CHROME_PROFILE_DIR || join(process.cwd(), "tests", "modes"), ".chrome-"))}`, 'about:blank'], { stdio: 'ignore' });
+  ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const closeChrome = closeOnExit(chrome, profile);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 50 && !ws; i++) {
@@ -31,5 +34,5 @@ want['serif-text'] = 'Literata';
 got['serif-text'] = (await send('Runtime.evaluate', { returnByValue: true, expression: `getComputedStyle(document.getElementById('serif-text')).fontFamily.split(',')[0].replace(/['"]/g, '')` })).result.value;
 let bad = 0;
 for (const [k, v] of Object.entries(want)) { const ok = got[k] === v; if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${k}: ${got[k]}`); }
-ws.close(); chrome.kill();
+ws.close(); closeChrome();
 process.exit(bad ? 1 : 0);
