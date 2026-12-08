@@ -93,6 +93,23 @@ enum class DietMode { System, Light, Dark, TintedLight, TintedDark }
 enum class DietIconFamily { Rounded, Outlined, Sharp }
 data class DietPair(val light: DietRGBA, val dark: DietRGBA)
 
+/**
+ * A project's own design system on Diet DS's roles ("Bring your own" in Diet Layout). Any role it leaves out stays Diet DS's.
+ * Colours by role name (bg, surface, text, accent, …); corners by role (control, field, card, sheet); fonts as files the
+ * DietFontSource loads. With one mode it always draws in it; with two the person's mode picks. tracking is em, for every style.
+ */
+data class DietSystem(
+    val name: String,
+    val modes: List<DietMode> = listOf(DietMode.Light, DietMode.Dark),
+    val light: Map<String, DietRGBA> = emptyMap(),
+    val dark: Map<String, DietRGBA> = emptyMap(),
+    val radius: Map<String, Int> = emptyMap(),
+    val uiFile: String? = null, val titleFile: String? = null, val displayFile: String? = null,
+    val uiWeight: Int? = null, val boldWeight: Int? = null, val titleWeight: Int? = null, val displayWeight: Int? = null,
+    val paragraphLineHeight: Float? = null,
+    val tracking: Float? = null,
+)
+
 /** What a person chooses. An app keeps one and passes it to DietTheme. */
 data class DietSettings(
     val mode: DietMode = DietMode.System,
@@ -108,6 +125,8 @@ data class DietSettings(
     val iconWeight: Float = 400f,
     val iconFill: Float = 0f,
     val iconGrade: Float = 0f,
+    /** A project's own system: replaces theme, accent, tint, corners and typefaces. */
+    val system: DietSystem? = null,
 )
 
 /** Loads a font file the app ships, with variable axes ("wght", "opsz", "FILL", "GRAD"). null when it is missing. */
@@ -163,22 +182,27 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
     /** The text style for a Diet DS style. para: body copy, UI styles at 1.5 line height (titles and display keep theirs). */
     fun textStyle(s: DietTextStyle, para: Boolean = false): TextStyle {
         val trim = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+        val sys = settings.system
         if (s.kind == 2) {
             val f = displayFace
             val size = f.sizes[s.size] ?: 20f
             val cut = (if (displayCaps) "caps" else "standard") + (if (settings.displayItalic) "-italic" else "")
-            val file = f.cuts[cut] ?: f.cuts[if (displayCaps) "caps" else "standard"] ?: f.cuts.values.first()
-            return TextStyle(fontFamily = family(file, f.weight, emptyMap(), FontFamily.Default), fontWeight = FontWeight(f.weight), fontSize = size.sp,
-                letterSpacing = f.tracking.em, lineHeight = (DietTokens.displayLineHeights[s.size] ?: size).sp, lineHeightStyle = trim)
+            val file = sys?.displayFile ?: f.cuts[cut] ?: f.cuts[if (displayCaps) "caps" else "standard"] ?: f.cuts.values.first()
+            val dw = if (sys?.displayFile != null) sys.displayWeight ?: f.weight else f.weight
+            return TextStyle(fontFamily = family(file, dw, if (sys?.displayFile != null) mapOf("wght" to dw.toFloat()) else emptyMap(), FontFamily.Default), fontWeight = FontWeight(dw), fontSize = size.sp,
+                letterSpacing = (sys?.tracking ?: f.tracking).em, lineHeight = (DietTokens.displayLineHeights[s.size] ?: size).sp, lineHeightStyle = trim)
         }
         val face = uiFace
         val size = s.size.toFloat()
-        val weight = if (s.kind == 1) DietTokens.TITLE_WEIGHT else if (s.bold) DietTokens.UI_BOLD else DietTokens.UI_REGULAR
-        val tracking = if (s.kind == 1) face.title[s.size] ?: -0.03f else face.ui[s.size] ?: -0.02f
+        val weight = if (s.kind == 1) sys?.titleWeight ?: DietTokens.TITLE_WEIGHT else if (s.bold) sys?.boldWeight ?: DietTokens.UI_BOLD else sys?.uiWeight ?: DietTokens.UI_REGULAR
+        val tracking = sys?.tracking ?: if (s.kind == 1) face.title[s.size] ?: -0.03f else face.ui[s.size] ?: -0.02f
+        val file = (if (s.kind == 1) sys?.titleFile else null) ?: sys?.uiFile ?: face.file
         // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto"), read from the font at build time.
-        val lh: Float = if (para && s.kind == 0) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (face.normal[s.size] ?: (size * 1.2f)) / size
+        // An own system's typeface: measured when it is one of Diet DS's; otherwise its UI line height is the usual 1.2.
+        val normal = (if (file == face.file) face else DietTokens.uiFaces.values.firstOrNull { it.file == file })?.normal?.get(s.size)
+        val lh: Float = if (para && s.kind == 0) sys?.paragraphLineHeight ?: DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (normal ?: (size * 1.2f)) / size
         val fallback = if (face.serif) FontFamily.Serif else FontFamily.SansSerif
-        return TextStyle(fontFamily = family(face.file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
+        return TextStyle(fontFamily = family(file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
             fontSize = size.sp, letterSpacing = tracking.em, lineHeight = (size * lh).sp, lineHeightStyle = trim)
     }
 
@@ -190,13 +214,16 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
 
     companion object {
         fun resolve(s: DietSettings, systemDark: Boolean, fonts: DietFontSource? = null): DietTheme {
-            val dark = s.mode == DietMode.Dark || s.mode == DietMode.TintedDark || (s.mode == DietMode.System && systemDark)
-            val tinted = s.mode == DietMode.TintedLight || s.mode == DietMode.TintedDark
+            val sys = s.system
+            val dark = sys?.modes?.singleOrNull()?.let { it == DietMode.Dark }
+                ?: (s.mode == DietMode.Dark || s.mode == DietMode.TintedDark || (s.mode == DietMode.System && systemDark))
+            val tinted = sys == null && (s.mode == DietMode.TintedLight || s.mode == DietMode.TintedDark)
             val c = HashMap(if (dark) DietTokens.dark else DietTokens.light)
-            val palette = DietTokens.themes[s.theme]?.let { DietTokens.palettes[it] }
-            val acc = s.accent?.let { if (dark) it.dark else it.light } ?: palette?.let { if (dark) it.accentDark else it.accentLight } ?: c.getValue("accent")
+            if (sys != null) for ((k, v) in if (dark) sys.dark else sys.light) if (k in c) c[k] = v
+            val palette = if (sys != null) null else DietTokens.themes[s.theme]?.let { DietTokens.palettes[it] }
+            val acc = if (sys != null) c.getValue("accent") else s.accent?.let { if (dark) it.dark else it.light } ?: palette?.let { if (dark) it.accentDark else it.accentLight } ?: c.getValue("accent")
             c["accent"] = acc
-            if (s.accent != null || palette != null) c["on-accent"] = on(acc)
+            if (sys == null && (s.accent != null || palette != null)) c["on-accent"] = on(acc)
             if (tinted) {
                 val mode = if (dark) "dark" else "light"
                 val tc = s.tint?.let { if (dark) it.dark else it.light } ?: palette?.let { if (dark) it.tintDark else it.tintLight }
@@ -214,7 +241,9 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
                 mix(c.getValue("positive"), 0.14f, c.getValue("bg")).color, mix(c.getValue("warning"), 0.14f, c.getValue("bg")).color,
                 mix(c.getValue("negative"), 0.14f, c.getValue("bg")).color, mix(c.getValue("info"), 0.14f, c.getValue("bg")).color,
                 if (dark) k("wash-strong") else k("raised"))
-            return DietTheme(s, dark, colors, DietRadius(DietTokens.radius[s.radius] ?: DietTokens.radius.getValue(DietTokens.RADIUS_DEFAULT)), fonts)
+            val r = (DietTokens.radius[s.radius] ?: DietTokens.radius.getValue(DietTokens.RADIUS_DEFAULT)).toMutableList()
+            if (sys != null) listOf("control", "field", "card", "sheet").forEachIndexed { i, role -> sys.radius[role]?.let { r[i] = it } }
+            return DietTheme(s, dark, colors, DietRadius(r), fonts)
         }
 
         /** Black or white, whichever reads on the colour (as the CSS does). */

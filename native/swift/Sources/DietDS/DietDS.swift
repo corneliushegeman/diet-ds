@@ -49,13 +49,40 @@ public struct DietSettings: Sendable {
   public var iconWeight: Double
   public var iconFill: Double
   public var iconGrade: Double
+  /// A project's own system: replaces theme, accent, tint, corners and typefaces.
+  public var system: DietSystem?
   public init(mode: DietMode = .system, theme: String = "monochrome", accent: DietPair? = nil, tint: DietPair? = nil,
               radius: String = DietTokens.radiusDefault, uiFont: String = DietTokens.uiFontDefault,
               display: String = DietTokens.displayDefault, displayCaps: Bool = false, displayItalic: Bool = false,
-              iconFamily: DietIconFamily = .rounded, iconWeight: Double = 400, iconFill: Double = 0, iconGrade: Double = 0) {
+              iconFamily: DietIconFamily = .rounded, iconWeight: Double = 400, iconFill: Double = 0, iconGrade: Double = 0, system: DietSystem? = nil) {
     self.mode = mode; self.theme = theme; self.accent = accent; self.tint = tint; self.radius = radius; self.uiFont = uiFont
     self.display = display; self.displayCaps = displayCaps; self.displayItalic = displayItalic
     self.iconFamily = iconFamily; self.iconWeight = iconWeight; self.iconFill = iconFill; self.iconGrade = iconGrade
+    self.system = system
+  }
+}
+
+/// A project's own design system on Diet DS's roles ("Bring your own" in Diet Layout). Any role it leaves out stays Diet DS's.
+/// Colours by role name (bg, surface, text, accent, …); corners by role (control, field, card, sheet); fonts as files
+/// registered with DietFonts. With one mode it always draws in it; with two the person's mode picks.
+public struct DietSystem: Sendable {
+  public var name: String
+  public var modes: [DietMode]
+  public var light: [String: DietRGBA], dark: [String: DietRGBA]
+  public var radius: [String: CGFloat]
+  public var uiFile: String?, titleFile: String?, displayFile: String?
+  public var uiWeight: Double?, boldWeight: Double?, titleWeight: Double?, displayWeight: Double?
+  public var paragraphLineHeight: Double?
+  /// Letter spacing in em, for every style.
+  public var tracking: Double?
+  public init(name: String, modes: [DietMode] = [.light, .dark], light: [String: DietRGBA] = [:], dark: [String: DietRGBA] = [:],
+              radius: [String: CGFloat] = [:], uiFile: String? = nil, titleFile: String? = nil, displayFile: String? = nil,
+              uiWeight: Double? = nil, boldWeight: Double? = nil, titleWeight: Double? = nil, displayWeight: Double? = nil,
+              paragraphLineHeight: Double? = nil, tracking: Double? = nil) {
+    self.name = name; self.modes = modes; self.light = light; self.dark = dark; self.radius = radius
+    self.uiFile = uiFile; self.titleFile = titleFile; self.displayFile = displayFile
+    self.uiWeight = uiWeight; self.boldWeight = boldWeight; self.titleWeight = titleWeight; self.displayWeight = displayWeight
+    self.paragraphLineHeight = paragraphLineHeight; self.tracking = tracking
   }
 }
 
@@ -94,14 +121,17 @@ public struct DietTheme: Sendable {
 
   public init(_ s: DietSettings = DietSettings(), systemDark: Bool = false) {
     settings = s
-    let isDark = s.mode == .dark || s.mode == .tintedDark || (s.mode == .system && systemDark)
+    let sys = s.system
+    let isDark = sys.flatMap { $0.modes.count == 1 ? $0.modes[0] == .dark : nil }
+      ?? (s.mode == .dark || s.mode == .tintedDark || (s.mode == .system && systemDark))
     self.isDark = isDark
-    let tinted = s.mode == .tintedLight || s.mode == .tintedDark
+    let tinted = sys == nil && (s.mode == .tintedLight || s.mode == .tintedDark)
     var c = isDark ? DietTokens.dark : DietTokens.light
-    let palette = DietTokens.themes[s.theme].flatMap { DietTokens.palettes[$0] }
-    let acc = s.accent.map { isDark ? $0.dark : $0.light } ?? palette.map { isDark ? $0.accentDark : $0.accentLight } ?? c["accent"]!
+    if let sys { for (k, v) in isDark ? sys.dark : sys.light where c[k] != nil { c[k] = v } }
+    let palette = sys != nil ? nil : DietTokens.themes[s.theme].flatMap { DietTokens.palettes[$0] }
+    let acc = sys != nil ? c["accent"]! : s.accent.map { isDark ? $0.dark : $0.light } ?? palette.map { isDark ? $0.accentDark : $0.accentLight } ?? c["accent"]!
     c["accent"] = acc
-    if s.accent != nil || palette != nil { c["on-accent"] = DietTheme.on(acc) }
+    if sys == nil, s.accent != nil || palette != nil { c["on-accent"] = DietTheme.on(acc) }
     if tinted {
       let mode = isDark ? "dark" : "light"
       let tc = s.tint.map { isDark ? $0.dark : $0.light } ?? palette.map { isDark ? $0.tintDark : $0.tintLight }
@@ -119,7 +149,9 @@ public struct DietTheme: Sendable {
                         positiveWash: DietTheme.mix(c["positive"]!, 0.14, c["bg"]!).color, warningWash: DietTheme.mix(c["warning"]!, 0.14, c["bg"]!).color,
                         negativeWash: DietTheme.mix(c["negative"]!, 0.14, c["bg"]!).color, infoWash: DietTheme.mix(c["info"]!, 0.14, c["bg"]!).color,
                         segment: isDark ? k("wash-strong") : k("raised"))
-    radius = DietRadius(values: DietTokens.radius[s.radius] ?? DietTokens.radius[DietTokens.radiusDefault]!)
+    var r = DietTokens.radius[s.radius] ?? DietTokens.radius[DietTokens.radiusDefault]!
+    if let sys { for (i, role) in ["control", "field", "card", "sheet"].enumerated() { if let v = sys.radius[role] { r[i] = v } } }
+    radius = DietRadius(values: r)
   }
 
   /// Black or white, whichever reads on the colour (as the CSS does).
@@ -240,21 +272,25 @@ public extension DietTheme {
       let size = f.sizes[step] ?? 20
       let caps = settings.displayCaps || f.capsOnly
       let cut = (caps ? "caps" : "standard") + (settings.displayItalic ? "-italic" : "")
-      let file = f.cuts[cut] ?? f.cuts[caps ? "caps" : "standard"] ?? f.cuts.values.first!
-      return (size, DietTokens.displayLineHeights[step] ?? size, f.tracking * size, DietFonts.font(file: file, size: size, fallbackWeight: .black), DietFonts.naturalLineHeight(file: file, size: size))
+      let sys = settings.system
+      let file = sys?.displayFile ?? f.cuts[cut] ?? f.cuts[caps ? "caps" : "standard"] ?? f.cuts.values.first!
+      let axes: [String: Double] = sys?.displayFile != nil ? ["wght": sys?.displayWeight ?? Double(f.weight)] : [:]
+      return (size, DietTokens.displayLineHeights[step] ?? size, (sys?.tracking ?? f.tracking) * size, DietFonts.font(file: file, size: size, axes: axes, fallbackWeight: .black), DietFonts.naturalLineHeight(file: file, size: size, axes: axes))
     }
-    let face = uiFace, size = CGFloat(s.number)
+    let face = uiFace, size = CGFloat(s.number), sys = settings.system
+    let uiFile = sys?.uiFile ?? face.file
     if s.isTitle {
-      let axes: [String: Double] = ["wght": DietTokens.titleWeight, "opsz": Double(size)]
-      return (size, size * DietTokens.titleLineHeight, (face.title[s.number] ?? -0.03) * size,
-              DietFonts.font(file: face.file, size: size, axes: axes, fallbackWeight: .bold), DietFonts.naturalLineHeight(file: face.file, size: size, axes: axes))
+      let file = sys?.titleFile ?? uiFile
+      let axes: [String: Double] = ["wght": sys?.titleWeight ?? DietTokens.titleWeight, "opsz": Double(size)]
+      return (size, size * DietTokens.titleLineHeight, (sys?.tracking ?? face.title[s.number] ?? -0.03) * size,
+              DietFonts.font(file: file, size: size, axes: axes, fallbackWeight: .bold), DietFonts.naturalLineHeight(file: file, size: size, axes: axes))
     }
-    let w = s.isBold ? DietTokens.uiWeights.bold : DietTokens.uiWeights.regular
+    let w = s.isBold ? (sys?.boldWeight ?? DietTokens.uiWeights.bold) : (sys?.uiWeight ?? DietTokens.uiWeights.regular)
     let axes: [String: Double] = ["wght": w, "opsz": Double(size)]
-    let natural = DietFonts.naturalLineHeight(file: face.file, size: size, axes: axes)
+    let natural = DietFonts.naturalLineHeight(file: uiFile, size: size, axes: axes)
     // UI text: the typeface's own default line height (CSS "normal", Figma "Auto").
-    return (size, natural, (face.ui[s.number] ?? -0.02) * size,
-            DietFonts.font(file: face.file, size: size, axes: axes, fallbackWeight: s.isBold ? .semibold : .regular), natural)
+    return (size, natural, (sys?.tracking ?? face.ui[s.number] ?? -0.02) * size,
+            DietFonts.font(file: uiFile, size: size, axes: axes, fallbackWeight: s.isBold ? .semibold : .regular), natural)
   }
 }
 
@@ -264,7 +300,7 @@ struct DietTextModifier: ViewModifier {
   func body(content: Content) -> some View {
     let m = theme.metrics(style)
     // Line boxes as in CSS: UI text the typeface's default, titles 1.2, display its own; body copy (para) 1.5.
-    let target = para && !style.isDisplay && !style.isTitle ? m.size * DietTokens.paragraphLineHeight : m.lineHeight
+    let target = para && !style.isDisplay && !style.isTitle ? m.size * (theme.settings.system?.paragraphLineHeight ?? DietTokens.paragraphLineHeight) : m.lineHeight
     content
       .font(m.font)
       .tracking(m.tracking)
