@@ -155,7 +155,7 @@ w(`.button:active { transform: scale(var(--press-m)); } .button.s:active { trans
 w(`.button .icon { font-size: 20px; }`);
 w(`.row { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); min-height: var(--touch); color: inherit; text-decoration: none; }`);
 w(`.row > :not(.fill):not(.text), .field > :not(.fill), .button > * { flex-shrink: 0; }`);
-w(`.row > .text { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 1 0; min-width: 0; }`);
+w(`.row > .text { display: flex; flex-direction: column; gap: var(--space-2); flex: 1 1 0; min-width: 0; }`);
 w(`.card { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }`);
 w(`.card.divided > * + * { border-top: 1px solid var(--line); }`);
 w(`.field { height: var(--control-m); border-radius: var(--radius-field); background: var(--input); box-shadow: inset 0 0 0 1px var(--line); border: 0; padding: 0 var(--space-12); color: var(--text); font: 400 16px/1 var(--ui-font); letter-spacing: var(--track-ui-16); width: 100%; outline: none; appearance: none; }`);
