@@ -263,8 +263,8 @@ struct DietTextModifier: ViewModifier {
   @Environment(\.dietTheme) private var theme
   func body(content: Content) -> some View {
     let m = theme.metrics(style)
-    // Line boxes as in CSS: UI text the typeface's default, titles 1.2, display its own, paragraphs 1.5.
-    let target = para ? m.size * DietTokens.paragraphLineHeight : m.lineHeight
+    // Line boxes as in CSS: UI text the typeface's default, titles 1.2, display its own; body copy (para) 1.5.
+    let target = para && !style.isDisplay && !style.isTitle ? m.size * DietTokens.paragraphLineHeight : m.lineHeight
     content
       .font(m.font)
       .tracking(m.tracking)
@@ -275,7 +275,7 @@ struct DietTextModifier: ViewModifier {
 }
 
 public extension View {
-  /// A Diet DS text style. para: wrapping text at 1.5 line height.
+  /// A Diet DS text style. para: body copy, UI styles at 1.5 line height (titles and display keep theirs).
   func dietText(_ style: DietTextStyle, para: Bool = false) -> some View { modifier(DietTextModifier(style: style, para: para)) }
 }
 

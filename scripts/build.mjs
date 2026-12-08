@@ -128,7 +128,7 @@ w(`* { box-sizing: border-box; }`);
 w(`input, select, textarea, button { accent-color: var(--accent); }\n`);
 
 // Text styles
-w(`/* Text: one class per style. Add .para for text that wraps. */`);
+w(`/* Text: one class per style. Add .para to body copy (sentences people read): UI text gets paragraph line height; titles and display keep theirs. */`);
 for (const v of t.type.ui.sizes) {
   w(`.ui${v} { font: ${t.type.ui.weights.regular} ${v}px/${t.type.ui.lineHeight} var(--ui-font); letter-spacing: var(--track-ui-${v}); }`);
   w(`.ui${v}b { font: ${t.type.ui.weights.bold} ${v}px/${t.type.ui.lineHeight} var(--ui-font); letter-spacing: var(--track-ui-${v}); }`);
@@ -137,7 +137,7 @@ for (const v of t.type.title.sizes)
   w(`.title${v} { font: ${t.type.title.weight} ${v}px/${t.type.title.lineHeight} var(--ui-font); letter-spacing: var(--track-title-${v}); }`);
 for (const k of t.type.display.steps)
   w(`.display${k} { font-family: var(--display-font); font-weight: var(--display-weight); font-size: var(--display-${k}); line-height: ${lh[k]}px; letter-spacing: var(--display-tracking); }`);
-w(`.para { line-height: ${t.type.ui.paragraphLineHeight}; }`);
+w(`.para:is(${t.type.ui.sizes.flatMap(v => [`.ui${v}`, `.ui${v}b`]).join(', ')}) { line-height: ${t.type.ui.paragraphLineHeight}; }`);
 w(`.muted { color: var(--text-muted); } .faint { color: var(--text-faint); } .off { color: var(--text-off); }\n`);
 
 // Icons

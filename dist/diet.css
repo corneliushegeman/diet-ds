@@ -1063,7 +1063,7 @@ p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul,
 * { box-sizing: border-box; }
 input, select, textarea, button { accent-color: var(--accent); }
 
-/* Text: one class per style. Add .para for text that wraps. */
+/* Text: one class per style. Add .para to body copy (sentences people read): UI text gets paragraph line height; titles and display keep theirs. */
 .ui12 { font: 400 12px/normal var(--ui-font); letter-spacing: var(--track-ui-12); }
 .ui12b { font: 600 12px/normal var(--ui-font); letter-spacing: var(--track-ui-12); }
 .ui14 { font: 400 14px/normal var(--ui-font); letter-spacing: var(--track-ui-14); }
@@ -1088,7 +1088,7 @@ input, select, textarea, button { accent-color: var(--accent); }
 .display700 { font-family: var(--display-font); font-weight: var(--display-weight); font-size: var(--display-700); line-height: 60px; letter-spacing: var(--display-tracking); }
 .display800 { font-family: var(--display-font); font-weight: var(--display-weight); font-size: var(--display-800); line-height: 68px; letter-spacing: var(--display-tracking); }
 .display900 { font-family: var(--display-font); font-weight: var(--display-weight); font-size: var(--display-900); line-height: 76px; letter-spacing: var(--display-tracking); }
-.para { line-height: 1.5; }
+.para:is(.ui12, .ui12b, .ui14, .ui14b, .ui16, .ui16b, .ui18, .ui18b, .ui20, .ui20b) { line-height: 1.5; }
 .muted { color: var(--text-muted); } .faint { color: var(--text-faint); } .off { color: var(--text-off); }
 
 .icon { font-family: var(--icon-font); font-weight: normal; font-style: normal; line-height: 1; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';

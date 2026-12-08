@@ -287,7 +287,7 @@ a { color: var(--text); }
   for (const v of [...ty.title.sizes].reverse()) rows.push([`title${v}`, `<span class="title${v}">Saturday games</span>`, `${v} · 700 · ${ty.title.lineHeight}`, 'Section and card headings']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}b`, `<span class="ui${v}b">Saturday market</span>`, `${v} · 600 · 100 %`, 'Labels, buttons, values']);
   for (const v of [...ty.ui.sizes].reverse()) rows.push([`ui${v}`, `<span class="ui${v}">Opens at 9 am</span>`, `${v} · 400 · 100 %`, 'Details, secondary text']);
-  rows.push(['+ para', `<span class="ui16 para">Stalls open at 9 and close when the bread runs out. Bring your own bags.</span>`, 'line height 1.5', 'Any text that can wrap']);
+  rows.push(['+ para', `<span class="ui16 para">Stalls open at 9 and close when the bread runs out. Bring your own bags.</span>`, 'line height 1.5', 'Body copy: sentences people read']);
   $('t-type').innerHTML = `<tr><th>Class</th><th>Sample</th><th>Size · weight · line</th><th>Use</th></tr>` + rows.map(r => `<tr><td><code>${r[0]}</code></td><td style="max-width:420px">${r[1]}</td><td class="ui14 c-text-muted">${r[2]}</td><td class="ui14 c-text-muted">${r[3]}</td></tr>`).join('');
 
   // ---- colour

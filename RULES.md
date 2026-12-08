@@ -38,7 +38,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | `display100`–`display900` | Screen titles, the brand, big numbers. At most one display size per screen region. |
 | `title20`–`title40` | Section and card headings. |
 | `ui12`–`ui20`, bold `ui12b`–`ui20b` | Everything else: labels, buttons, rows, values. |
-| add `para` | Any text that can wrap to a second line. |
+| add `para` | Body copy: sentences people read. Headings, labels and display text that wrap don't take it. |
 
 | Id | Rule |
 |---|---|

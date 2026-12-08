@@ -160,7 +160,7 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
     private fun family(file: String, weight: Int, axes: Map<String, Float>, fallback: FontFamily): FontFamily =
         families.getOrPut("$file/$weight/$axes") { fonts?.font(file, weight, axes)?.let { FontFamily(it) } ?: fallback }
 
-    /** The text style for a Diet DS style. para: wrapping text at 1.5 line height. */
+    /** The text style for a Diet DS style. para: body copy, UI styles at 1.5 line height (titles and display keep theirs). */
     fun textStyle(s: DietTextStyle, para: Boolean = false): TextStyle {
         val trim = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
         if (s.kind == 2) {
@@ -176,7 +176,7 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
         val weight = if (s.kind == 1) DietTokens.TITLE_WEIGHT else if (s.bold) DietTokens.UI_BOLD else DietTokens.UI_REGULAR
         val tracking = if (s.kind == 1) face.title[s.size] ?: -0.03f else face.ui[s.size] ?: -0.02f
         // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto"), read from the font at build time.
-        val lh: Float = if (para) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (face.normal[s.size] ?: (size * 1.2f)) / size
+        val lh: Float = if (para && s.kind == 0) DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (face.normal[s.size] ?: (size * 1.2f)) / size
         val fallback = if (face.serif) FontFamily.Serif else FontFamily.SansSerif
         return TextStyle(fontFamily = family(face.file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
             fontSize = size.sp, letterSpacing = tracking.em, lineHeight = (size * lh).sp, lineHeightStyle = trim)
