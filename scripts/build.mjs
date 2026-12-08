@@ -270,6 +270,8 @@ await import('./build-native.mjs');
 .menu { display: flex; flex-direction: column; padding: var(--space-4); background: var(--raised); border-radius: var(--radius-card); box-shadow: var(--menu-shadow); min-width: 200px; }
 .menu > * { display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-m); padding: 0 var(--space-12); border-radius: var(--radius-control); }
 .dialog { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24); background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); max-width: 400px; }
+/* Title over sublabel in a dialog, sheet or empty state: wrap them in .text. 8 px between them; the container's own gap (16 px in a dialog) stays between the text and the actions. RULES L13. */
+.dialog > .text, .sheet > .text, .empty > .text { display: flex; flex-direction: column; gap: var(--space-8); }
 /* Content */
 .message { display: flex; } .message.out { justify-content: flex-end; }
 .bubble { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-card); background: var(--surface); max-width: 280px; }

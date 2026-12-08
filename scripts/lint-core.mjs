@@ -88,10 +88,12 @@ export function lintHTML(raw, cssText) {
     if (parent?.horiz && cls.includes('fill-w')) add(t.index, 'L11', 'full width inside a row pushes its neighbours out: use fill');
     const size = cls.map(c => (c.match(/^ui(\d+)b?$/) || c.match(/^title(\d+)$/) || c.match(/^display(\d)00$/) || [])[0]).find(Boolean);
     if (parent?.horiz && size) (parent.sizes = parent.sizes || new Set()).add(size.replace(/b$/, ''));
+    // L13: a title or sublabel straight inside a dialog, sheet or empty state: wrap them in .text (8 px between).
+    if (parent?.textBox && size) add(t.index, 'L13', `text straight inside .${parent.textBox}: wrap the title and sublabel in .text`);
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');
-    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), horiz: ['h', 'row', 'button', 'field', 'segmented', 'tag'].some(c => cls.includes(c)), base: cls.includes('base'), at: t.index, sidePad: sidePad(cls, attrs) });
+    if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), horiz: ['h', 'row', 'button', 'field', 'segmented', 'tag'].some(c => cls.includes(c)), base: cls.includes('base'), at: t.index, sidePad: sidePad(cls, attrs), textBox: ['dialog', 'sheet', 'empty'].find(c => cls.includes(c)) });
   }
 
   // W10/W11: a paragraph straight after a heading or a title/display element.

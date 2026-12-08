@@ -2,7 +2,7 @@
 package com.dietdesignsystem.ds
 
 object DietTokens {
-    const val VERSION = "0.4.0"
+    const val VERSION = "0.4.1"
     val space = listOf(0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80)
     val control = mapOf("s" to 32, "m" to 40, "l" to 56)
     const val TOUCH = 44
