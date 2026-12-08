@@ -73,16 +73,18 @@ public struct DietSystem: Sendable {
   public var uiFile: String?, titleFile: String?, displayFile: String?
   public var uiWeight: Double?, boldWeight: Double?, titleWeight: Double?, displayWeight: Double?
   public var paragraphLineHeight: Double?
+  /// UI and title line heights, as a multiple of the size (nil: the typeface's default, and 1.2 for titles).
+  public var lineHeight: Double?, titleLineHeight: Double?
   /// Letter spacing in em, for every style.
   public var tracking: Double?
   public init(name: String, modes: [DietMode] = [.light, .dark], light: [String: DietRGBA] = [:], dark: [String: DietRGBA] = [:],
               radius: [String: CGFloat] = [:], uiFile: String? = nil, titleFile: String? = nil, displayFile: String? = nil,
               uiWeight: Double? = nil, boldWeight: Double? = nil, titleWeight: Double? = nil, displayWeight: Double? = nil,
-              paragraphLineHeight: Double? = nil, tracking: Double? = nil) {
+              paragraphLineHeight: Double? = nil, lineHeight: Double? = nil, titleLineHeight: Double? = nil, tracking: Double? = nil) {
     self.name = name; self.modes = modes; self.light = light; self.dark = dark; self.radius = radius
     self.uiFile = uiFile; self.titleFile = titleFile; self.displayFile = displayFile
     self.uiWeight = uiWeight; self.boldWeight = boldWeight; self.titleWeight = titleWeight; self.displayWeight = displayWeight
-    self.paragraphLineHeight = paragraphLineHeight; self.tracking = tracking
+    self.paragraphLineHeight = paragraphLineHeight; self.lineHeight = lineHeight; self.titleLineHeight = titleLineHeight; self.tracking = tracking
   }
 }
 
@@ -282,14 +284,14 @@ public extension DietTheme {
     if s.isTitle {
       let file = sys?.titleFile ?? uiFile
       let axes: [String: Double] = ["wght": sys?.titleWeight ?? DietTokens.titleWeight, "opsz": Double(size)]
-      return (size, size * DietTokens.titleLineHeight, (sys?.tracking ?? face.title[s.number] ?? -0.03) * size,
+      return (size, size * (sys?.titleLineHeight ?? DietTokens.titleLineHeight), (sys?.tracking ?? face.title[s.number] ?? -0.03) * size,
               DietFonts.font(file: file, size: size, axes: axes, fallbackWeight: .bold), DietFonts.naturalLineHeight(file: file, size: size, axes: axes))
     }
     let w = s.isBold ? (sys?.boldWeight ?? DietTokens.uiWeights.bold) : (sys?.uiWeight ?? DietTokens.uiWeights.regular)
     let axes: [String: Double] = ["wght": w, "opsz": Double(size)]
     let natural = DietFonts.naturalLineHeight(file: uiFile, size: size, axes: axes)
     // UI text: the typeface's own default line height (CSS "normal", Figma "Auto").
-    return (size, natural, (sys?.tracking ?? face.ui[s.number] ?? -0.02) * size,
+    return (size, sys?.lineHeight.map { $0 * size } ?? natural, (sys?.tracking ?? face.ui[s.number] ?? -0.02) * size,
             DietFonts.font(file: uiFile, size: size, axes: axes, fallbackWeight: s.isBold ? .semibold : .regular), natural)
   }
 }

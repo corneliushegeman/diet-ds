@@ -107,6 +107,8 @@ data class DietSystem(
     val uiFile: String? = null, val titleFile: String? = null, val displayFile: String? = null,
     val uiWeight: Int? = null, val boldWeight: Int? = null, val titleWeight: Int? = null, val displayWeight: Int? = null,
     val paragraphLineHeight: Float? = null,
+    /** UI and title line heights, as a multiple of the size (null: the typeface's default, and 1.2 for titles). */
+    val lineHeight: Float? = null, val titleLineHeight: Float? = null,
     val tracking: Float? = null,
 )
 
@@ -200,7 +202,7 @@ class DietTheme(val settings: DietSettings, val isDark: Boolean, val colors: Die
         // UI text keeps the typeface's own default line height (CSS "normal", Figma "Auto"), read from the font at build time.
         // An own system's typeface: measured when it is one of Diet DS's; otherwise its UI line height is the usual 1.2.
         val normal = (if (file == face.file) face else DietTokens.uiFaces.values.firstOrNull { it.file == file })?.normal?.get(s.size)
-        val lh: Float = if (para && s.kind == 0) sys?.paragraphLineHeight ?: DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) DietTokens.TITLE_LINE_HEIGHT else (normal ?: (size * 1.2f)) / size
+        val lh: Float = if (para && s.kind == 0) sys?.paragraphLineHeight ?: DietTokens.PARAGRAPH_LINE_HEIGHT else if (s.kind == 1) sys?.titleLineHeight ?: DietTokens.TITLE_LINE_HEIGHT else sys?.lineHeight ?: ((normal ?: (size * 1.2f)) / size)
         val fallback = if (face.serif) FontFamily.Serif else FontFamily.SansSerif
         return TextStyle(fontFamily = family(file, weight, mapOf("wght" to weight.toFloat(), "opsz" to size), fallback), fontWeight = FontWeight(weight),
             fontSize = size.sp, letterSpacing = tracking.em, lineHeight = (size * lh).sp, lineHeightStyle = trim)
