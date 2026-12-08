@@ -10,6 +10,18 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.4.2
+
+Looks different (serif UI typefaces only):
+- Literata, Newsreader and Source Serif 4 now sit centred in buttons, tags and fields. Their vertical metrics were re-cut so the middle of the capitals is the middle of the line box, as in the sans faces. Total line height is unchanged; no glyph changed. Literata moves up about 1.4 px at 16 px, Newsreader down about 1.6 px, Source Serif 4 up about 0.2 px.
+- Sans typefaces are unchanged.
+
+New:
+- `tests/ui-fonts/check.mjs`: fails if any UI typeface's capitals sit more than 0.02 em from the middle of a control (design metrics at 12, 14 and 16 px optical sizes, regular and bold).
+- Specimen: a tag, a button and a large button in every UI typeface, light and dark.
+
+Apps using the native fonts: rebuild them with `scripts/native-fonts.sh`; the published font zip predates this change.
+
 ## 0.4.1
 
 New:
