@@ -10,6 +10,19 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.5.0
+
+Looks different:
+- Hover: secondary and tertiary buttons, including every icon button, take a `wash` fill under a mouse (`state.hover`; only on devices that hover). On a toast they take the other mode's wash (`--wash-inverse`). Primary buttons are unchanged (see #13).
+- Touch: on a coarse pointer every button reaches a 44 px hit area (`--touch`) without changing how it looks.
+- `.button.icon` no longer clips (`overflow: visible`); it used to inherit `overflow: hidden` from `.icon`.
+
+New:
+- RULES U17: an icon that does something is a `button icon`, at least 32 px to see and 44 px to touch. Lint U17 flags a bare icon with a click handler, `role="button"`, `aria-label` or `tabindex`; a button or link holding only an icon without `.button`; and an icon button drawn under 32 px.
+- Dismiss pattern: `.button.icon.s.tertiary` with `close` at the end of a dialog header row (`.h start` + `.text fill`), a banner or a toast; `.tag.chip.removable` holds one.
+- Stepper: `.stepper` with two `.button.icon.s.tertiary` and a `.value`.
+- `tests/icons/check.mjs`: size, hover fill, touch hit area. `tests/lint`: U17 fixtures.
+
 ## 0.4.2
 
 Looks different (serif UI typefaces only):

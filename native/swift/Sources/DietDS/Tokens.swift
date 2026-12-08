@@ -2,7 +2,7 @@
 import CoreGraphics
 
 public enum DietTokens {
-  public static let version = "0.4.2"
+  public static let version = "0.5.0"
   public static let space: [CGFloat] = [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80]
   public static let control: [String: CGFloat] = ["s": 32, "m": 40, "l": 56]
   public static let touch: CGFloat = 44
@@ -16,6 +16,7 @@ public enum DietTokens {
   public static let menuSampleStroke: CGFloat = 2
   public static let menuIconSample = "folder"
   public static let highlightRole = "wash"
+  public static let hoverRole = "wash"
   public static let press: [String: CGFloat] = ["s": 0.965, "m": 0.975, "l": 0.99]
   public static let raisedShadow: [DietShadow] = [DietShadow(x: 0, y: 8, blur: 64, color: DietRGBA(0.0, 0.0, 0.0, 0.16)), DietShadow(x: 0, y: 4, blur: 32, color: DietRGBA(0.0, 0.0, 0.0, 0.12))]
   public static let menuShadow: [DietShadow] = [DietShadow(x: 0, y: 2, blur: 8, color: DietRGBA(0.0, 0.0, 0.0, 0.1)), DietShadow(x: 0, y: 8, blur: 24, color: DietRGBA(0.0, 0.0, 0.0, 0.12))]

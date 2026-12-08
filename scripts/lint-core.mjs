@@ -88,12 +88,24 @@ export function lintHTML(raw, cssText) {
     if (parent?.horiz && cls.includes('fill-w')) add(t.index, 'L11', 'full width inside a row pushes its neighbours out: use fill');
     const size = cls.map(c => (c.match(/^ui(\d+)b?$/) || c.match(/^title(\d+)$/) || c.match(/^display(\d)00$/) || [])[0]).find(Boolean);
     if (parent?.horiz && size) (parent.sizes = parent.sizes || new Set()).add(size.replace(/b$/, ''));
+    // U17: an icon that does something (click handler, role=button, label, tab stop) must be in a button or link.
+    if (cls.includes('icon') && !cls.includes('button') && /\b(onclick|role\s*=\s*"button"|aria-label|tabindex)\b/i.test(attrs) && !stack.some(s => s.name === 'button' || s.name === 'a'))
+      add(t.index, 'U17', 'icon that does something is not a button: use a button icon (32 px to see, 44 px to touch)');
+    // U17: a .button.icon drawn under 32 px.
+    if (cls.includes('button') && cls.includes('icon') && /(width|height)\s*:\s*([12]?\d|3[01])px/i.test((attrs.match(/style\s*=\s*"([^"]*)"/i) || [, ''])[1]))
+      add(t.index, 'U17', 'icon button under 32 px: use .button.icon.s (32 px) or larger');
     // L13: a title or sublabel straight inside a dialog, sheet or empty state: wrap them in .text (8 px between).
     if (parent?.textBox && size) add(t.index, 'L13', `text straight inside .${parent.textBox}: wrap the title and sublabel in .text`);
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');
     if (!self && !voids.has(name.toLowerCase())) stack.push({ name: name.toLowerCase(), surf, card: cls.includes('card'), row: cls.includes('h'), horiz: ['h', 'row', 'button', 'field', 'segmented', 'tag'].some(c => cls.includes(c)), base: cls.includes('base'), at: t.index, sidePad: sidePad(cls, attrs), textBox: ['dialog', 'sheet', 'empty'].find(c => cls.includes(c)) });
+  }
+
+  // U17: a button or link that holds only an icon but is not a .button (no size, no hit area).
+  for (const m of src.matchAll(/<(button|a)\b([^>]*)>\s*<span[^>]*class="[^"]*\bicon\b[^"]*"[^>]*>[^<]*<\/span>\s*<\/\1>/gi)) {
+    const c = (m[2].match(/class\s*=\s*"([^"]*)"/i) || [, ''])[1].split(/\s+/);
+    if (!c.includes('button')) add(m.index, 'U17', `${m[1]} holding only an icon without .button icon: under 32 px and no touch area`);
   }
 
   // W10/W11: a paragraph straight after a heading or a title/display element.

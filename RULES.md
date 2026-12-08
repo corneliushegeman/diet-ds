@@ -102,6 +102,7 @@ These are the defaults. Each one is wrong here even when every value in it is a 
 | U14 | Copy that explains the screen. See §8. |
 | U15 | Placeholder names like John Doe or Jane Smith, and lorem ipsum. |
 | U16 | A coloured outline to show a state or category. Use a coloured fill with white text, or coloured text. A grey outline is fine. |
+| U17 | A bare icon that does something. An icon that acts (close, remove, step, open) is a `button icon` (`.button.icon.s.tertiary` for a dismiss), or sits inside a button or link: at least 32 px to see, and 44 px to touch, which the button provides. |
 
 If you need something and the system does not have it, say so. Name the need,
 build it from tokens and stacks, and flag it as new. Building it quietly is the
@@ -125,6 +126,8 @@ you can edit like any other. In HTML it is one class on the outer element.
 | A category | `tag` |
 | On top of the page | `sheet` (the only `raised` with a shadow) |
 | An icon that needs a shape | `holder` (sizes 32–80, icon half; `square` for the field radius) |
+| Close, dismiss, remove | `button icon s tertiary` with the `close` glyph: at the end of a dialog's header row (`.h start` with `.text fill`), a banner or a toast; inside a `tag chip removable` |
+| A number to step | `stepper`: `button icon s tertiary` (`remove`), `value`, `button icon s tertiary` (`add`) |
 
 ## 8. Content
 
