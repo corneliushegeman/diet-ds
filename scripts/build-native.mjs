@@ -60,6 +60,10 @@ public enum DietTokens {
   public static let iconSizes: [CGFloat] = [${t.size.icon.join(', ')}]
   public static let holderSizes: [CGFloat] = [${t.size.holder.sizes.join(', ')}]
   public static let opacityDisabled: Double = ${t.opacity.disabled}
+  public static let menuMaxRows: Int = ${t.menu.maxRows}
+  public static let menuLayer: Double = ${t.menu.layer}
+  public static let menuOptionText = "${t.menu.optionText}"
+  public static let highlightRole = "${t.state.highlight}"
   public static let press: [String: CGFloat] = [${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}": ${v}`).join(', ')}]
   public static let raisedShadow: [DietShadow] = [${shadow.map(s => `DietShadow(x: ${s.x}, y: ${s.y}, blur: ${s.blur}, color: ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')}]
   public static let menuShadow: [DietShadow] = [${menuShadow.map(s => `DietShadow(x: ${s.x}, y: ${s.y}, blur: ${s.blur}, color: ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')}]
@@ -118,6 +122,10 @@ object DietTokens {
     val iconSizes = listOf(${t.size.icon.join(', ')})
     val holderSizes = listOf(${t.size.holder.sizes.join(', ')})
     const val OPACITY_DISABLED = ${t.opacity.disabled}f
+    const val MENU_MAX_ROWS = ${t.menu.maxRows}
+    const val MENU_LAYER = ${t.menu.layer}f
+    const val MENU_OPTION_TEXT = "${t.menu.optionText}"
+    const val HIGHLIGHT_ROLE = "${t.state.highlight}"
     val press = mapOf(${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}" to ${v}f`).join(', ')})
     val raisedShadow = listOf(${shadow.map(s => `DietShadow(${s.x}f, ${s.y}f, ${s.blur}f, ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')})
     val menuShadow = listOf(${menuShadow.map(s => `DietShadow(${s.x}f, ${s.y}f, ${s.blur}f, ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')})

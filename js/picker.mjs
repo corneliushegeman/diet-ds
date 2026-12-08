@@ -12,6 +12,7 @@
 //            through options.loadFont(family) (default: the browser's FontFace loading via document.fonts).
 
 const SEARCH_AT = 12; // 'auto' search: lists longer than this get a search field
+const OPTION_TEXT = 'ui16'; // tokens.menu.optionText; the build writes the token's value into dist/picker.mjs
 let uid = 0;
 
 // Colourway options from tokens (diet.tokens.json). Labels default to the theme name in sentence case.
@@ -97,7 +98,7 @@ export function picker(root, opts) {
     return null;
   }
   function labelNode(opt, inList) {
-    const l = el('span', 'picker-label ui16 fill', opt.label);
+    const l = el('span', `picker-label ${OPTION_TEXT} fill`, opt.label);
     if (opt.sample?.font) {
       l.dataset.font = opt.sample.font;
       if (!inList) applyFont(l); // the chosen one shows on the trigger straight away
@@ -108,7 +109,7 @@ export function picker(root, opts) {
   function renderTrigger() {
     const opt = o.options.find(x => x.value === value);
     trigger.replaceChildren();
-    if (!opt) { trigger.append(el('span', 'picker-label ui16 fill c-text-faint', o.placeholder ?? '')); return; }
+    if (!opt) { trigger.append(el('span', `picker-label ${OPTION_TEXT} fill c-text-faint`, o.placeholder ?? '')); return; }
     const s = sample(opt); if (s) trigger.append(s);
     trigger.append(labelNode(opt, false));
   }

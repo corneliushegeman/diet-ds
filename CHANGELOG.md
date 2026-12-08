@@ -10,6 +10,16 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.3.1
+
+Nothing looks different. The picker's four values are now tokens (they were set in 0.3.0 without one):
+- `state.highlight`: `wash`, the row under the pointer or keyboard in a menu.
+- `menu.maxRows`: 8, rows shown before a menu list scrolls (CSS `--menu-rows`).
+- `menu.layer`: 1, stacking order above the page (CSS `--layer-menu`).
+- `menu.optionText`: `ui16`, the text style of an option's label, typeface samples included.
+
+SwiftUI and Compose token files carry them too (`menuMaxRows`, `menuLayer`, `menuOptionText`, `highlightRole`).
+
 ## 0.3.0
 
 New:
