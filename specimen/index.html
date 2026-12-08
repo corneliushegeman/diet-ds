@@ -12,7 +12,8 @@
     <div class="title20">Diet DS</div>
     <label class="v gap-8"><span class="ui14 c-text-muted">Mode</span>
       <div class="segmented" data-set="mode"><button class="ui14b" data-v="light">Light</button><button class="ui14b" data-v="dark">Dark</button></div></label>
-    <label class="v gap-8"><span class="ui14 c-text-muted">Display face</span><select class="field" id="display"></select></label>
+    <div class="v gap-8"><span class="ui14 c-text-muted">Colourway</span><div id="themePick"></div></div>
+    <div class="v gap-8"><span class="ui14 c-text-muted">Display face</span><div id="displayPick"></div></div>
     <label class="v gap-8"><span class="ui14 c-text-muted">Corners</span>
       <div class="segmented" data-set="radius"><button class="ui14b" data-v="square">Square</button><button class="ui14b" data-v="tight">Tight</button><button class="ui14b" data-v="medium">Medium</button><button class="ui14b" data-v="soft">Soft</button><button class="ui14b" data-v="round">Round</button></div></label>
     <label class="v gap-8"><span class="ui14 c-text-muted">Icons</span>
@@ -66,6 +67,20 @@
       </div>
     </section>
 
+    <section class="v gap-16" id="pickers">
+      <div class="title20">Picker</div>
+      <div class="h start gap-24 wrap">
+        <div class="v gap-16 p-24 r-card" data-mode="light" style="width:360px;min-height:480px">
+          <div class="v gap-8"><span class="ui14 c-text-muted">Colourway</span><div class="js-theme"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Display face</span><div class="js-face"></div></div>
+        </div>
+        <div class="v gap-16 p-24 r-card" data-mode="dark" style="width:360px;min-height:480px">
+          <div class="v gap-8"><span class="ui14 c-text-muted">Colourway</span><div class="js-theme"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Display face</span><div class="js-face"></div></div>
+        </div>
+      </div>
+    </section>
+
     <section class="v gap-16">
       <div class="title20">Icons</div>
       <div class="h gap-24 wrap" id="icons"></div>
@@ -92,14 +107,25 @@ function apply() {
 document.querySelectorAll('[data-set] button').forEach(b => b.onclick = () => { state[b.parentNode.dataset.set] = b.dataset.v; apply(); });
 document.querySelectorAll('[data-icon] button').forEach(b => b.onclick = () => { state[b.parentNode.dataset.icon] = b.dataset.v; apply(); });
 iw.oninput = () => { state.weight = iw.value; apply(); };
-fetch('../fonts/display/catalog.json').then(r => r.json()).then(c => {
-  for (const f of c.families) display.add(new Option(f.name, f.key, false, f.key === (state.display || 'mom-jeans')));
-}).catch(() => display.add(new Option('Mom Jeans', 'mom-jeans')));
-display.onchange = () => { state.display = display.value; apply(); };
+window.specimen = { state, apply };
 const roles = ['bg','surface','raised','wash','line','text','text-muted','text-faint','accent','positive','warning','negative','info'];
 swatches.innerHTML = roles.map(r => `<div class="v gap-4"><div class="r-field p-8" style="width:96px;height:64px;background:var(--${r});box-shadow:inset 0 0 0 1px var(--line)"></div><span class="ui12 c-text-muted">${r}</span></div>`).join('');
 icons.innerHTML = ['home','search','favorite','person','settings','add','close','check','delete','edit','share','notifications','calendar_month','photo_camera','mic','play_arrow'].map(n => `<span class="icon icon32">${n}</span>`).join('');
 apply();
+</script>
+<script type="module">
+import { picker, themeOptions, displayFaceOptions } from '../dist/picker.mjs';
+const { state, apply } = window.specimen;
+const [tokens, catalog] = await Promise.all(['../tokens/diet.tokens.json', '../fonts/display/catalog.json'].map(u => fetch(u).then(r => r.json())));
+const themes = themeOptions(tokens), faces = displayFaceOptions(catalog);
+// Sidebar: the specimen's own settings.
+picker(themePick, { label: 'Colourway', options: themes, value: state.theme || 'monochrome',
+  onChange: v => { state.theme = v; document.documentElement.dataset.theme = v; } });
+picker(displayPick, { label: 'Display face', options: faces, value: state.display || 'mom-jeans',
+  onChange: v => { state.display = v; apply(); } });
+// Examples in a light and a dark region.
+for (const n of document.querySelectorAll('#pickers .js-theme')) picker(n, { label: 'Colourway', options: themes, value: 'lemon' });
+for (const n of document.querySelectorAll('#pickers .js-face')) picker(n, { label: 'Display face', options: faces, value: 'mom-jeans' });
 </script>
 </body>
 </html>
