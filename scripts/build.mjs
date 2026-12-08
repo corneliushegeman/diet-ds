@@ -34,7 +34,7 @@ s.push(`  --touch: ${t.size.touch}px;`);
 s.push(`  --raised-shadow: ${t.elevation['raised-shadow']};`);
 s.push(`  --menu-shadow: ${t.elevation['menu-shadow']};`);
 s.push(`  --focus-width: ${t.state.focus.width}px;`, `  --focus-offset: ${t.state.focus.offset}px;`);
-s.push(`  --menu-rows: ${t.menu.maxRows};`, `  --layer-menu: ${t.menu.layer};`);
+s.push(`  --menu-rows: ${t.menu.maxRows};`, `  --layer-menu: ${t.menu.layer};`, `  --sample-stroke: ${t.menu.sampleStroke}px;`);
 s.push(`  --opacity-disabled: ${t.opacity.disabled};`, `  --opacity-pressed: ${t.opacity.pressed};`);
 for (const [k, v] of Object.entries(t.motion.press)) if (!k.startsWith('$') && typeof v === 'number') s.push(`  --press-${k}: ${v};`);
 const faceVars = f => [...Object.entries(f.ui).map(([s, v]) => `--track-ui-${s}: ${v}em;`), ...Object.entries(f.title).map(([s, v]) => `--track-title-${s}: ${v}em;`), `--word-space: ${f.wordSpacing}em;`].join(' ');
@@ -305,11 +305,29 @@ await import('./build-native.mjs');
 .picker-swatch:is([data-mode="tinted-light"], [data-mode="tinted-dark"]) { background: var(--surface); }
 .picker-swatch:is([data-mode="tinted-light"], [data-mode="tinted-dark"]) > span { display: block; width: 50%; height: 100%; background: var(--accent); }
 .picker-empty { padding: var(--space-12); }
-@media (pointer: coarse) { .field.picker-trigger, .picker-option { min-height: var(--touch); } }`);
+@media (pointer: coarse) { .field.picker-trigger, .picker-option { min-height: var(--touch); } }
+/* Mode sample: that mode's background (its own data-mode); system shows light | dark. */
+.picker-mode { position: relative; display: inline-flex; flex: none; width: var(--icon-24); height: var(--icon-24); border-radius: min(var(--radius-field), 6px); overflow: hidden; }
+.picker-mode::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); } /* edge on top of the halves */
+.picker-mode > span { flex: 1 1 0; }
+/* Corner sample: the top-left corner of a shape drawn with that step's card radius, at full size. */
+.picker-corner { position: relative; flex: none; width: var(--icon-24); height: var(--icon-24); overflow: hidden; }
+.picker-corner > span { position: absolute; top: var(--space-2); left: var(--space-2); width: 200%; height: 200%; border-top-left-radius: var(--sample-radius, 0); box-shadow: inset var(--sample-stroke) var(--sample-stroke) 0 0 var(--text); }
+/* Icon family sample: a real glyph in that family, with the page's icon weight, fill and grade (not the chosen row's filled look). */
+.picker-glyph { flex: none; } .picker-option > .picker-glyph { --icon-fill: inherit; }
+/* Groups: a heading over each group's options. */
+.picker-group { display: flex; flex-direction: column; }
+.picker-heading { padding: var(--space-12) var(--space-12) var(--space-4); color: var(--text-muted); }`);
+  // Corner and icon family samples read their step and family from tokens.
+  for (const [k, p] of Object.entries(t.radius.presets)) if (!k.startsWith('$')) add(`.picker-corner[data-radius="${k}"] { --sample-radius: ${typeof p.card === 'number' ? p.card + 'px' : '999px'}; }`);
+  for (const f of t.settings.icon.family.options) add(`.picker-glyph[data-icon-family="${f}"] { --icon-font: 'Diet Symbols ${f}'; }`);
 }
 
 // Behaviour for the patterns that need it, copied as ES modules.
 mkdirSync(join(root, 'dist'), { recursive: true });
 // The option text style comes from tokens.menu.optionText.
-for (const f of ['picker.mjs']) writeFileSync(join(root, 'dist', f), readFileSync(join(root, 'js', f), 'utf8').replace(/const OPTION_TEXT = '[^']*'/, `const OPTION_TEXT = '${t.menu.optionText}'`));
+for (const f of ['picker.mjs']) writeFileSync(join(root, 'dist', f), readFileSync(join(root, 'js', f), 'utf8')
+  .replace(/const OPTION_TEXT = '[^']*'/, `const OPTION_TEXT = '${t.menu.optionText}'`)
+  .replace(/const GROUP_TEXT = '[^']*'/, `const GROUP_TEXT = '${t.menu.groupText}'`)
+  .replace(/const ICON_SAMPLE = '[^']*'/, `const ICON_SAMPLE = '${t.menu.iconSample}'`));
 console.log('dist/picker.mjs copied');
