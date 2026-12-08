@@ -1,0 +1,25 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The tag matches the version in the tokens, and dist is up to date
+        run: |
+          v=$(node -p "require('./tokens/diet.tokens.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} but tokens say $v"; exit 1; }
+          node scripts/build.mjs
+          git diff --exit-code dist
+      - name: Zip and publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          zip -qr "diet-ds-${GITHUB_REF_NAME}.zip" dist fonts tokens RULES.md LICENSE
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v"$" {on=1; next} /^## / {on=0} on' CHANGELOG.md)
+          gh release create "${GITHUB_REF_NAME}" "diet-ds-${GITHUB_REF_NAME}.zip" --title "Diet DS ${GITHUB_REF_NAME#v}" --notes "$notes"

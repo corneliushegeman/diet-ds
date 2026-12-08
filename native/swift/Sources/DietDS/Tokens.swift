@@ -2,7 +2,7 @@
 import CoreGraphics
 
 public enum DietTokens {
-  public static let version = "0.1.0"
+  public static let version = "0.2.0"
   public static let space: [CGFloat] = [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80]
   public static let control: [String: CGFloat] = ["s": 32, "m": 40, "l": 56]
   public static let touch: CGFloat = 44
