@@ -63,6 +63,9 @@ public enum DietTokens {
   public static let menuMaxRows: Int = ${t.menu.maxRows}
   public static let menuLayer: Double = ${t.menu.layer}
   public static let menuOptionText = "${t.menu.optionText}"
+  public static let menuGroupText = "${t.menu.groupText}"
+  public static let menuSampleStroke: CGFloat = ${t.menu.sampleStroke}
+  public static let menuIconSample = "${t.menu.iconSample}"
   public static let highlightRole = "${t.state.highlight}"
   public static let press: [String: CGFloat] = [${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}": ${v}`).join(', ')}]
   public static let raisedShadow: [DietShadow] = [${shadow.map(s => `DietShadow(x: ${s.x}, y: ${s.y}, blur: ${s.blur}, color: ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')}]
@@ -125,6 +128,9 @@ object DietTokens {
     const val MENU_MAX_ROWS = ${t.menu.maxRows}
     const val MENU_LAYER = ${t.menu.layer}f
     const val MENU_OPTION_TEXT = "${t.menu.optionText}"
+    const val MENU_GROUP_TEXT = "${t.menu.groupText}"
+    const val MENU_SAMPLE_STROKE = ${t.menu.sampleStroke}
+    const val MENU_ICON_SAMPLE = "${t.menu.iconSample}"
     const val HIGHLIGHT_ROLE = "${t.state.highlight}"
     val press = mapOf(${Object.entries(t.motion.press).filter(([, v]) => typeof v === 'number').map(([k, v]) => `"${k}" to ${v}f`).join(', ')})
     val raisedShadow = listOf(${shadow.map(s => `DietShadow(${s.x}f, ${s.y}f, ${s.blur}f, ${c(`rgba(${s.color.slice(0, 3).map(v => Math.round(v * 255)).join(',')},${s.color[3]})`)})`).join(', ')})

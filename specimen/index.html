@@ -70,13 +70,19 @@
     <section class="v gap-16" id="pickers">
       <div class="title20">Picker</div>
       <div class="h start gap-24 wrap">
-        <div class="v gap-16 p-24 r-card" data-mode="light" style="width:360px;min-height:480px">
+        <div class="v gap-16 p-24 r-card" data-mode="light" style="width:328px;min-height:720px">
           <div class="v gap-8"><span class="ui14 c-text-muted">Colourway</span><div class="js-theme"></div></div>
           <div class="v gap-8"><span class="ui14 c-text-muted">Display face</span><div class="js-face"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Mode</span><div class="js-mode"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Corners</span><div class="js-radius"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Icons</span><div class="js-icons"></div></div>
         </div>
-        <div class="v gap-16 p-24 r-card" data-mode="dark" style="width:360px;min-height:480px">
+        <div class="v gap-16 p-24 r-card" data-mode="dark" style="width:328px;min-height:720px">
           <div class="v gap-8"><span class="ui14 c-text-muted">Colourway</span><div class="js-theme"></div></div>
           <div class="v gap-8"><span class="ui14 c-text-muted">Display face</span><div class="js-face"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Mode</span><div class="js-mode"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Corners</span><div class="js-radius"></div></div>
+          <div class="v gap-8"><span class="ui14 c-text-muted">Icons</span><div class="js-icons"></div></div>
         </div>
       </div>
     </section>
@@ -114,7 +120,7 @@ icons.innerHTML = ['home','search','favorite','person','settings','add','close',
 apply();
 </script>
 <script type="module">
-import { picker, themeOptions, displayFaceOptions } from '../dist/picker.mjs';
+import { picker, themeOptions, displayFaceOptions, modeOptions, radiusOptions, iconFamilyOptions } from '../dist/picker.mjs';
 const { state, apply } = window.specimen;
 const [tokens, catalog] = await Promise.all(['../tokens/diet.tokens.json', '../fonts/display/catalog.json'].map(u => fetch(u).then(r => r.json())));
 const themes = themeOptions(tokens), faces = displayFaceOptions(catalog);
@@ -126,6 +132,9 @@ picker(displayPick, { label: 'Display face', options: faces, value: state.displa
 // Examples in a light and a dark region.
 for (const n of document.querySelectorAll('#pickers .js-theme')) picker(n, { label: 'Colourway', options: themes, value: 'lemon' });
 for (const n of document.querySelectorAll('#pickers .js-face')) picker(n, { label: 'Display face', options: faces, value: 'mom-jeans' });
+for (const n of document.querySelectorAll('#pickers .js-mode')) picker(n, { label: 'Mode', options: modeOptions(tokens), value: 'system' });
+for (const n of document.querySelectorAll('#pickers .js-radius')) picker(n, { label: 'Corners', options: radiusOptions(tokens), value: 'medium' });
+for (const n of document.querySelectorAll('#pickers .js-icons')) picker(n, { label: 'Icons', options: iconFamilyOptions(tokens), value: 'rounded' });
 </script>
 </body>
 </html>

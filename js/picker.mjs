@@ -6,13 +6,20 @@
 //   const p = picker(el, { label: 'Colourway', options: themeOptions(tokens), value: 'lemon', onChange: v => ... });
 //   p.value; p.set('apple'); p.open(); p.close(); p.destroy();
 //
-// Option: { value, label, sample?: { palette: 'lemon' } | { font: 'Diet Wicker standard' } }
-//   palette: a swatch drawn from that palette's own tokens in the picker's current mode.
-//   font:    the label is set in that font. Fonts load only when their option scrolls into view,
-//            through options.loadFont(family) (default: the browser's FontFace loading via document.fonts).
+// Option: { value, label, group?, sample? }
+//   sample.palette:    a swatch drawn from that palette's own tokens, in the picker's current mode
+//                      (or in sample.mode, if given).
+//   sample.font:       the label is set in that font. Fonts load only when their option scrolls into view,
+//                      through options.loadFont(family) (default: the browser's FontFace loading via document.fonts).
+//   sample.mode:       on its own, a sample of that mode's background (system shows light | dark).
+//   sample.radius:     a corner drawn with that corner step (tokens radius.presets, its card role).
+//   sample.iconFamily: a glyph drawn in that icon family, with the page's own icon weight, fill and grade.
+//   group:             options with a group sit under a heading; groups keep the order they first appear in.
 
 const SEARCH_AT = 12; // 'auto' search: lists longer than this get a search field
 const OPTION_TEXT = 'ui16'; // tokens.menu.optionText; the build writes the token's value into dist/picker.mjs
+const GROUP_TEXT = 'ui14'; // tokens.menu.groupText (heading style), written by the build
+const ICON_SAMPLE = 'folder'; // tokens.menu.iconSample (glyph in icon family samples), written by the build
 let uid = 0;
 
 // Colourway options from tokens (diet.tokens.json). Labels default to the theme name in sentence case.
@@ -21,12 +28,34 @@ export function themeOptions(tokens, labels = {}) {
     .map(([k, th]) => ({ value: k, label: labels[k] ?? k[0].toUpperCase() + k.slice(1), sample: { palette: th.palette } }));
 }
 
-// Display typeface options from fonts/display/catalog.json. Each label is drawn in its own face.
-export function displayFaceOptions(catalog) {
-  return catalog.families.map(f => {
-    const cut = f.cuts.standard ? 'standard' : 'caps';
-    return { value: f.key, label: f.name, sample: { font: `Diet ${f.name} ${cut}` } };
-  });
+const sentence = k => (k[0].toUpperCase() + k.slice(1)).replace(/-/g, ' ');
+
+// Display typeface options from fonts/display/catalog.json, grouped by category. Each label is drawn in its own face.
+export function displayFaceOptions(catalog, { groups = ['Sans-serif', 'Serif', 'Display'] } = {}) {
+  const rank = c => { const i = groups.indexOf(c); return i < 0 ? groups.length : i; };
+  return catalog.families
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => rank(a.f.category) - rank(b.f.category) || a.i - b.i)
+    .map(({ f }) => {
+      const cut = f.cuts.standard ? 'standard' : 'caps';
+      return { value: f.key, label: f.name, group: f.category, sample: { font: `Diet ${f.name} ${cut}` } };
+    });
+}
+
+// Mode options from tokens.settings.mode: each shows that mode's background.
+export function modeOptions(tokens, labels = {}) {
+  return tokens.settings.mode.options.map(k => ({ value: k, label: labels[k] ?? sentence(k), sample: { mode: k } }));
+}
+
+// Corner options from tokens.radius.presets: each shows a corner drawn with that step.
+export function radiusOptions(tokens, labels = {}) {
+  return Object.keys(tokens.radius.presets).filter(k => !k.startsWith('$'))
+    .map(k => ({ value: k, label: labels[k] ?? sentence(k), sample: { radius: k } }));
+}
+
+// Icon family options from tokens.settings.icon.family: each shows a glyph in that family.
+export function iconFamilyOptions(tokens, labels = {}) {
+  return tokens.settings.icon.family.options.map(k => ({ value: k, label: labels[k] ?? sentence(k), sample: { iconFamily: k } }));
 }
 
 const defaultLoadFont = family => (document.fonts ? document.fonts.load(`16px "${family}"`) : Promise.resolve());
@@ -34,6 +63,12 @@ const defaultLoadFont = family => (document.fonts ? document.fonts.load(`16px "$
 export function picker(root, opts) {
   const id = `picker-${++uid}`;
   const o = { search: 'auto', loadFont: defaultLoadFont, onChange: () => {}, ...opts };
+  {
+    const order = [];
+    for (const x of o.options) if (x.group != null && !order.includes(x.group)) order.push(x.group);
+    const rank = x => (x.group == null ? -1 : order.indexOf(x.group));
+    o.options = o.options.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map(({ x }) => x);
+  }
   let value = o.value ?? o.options[0]?.value;
   let active = -1;           // index into visible options
   let visible = [];          // options shown (after search)
@@ -87,15 +122,30 @@ export function picker(root, opts) {
   const mode = () => root.closest('[data-mode]')?.dataset.mode || document.documentElement.dataset.mode || 'system';
 
   function sample(opt) {
-    if (opt.sample?.palette) {
-      const s = el('span', 'picker-swatch');
-      s.dataset.palette = opt.sample.palette;
-      s.dataset.mode = mode();
+    const sm = opt.sample || {};
+    let s = null;
+    if (sm.palette) {
+      s = el('span', 'picker-swatch');
+      s.dataset.palette = sm.palette;
+      s.dataset.mode = sm.mode || mode();
+      if (sm.mode) s.dataset.pinned = '';            // its own mode: page mode changes leave it alone
       s.append(el('span'));
-      s.setAttribute('aria-hidden', 'true');
-      return s;
+    } else if (sm.mode) {
+      s = el('span', 'picker-mode');
+      s.dataset.pinned = '';
+      if (sm.mode === 'system') {                    // system follows the device: show both
+        for (const m of ['light', 'dark']) { const h = el('span'); h.dataset.mode = m; s.append(h); }
+      } else s.dataset.mode = sm.mode;
+    } else if (sm.radius) {
+      s = el('span', 'picker-corner');
+      s.dataset.radius = sm.radius;
+      s.append(el('span'));
+    } else if (sm.iconFamily) {
+      s = el('span', 'icon icon24 picker-glyph', ICON_SAMPLE);
+      s.dataset.iconFamily = sm.iconFamily;
     }
-    return null;
+    s?.setAttribute('aria-hidden', 'true');
+    return s;
   }
   function labelNode(opt, inList) {
     const l = el('span', `picker-label ${OPTION_TEXT} fill`, opt.label);
@@ -118,7 +168,20 @@ export function picker(root, opts) {
     const q = search?.value.trim().toLowerCase() ?? '';
     visible = o.options.filter(x => !q || x.label.toLowerCase().includes(q));
     list.replaceChildren();
+    // Groups: a role=group per group, labelled by its heading. Empty groups don't render.
+    let box = list, current;
     visible.forEach((opt, i) => {
+      if (opt.group != null && opt.group !== current) {
+        current = opt.group;
+        box = el('div', 'picker-group');
+        box.setAttribute('role', 'group');
+        const h = el('div', `picker-heading ${GROUP_TEXT}`, opt.group);
+        h.id = `${id}-g${i}`;
+        h.setAttribute('role', 'presentation');
+        box.setAttribute('aria-labelledby', h.id);
+        box.append(h);
+        list.append(box);
+      } else if (opt.group == null) box = list;
       const row = el('div', 'picker-option');
       row.id = `${id}-o${i}`;
       row.setAttribute('role', 'option');
@@ -131,19 +194,29 @@ export function picker(root, opts) {
       row.append(check);
       row.addEventListener('pointerenter', () => setActive(i, false));
       row.addEventListener('click', () => choose(i));
-      list.append(row);
+      box.append(row);
       if (l.dataset.font) io ? io.observe(l) : applyFont(l);
     });
     empty.hidden = visible.length > 0;
     setActive(Math.max(0, visible.findIndex(x => x.value === value)), true);
   }
 
+  const rows = () => list.querySelectorAll('[role=option]');
+  const row = i => rows()[i];
   function setActive(i, scroll) {
     if (!visible.length) { active = -1; (search || list).removeAttribute('aria-activedescendant'); return; }
     active = Math.max(0, Math.min(visible.length - 1, i));
-    for (const r of list.children) r.classList.toggle('active', r.id === `${id}-o${active}`);
+    for (const r of rows()) r.classList.toggle('active', r.id === `${id}-o${active}`);
     (search || list).setAttribute('aria-activedescendant', `${id}-o${active}`);
-    if (scroll) list.children[active]?.scrollIntoView({ block: 'nearest' });
+    if (scroll) scrollToActive();
+  }
+  // Keep the active row in view; at the top of a group, bring its heading too.
+  function scrollToActive() {
+    const r = row(active);
+    if (!r) return;
+    const g = r.parentElement.classList.contains('picker-group') && r.previousElementSibling?.classList.contains('picker-heading') ? r.previousElementSibling : null;
+    (g || r).scrollIntoView({ block: 'nearest' });
+    r.scrollIntoView({ block: 'nearest' });
   }
 
   function choose(i) {
@@ -168,7 +241,7 @@ export function picker(root, opts) {
     const r = trigger.getBoundingClientRect(), h = menu.getBoundingClientRect().height;
     if (r.bottom + h > innerHeight && r.top - h > 0) root.classList.add('up');
     (search || list).focus({ preventScroll: true });
-    list.children[active]?.scrollIntoView({ block: 'nearest' });
+    scrollToActive();
     document.addEventListener('pointerdown', outside, true);
   }
   function close(focusTrigger = true) {
@@ -204,7 +277,7 @@ export function picker(root, opts) {
     }
   });
   const onKey = e => {
-    const page = Math.max(1, Math.floor(list.clientHeight / (list.firstElementChild?.offsetHeight || 40)) - 1);
+    const page = Math.max(1, Math.floor(list.clientHeight / (row(0)?.offsetHeight || 40)) - 1);
     switch (e.key) {
       case 'ArrowDown': e.preventDefault(); setActive(active + 1, true); break;
       case 'ArrowUp': e.preventDefault(); setActive(active - 1, true); break;
@@ -230,9 +303,9 @@ export function picker(root, opts) {
   // Swatches follow mode changes on the page.
   // Ignore the swatches' own data-mode changes (that would loop), and only write when the mode differs.
   const mo = new MutationObserver(records => {
-    if (records.every(r => r.target.classList?.contains('picker-swatch'))) return;
+    if (records.every(r => r.target.closest?.('.picker-swatch, .picker-mode'))) return;
     const m = mode();
-    for (const s of root.querySelectorAll('.picker-swatch')) if (s.dataset.mode !== m) s.dataset.mode = m;
+    for (const s of root.querySelectorAll('.picker-swatch:not([data-pinned])')) if (s.dataset.mode !== m) s.dataset.mode = m;
   });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'], subtree: true });
 

@@ -119,7 +119,7 @@ you can edit like any other. In HTML it is one class on the outer element.
 | Things to browse | `grid` (2–4 columns) of `tile`s: a media area (image, or an icon on `wash`) over a text pair |
 | Text entry | `field` |
 | One of a few options | `segmented` |
-| One of many, where seeing helps (colourways, typefaces) | `picker`: a trigger like `select.field` opens a `menu`; each option is a sample, a label and a check on the chosen one. Behaviour in `dist/picker.mjs` |
+| One of many, where seeing helps (colourways, typefaces, modes, corners, icon styles) | `picker`: a trigger like `select.field` opens a `menu`; each option is a sample, a label and a check on the chosen one. Long lists can be grouped under headings. Behaviour in `dist/picker.mjs` |
 | On/off | `switch` |
 | A category | `tag` |
 | On top of the page | `sheet` (the only `raised` with a shadow) |

@@ -10,6 +10,22 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## 0.4.0
+
+New:
+- Picker samples for modes, corners and icon styles:
+  - `sample.mode`: that mode's background; System shows light | dark. A colourway swatch can take its own mode too (`sample: { palette, mode }`). Samples with their own mode ignore the page's mode.
+  - `sample.radius`: the top-left corner of a shape drawn with that step's card radius, at full size.
+  - `sample.iconFamily`: a real glyph (`menu.iconSample`, `folder`) in that family, with the page's icon weight, fill and grade.
+- Picker groups: options with a `group` sit under a heading (`menu.groupText`, `ui14`, muted). Each group is `role=group`, labelled by its heading. Arrows, Page Up/Down, Home/End and type-ahead skip headings; search filters across groups and hides empty ones.
+- `displayFaceOptions(catalog)` groups faces by category: Sans-serif, Serif, Display.
+- `modeOptions(tokens)`, `radiusOptions(tokens)`, `iconFamilyOptions(tokens)`.
+- Tokens: `menu.groupText` (`ui14`), `menu.sampleStroke` (2, CSS `--sample-stroke`), `menu.iconSample` (`folder`).
+
+Looks different:
+- The Display face picker now shows group headings. Colourway and typeface options look the same as before.
+- Specimen: the picker examples are 280 px wide and add Mode, Corners and Icons.
+
 ## 0.3.1
 
 Nothing looks different. The picker's four values are now tokens (they were set in 0.3.0 without one):

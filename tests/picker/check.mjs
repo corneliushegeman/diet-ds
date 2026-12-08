@@ -121,6 +121,69 @@ check(`search filters: ${await ev(`[...document.querySelectorAll('${region('dark
 await key('Enter');
 check(`search + Enter choose: ${await val('dark', 'face')}`, /Jer/i.test(await val('dark', 'face')));
 
+// ---- 0.4.0: mode, corner and icon family samples; groups ----
+const q = (m, kind) => `document.querySelector('${region(m)} .js-${kind}')`;
+check('narrow panel: pickers are 280 px wide', await ev(`Math.round(${q('light', 'mode')}.getBoundingClientRect().width)`) === 280);
+
+// Mode samples: each option's own mode, whatever the page's.
+const modeBg = m => ev(`(() => { const p = ${q(m, 'mode')}; p.querySelector('.picker-trigger').click(); const r = [...p.querySelectorAll('[role=option]')].map(o => { const s = o.querySelector('.picker-mode'); return [o.textContent.replace('check', ''), s.dataset.mode || [...s.children].map(c => c.dataset.mode).join('|'), getComputedStyle(s.dataset.mode ? s : s.firstChild).backgroundColor]; }); p.querySelector('.picker-trigger').click(); return r; })()`);
+const ml = await modeBg('light'), md = await modeBg('dark');
+check(`mode samples: ${ml.map(r => r[0] + '=' + r[1]).join(', ')}`, ml.map(r => r[1]).join() === 'light|dark,light,dark,tinted-light,tinted-dark');
+check(`light sample is light and dark sample is dark, in both regions: ${ml[1][2]} / ${ml[2][2]}`, ml[1][2] === md[1][2] && ml[2][2] === md[2][2] && ml[1][2] !== ml[2][2]);
+await ev(`document.documentElement.dataset.mode = 'dark'`); await sleep(100);
+check('mode samples keep their own mode when the page switches', (await modeBg('light')).map(r => r[1]).join() === 'light|dark,light,dark,tinted-light,tinted-dark');
+await ev(`document.documentElement.dataset.mode = 'light'`); await sleep(100);
+
+// Corner samples: each step's card radius from the tokens.
+const want = tokens => Object.entries(tokens.radius.presets).map(([k, p]) => `${k}:${p.card}px`).join(',');
+const tok = await ev(`fetch('../tokens/diet.tokens.json').then(r => r.json())`);
+const corners = await ev(`(() => { const p = ${q('light', 'radius')}; p.querySelector('.picker-trigger').click(); const r = [...p.querySelectorAll('.picker-option .picker-corner')].map(s => s.dataset.radius + ':' + getComputedStyle(s.firstChild).borderTopLeftRadius).join(','); p.querySelector('.picker-trigger').click(); return r; })()`);
+check(`corner samples follow radius tokens: ${corners}`, corners === want(tok));
+
+// Icon family samples: the real font per family; the chosen row's glyph keeps the page's fill.
+const glyphs = await ev(`(() => { const p = ${q('light', 'icons')}; p.querySelector('.picker-trigger').click(); const r = [...p.querySelectorAll('.picker-option')].map(o => { const g = o.querySelector('.picker-glyph'); const cs = getComputedStyle(g); return [g.dataset.iconFamily, cs.fontFamily.replace(/"/g, ''), cs.getPropertyValue('--icon-fill').trim(), o.getAttribute('aria-selected')]; }); p.querySelector('.picker-trigger').click(); return r; })()`);
+check(`icon samples use their family's font: ${glyphs.map(g => g[1]).join(', ')}`, glyphs.every(g => g[1] === `Diet Symbols ${g[0]}`));
+check(`chosen icon sample is not filled (fill ${glyphs.find(g => g[3] === 'true')?.[2]})`, glyphs.find(g => g[3] === 'true')?.[2] === '0');
+check('icon fonts are the real fonts, loaded', await ev(`Promise.all(['rounded','outlined','sharp'].map(f => document.fonts.load('24px "Diet Symbols ' + f + '"'))).then(r => r.every(x => x.length > 0))`));
+
+// Groups: display faces under Sans-serif, Serif, Display headings.
+const F = q('light', 'face');
+await ev(`${F}.querySelector('.picker-trigger').focus()`);
+await key('ArrowDown'); await sleep(200);
+const groups = await ev(`[...${F}.querySelectorAll('[role=group]')].map(g => document.getElementById(g.getAttribute('aria-labelledby')).textContent + ':' + g.querySelectorAll('[role=option]').length).join(', ')`);
+check(`groups with headings: ${groups}`, groups === 'Sans-serif:23, Serif:12, Display:9');
+check('headings are not options', await ev(`[...${F}.querySelectorAll('.picker-heading')].every(h => h.getAttribute('role') !== 'option' && !h.id.includes('-o'))`));
+const activeText = () => ev(`(() => { const id = ${F}.querySelector('.picker-search').getAttribute('aria-activedescendant'); const o = document.getElementById(id); return o.getAttribute('role') + ':' + o.textContent.replace('check', '') + ':' + o.closest('[role=group]').querySelector('.picker-heading').textContent; })()`);
+await key('Home');
+const firstOpt = await activeText();
+// Home/End in a search field move the caret, so drive the list from the start with PageUp
+await key('PageUp'); await key('PageUp'); await key('PageUp'); await key('PageUp');
+check(`PageUp to the start lands on an option: ${await activeText()}`, (await activeText()).startsWith('option:') && (await activeText()).endsWith(':Sans-serif'));
+for (let i = 0; i < 23; i++) await key('ArrowDown');
+const cross = await activeText();
+check(`ArrowDown over a group boundary skips the heading: ${cross}`, cross.startsWith('option:') && cross.endsWith(':Serif'));
+for (let i = 0; i < 40; i++) await key('PageDown');
+check(`PageDown to the end lands on the last option: ${await activeText()}`, (await activeText()).startsWith('option:') && (await activeText()).endsWith(':Display'));
+await key('Escape');
+// Type-ahead in a grouped list without a search field (small list built here)
+await ev(`(async () => { const { picker } = await import('../dist/picker.mjs'); const host = document.createElement('div'); host.id = 'tg'; ${q('light', 'icons')}.parentElement.append(host); window.__tg = picker(host, { label: 'Test', options: [{ value: 'a', label: 'Apple', group: 'Fruit' }, { value: 'b', label: 'Bean', group: 'Veg' }, { value: 'c', label: 'Cherry', group: 'Fruit' }, { value: 'd', label: 'Daikon', group: 'Veg' }], value: 'a' }); })()`);
+await ev(`document.querySelector('#tg .picker-trigger').focus()`); await key('ArrowDown');
+const tgOrder = await ev(`[...document.querySelectorAll('#tg [role=option]')].map(o => o.textContent.replace('check', '')).join(',')`);
+check(`options stay together under their group: ${tgOrder}`, tgOrder === 'Apple,Cherry,Bean,Daikon');
+await key('d');
+check(`type-ahead jumps across groups: ${await ev(`document.getElementById(document.querySelector('#tg .picker-list').getAttribute('aria-activedescendant')).textContent`)}`, /Daikon/.test(await ev(`document.getElementById(document.querySelector('#tg .picker-list').getAttribute('aria-activedescendant')).textContent`)));
+await key('End'); await key('ArrowDown');
+check('End then ArrowDown stays on the last option', /Daikon/.test(await ev(`document.getElementById(document.querySelector('#tg .picker-list').getAttribute('aria-activedescendant')).textContent`)));
+await key('Home');
+check('Home lands on the first option, not a heading', /Apple/.test(await ev(`document.getElementById(document.querySelector('#tg .picker-list').getAttribute('aria-activedescendant')).textContent`)));
+await key('Escape'); await ev(`window.__tg.destroy(); document.getElementById('tg').remove()`);
+// Search across groups hides empty groups
+await ev(`${F}.querySelector('.picker-trigger').focus()`); await key('ArrowDown');
+for (const ch of 'wick') await key(ch);
+const sg = await ev(`[...${F}.querySelectorAll('[role=group]')].map(g => g.querySelector('.picker-heading').textContent + ':' + g.querySelectorAll('[role=option]').length).join(', ')`);
+check(`search filters across groups and hides empty ones: ${sg}`, sg === 'Serif:1');
+await key('Escape');
+
 // Pointer: outside click closes
 await ev(`${trig('light', 'face')}.click()`);
 await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 1200, y: 20, button: 'left', clickCount: 1 });
