@@ -78,7 +78,7 @@ SwiftUI stacks.
 | L9 | Vary the shape of a screen's sections: no more than two sections in a row with the same layout. |
 | L10 | A marker (a number, an icon, a holder) beside text that can wrap: align the row on the baseline (`base`, `align: baseline`), so the marker sits on the first line. Never `start` or `center`. |
 | L11 | Inside a row, a part that should stretch takes the rest of the row (`fill`), never full width. |
-| L12 | A top bar or tab bar runs edge to edge: it sits outside the screen's side padding, as the first (or last) child of an unpadded column, with the padded content beside it. It brings its own side padding, which lines its icons up with content padded 16. |
+| L12 | A top bar or tab bar runs edge to edge: it sits outside the screen's side padding (in Diet Layout, in the screen's top or bottom area), with the padded content between. It brings its own side padding, which lines its icons up with content padded 16. |
 
 ## 6. Shapes you have learned and must not use
 
