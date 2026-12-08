@@ -129,6 +129,12 @@ you can edit like any other. In HTML it is one class on the outer element.
 | Close, dismiss, remove | `button icon s tertiary` with the `close` glyph: at the end of a dialog's header row (`.h start` with `.text fill`), a banner or a toast; inside a `tag chip removable` |
 | A number to step | `stepper`: `button icon s tertiary` (`remove`), `value`, `button icon s tertiary` (`add`) |
 
+### Interaction states
+
+| Id | Rule |
+|---|---|
+| I1 | Everything interactive has hover, press and focus. Hover (mouse pointers only) is one fill, `state.hover` (`wash`), layered over what the component already shows; on an inverse surface it is `wash-inverse`; tabs turn their text to `text`; fields and marks darken their outline to `text-faint` / `text-muted`. Focus is the focus ring (`state.focus`). Press: buttons scale (`motion.press`). Disabled is `opacity.disabled` (`:disabled`, or `aria-disabled="true"` on anything that is not a native control). Never invent another hover look. |
+
 ## 8. Content
 
 Words are the part of a design most likely to give away that an agent made it.
