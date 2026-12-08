@@ -1,6 +1,6 @@
 {
   "$comment": "Diet DS tokens. The only source of visual values. CSS, SwiftUI and Compose are generated from this file. Names are values where a scale exists (space.16 is 16), roles where a choice exists (color.text).",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "settings": {
     "$comment": "Set once per document or app, never per element.",
     "mode": {
@@ -645,7 +645,7 @@
     }
   },
   "state": {
-    "$comment": "How things look when focused, wrong, chosen or highlighted (the row under the pointer or keyboard in a menu). Disabled is opacity (opacity.disabled).",
+    "$comment": "How things look when focused, wrong, chosen or highlighted (the row under the pointer or keyboard in a menu). Disabled is opacity (opacity.disabled). hover: the fill a transparent button takes under a mouse pointer (wash-inverse on inverse surfaces such as a toast).",
     "focus": {
       "width": 2,
       "offset": 2,
@@ -653,7 +653,8 @@
     },
     "error": "negative",
     "selected": "wash-strong",
-    "highlight": "wash"
+    "highlight": "wash",
+    "hover": "wash"
   },
   "menu": {
     "$comment": "Menus and pickers. maxRows: rows shown before the list scrolls. layer: stacking order above the page. optionText: text style of an option's label. groupText: text style of a group heading (muted). sampleStroke: line width of a corner sample. iconSample: the glyph an icon family sample shows.",

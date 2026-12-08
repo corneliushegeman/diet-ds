@@ -2,7 +2,7 @@
 package com.dietdesignsystem.ds
 
 object DietTokens {
-    const val VERSION = "0.4.2"
+    const val VERSION = "0.5.0"
     val space = listOf(0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80)
     val control = mapOf("s" to 32, "m" to 40, "l" to 56)
     const val TOUCH = 44
@@ -16,6 +16,7 @@ object DietTokens {
     const val MENU_SAMPLE_STROKE = 2
     const val MENU_ICON_SAMPLE = "folder"
     const val HIGHLIGHT_ROLE = "wash"
+    const val HOVER_ROLE = "wash"
     val press = mapOf("s" to 0.965f, "m" to 0.975f, "l" to 0.99f)
     val raisedShadow = listOf(DietShadow(0f, 8f, 64f, DietRGBA(0.0f, 0.0f, 0.0f, 0.16f)), DietShadow(0f, 4f, 32f, DietRGBA(0.0f, 0.0f, 0.0f, 0.12f)))
     val menuShadow = listOf(DietShadow(0f, 2f, 8f, DietRGBA(0.0f, 0.0f, 0.0f, 0.1f)), DietShadow(0f, 8f, 24f, DietRGBA(0.0f, 0.0f, 0.0f, 0.12f)))

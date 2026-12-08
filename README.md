@@ -27,6 +27,7 @@ Early. Names will change; pin a release (see Versions).
 - `tests/lint/check.mjs`: lint catches what it claims: each `<rule>-*.bad.html` in `tests/lint/` must fail with that rule, each `.good.html` must pass.
 - `tests/dialog/check.mjs`: measures the specimen dialog: 8 px title to sublabel, 16 px to the actions, light and dark.
 - `tests/ui-fonts/check.mjs`: every UI typeface sits centred in a control (capitals within 0.02 em of the middle of the line box).
+- `tests/icons/check.mjs`: tappable icons: 32 px to see, hover fill, 44 px touch area.
 - `tests/contrast/check.mjs`: every palette in every mode keeps text and status colours readable on their surfaces (WCAG: 4.5 for text, 3 for faint, accent and status colours).
 
 Fonts: Inter, 44 display typefaces (cut in Font Lab from open-licence families) and

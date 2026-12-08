@@ -49,6 +49,7 @@ w(`:root {\n${s.join('\n')}\n}\n`);
 const tint = t.tint;
 const palette = (mode, tinted) => {
   const c = { ...t.color[mode] };
+  c['wash-inverse'] = t.color[mode === 'light' ? 'dark' : 'light'].wash; // hover on inverse surfaces (toast)
   const acc = mode === 'light' ? `var(--accent-light, ${t.color.light.accent})` : `var(--accent-dark, ${t.color.dark.accent})`;
   c.accent = acc;
   c['on-accent'] = mode === 'light' ? `var(--on-accent-light, ${t.color.light['on-accent']})` : `var(--on-accent-dark, ${t.color.dark['on-accent']})`;
@@ -271,7 +272,7 @@ await import('./build-native.mjs');
 .menu > * { display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-m); padding: 0 var(--space-12); border-radius: var(--radius-control); }
 .dialog { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24); background: var(--raised); border-radius: var(--radius-sheet); box-shadow: var(--raised-shadow); max-width: 400px; }
 /* Title over sublabel in a dialog, sheet or empty state: wrap them in .text. 8 px between them; the container's own gap (16 px in a dialog) stays between the text and the actions. RULES L13. */
-.dialog > .text, .sheet > .text, .empty > .text { display: flex; flex-direction: column; gap: var(--space-8); }
+.dialog > .text, .dialog > .h > .text, .sheet > .text, .empty > .text { display: flex; flex-direction: column; gap: var(--space-8); }
 /* Content */
 .message { display: flex; } .message.out { justify-content: flex-end; }
 .bubble { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-card); background: var(--surface); max-width: 280px; }
@@ -323,6 +324,29 @@ await import('./build-native.mjs');
   // Corner and icon family samples read their step and family from tokens.
   for (const [k, p] of Object.entries(t.radius.presets)) if (!k.startsWith('$')) add(`.picker-corner[data-radius="${k}"] { --sample-radius: ${typeof p.card === 'number' ? p.card + 'px' : '999px'}; }`);
   for (const f of t.settings.icon.family.options) add(`.picker-glyph[data-icon-family="${f}"] { --icon-font: 'Diet Symbols ${f}'; }`);
+}
+
+// ---------- Tappable icons (0.5.0): hover, hit area, dismiss and stepper. RULES U17. ----------
+{
+  const add = s => appendFileSync(join(root, 'dist/diet.css'), s + '\n');
+  add(`/* Hover: mouse pointers only. Transparent buttons take a fill (state.hover). Primary buttons: see RULES §7 hover. */
+@media (hover: hover) {
+  .button.secondary:hover, .button.tertiary:hover { background: var(--${t.state.hover}); }
+  .toast .button.tertiary:hover { background: var(--wash-inverse); }
+}
+/* .button.icon also matches .icon (the glyph class). Keep its box: no clipping, so the touch hit area below can reach past it. */
+.button.icon { overflow: visible; }
+/* Touch: every button reaches --touch (44 px) for the finger, whatever it shows (32 px small, 40 px medium). */
+@media (pointer: coarse) {
+  .button { position: relative; }
+  .button::after { content: ''; position: absolute; inset: min(0px, calc((100% - var(--touch)) / 2)); }
+}
+/* Dismiss: a tertiary .button.icon.s with the close glyph. In a dialog it sits at the end of a header row (.h start) beside .text. */
+.toast .button.tertiary { color: inherit; }
+.tag.chip.removable { padding-right: 0; gap: var(--space-4); }
+.tag.chip > .button.icon.s { border-radius: var(--radius-field); }
+/* Stepper: real buttons either side of the value. */
+.stepper > .value { min-width: var(--control-s); text-align: center; }`);
 }
 
 // Behaviour for the patterns that need it, copied as ES modules.
