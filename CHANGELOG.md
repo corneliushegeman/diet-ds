@@ -18,6 +18,7 @@ New:
 - `tests/modes`: inverse on light and dark, and a card with its own mode keeps the card fill.
 
 Looks different:
+- The layout classes a copy of a component may set (direction, grid columns, gap, padding, alignment, justify, wrap, fill, corners, clip, dividers) now win over every component's own layout. Before, the components added after the first set (top bar, tab bar, tabs, section header, dialog, empty state and the rest) ignored them: a centred top bar's title sat at the end, and padding or gap set on those components did nothing. Sizing classes (`fill`, `fill-w`, `fill-h`, `hug`) still give way to a component's own size.
 - A region with its own `data-mode` still gets its page colour, but a component on it (a card) keeps its own fill. Before, `data-mode` on a card turned it the page colour.
 
 ## 0.6.0
