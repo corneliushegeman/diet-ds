@@ -10,6 +10,16 @@ Before 1.0, a minor release may also rename things; the entry says so.
 
 Apps you build yourself follow `main` and get a pull request for each change. Other apps pin a release (the `vX.Y.Z` tag, or the zip on its release page) and adopt a new one when they choose.
 
+## Unreleased
+
+New:
+- `.inverse` (RULES S7): a card in the opposite mode's colours, dark on a light page and light on a dark page. Text, tags, washes, lines and buttons inside follow. Use `card inverse`.
+- Lint V5: a mode set on one card, tile, row, tag, button and the like. A card set to dark vanished on a dark page.
+- `tests/modes`: inverse on light and dark, and a card with its own mode keeps the card fill.
+
+Looks different:
+- A region with its own `data-mode` still gets its page colour, but a component on it (a card) keeps its own fill. Before, `data-mode` on a card turned it the page colour.
+
 ## 0.6.0
 
 Looks different:

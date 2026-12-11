@@ -96,6 +96,9 @@ export function lintHTML(raw, cssText) {
       add(t.index, 'U17', 'icon button under 32 px: use .button.icon.s (32 px) or larger');
     // L13: a title or sublabel straight inside a dialog, sheet or empty state: wrap them in .text (8 px between).
     if (parent?.textBox && size) add(t.index, 'L13', `text straight inside .${parent.textBox}: wrap the title and sublabel in .text`);
+    // V5: a mode set on one component. On a page of that mode it vanishes (a dark card on a dark page): use .inverse (S7).
+    const modeComp = ['card', 'tile', 'row', 'tag', 'button', 'banner', 'toast', 'holder', 'stat', 'bubble'].find(c => cls.includes(c));
+    if (modeComp && /\sdata-mode\s*=/i.test(attrs)) add(t.index, 'V5', `mode set on one .${modeComp}: for contrast in light and dark use .inverse`);
     const surf = cls.includes('card') || cls.includes('bg-surface');
     if (surf && stack.some(s => s.surf)) add(t.index, 'S2', 'surface inside a surface');
     if (cls.includes('card') && stack.some(s => s.card)) add(t.index, 'S2', 'card inside a card');
