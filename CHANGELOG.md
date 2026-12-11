@@ -13,11 +13,14 @@ Apps you build yourself follow `main` and get a pull request for each change. Ot
 ## Unreleased
 
 New:
+- T7: on a phone screen with a top bar, the bar's `ui18b` title is the screen's title and no heading under it is bigger. Section and card headings there are `ui16b`; `title20` and up stay for sheets, dialogs, empty states and wider screens, and big numbers may still be big.
+- Disabled (`aria-disabled="true"`) now also dims a button, a segment, a switch and a field that is not a native control.
 - `.inverse` (RULES S7): a card in the opposite mode's colours, dark on a light page and light on a dark page. Text, tags, washes, lines and buttons inside follow. Use `card inverse`.
 - Lint V5: a mode set on one card, tile, row, tag, button and the like. A card set to dark vanished on a dark page.
 - `tests/modes`: inverse on light and dark, and a card with its own mode keeps the card fill.
 
 Looks different:
+- A top bar's title with no back button before it starts at 16, in line with the content, instead of 8.
 - The layout classes a copy of a component may set (direction, grid columns, gap, padding, alignment, justify, wrap, fill, corners, clip, dividers) now win over every component's own layout. Before, the components added after the first set (top bar, tab bar, tabs, section header, dialog, empty state and the rest) ignored them: a centred top bar's title sat at the end, and padding or gap set on those components did nothing. Sizing classes (`fill`, `fill-w`, `fill-h`, `hug`) still give way to a component's own size.
 - A region with its own `data-mode` still gets its page colour, but a component on it (a card) keeps its own fill. Before, `data-mode` on a card turned it the page colour.
 

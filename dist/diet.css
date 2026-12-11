@@ -1293,6 +1293,8 @@ select.field, .field.picker-trigger { appearance: none; -webkit-appearance: none
 .button.icon { width: var(--control-m); padding: 0; } .button.icon.s { width: var(--control-s); } .button.icon.l { width: var(--control-l); }
 /* Top bar: back, title, actions */
 .topbar { display: flex; align-items: center; gap: var(--space-4); min-height: 56px; padding: 0 var(--space-8); }
+/* A title with no back button before it lines up with the content (16), not with the icons' 8. Lowest specificity: padding set on the title wins. */
+:where(.topbar > :first-child:not(.button, .h, .v, .z)) { padding-left: var(--space-8); }
 /* Avatar: a picture or initials in a circle */
 .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--wash-strong); color: var(--text); }
 .avatar24 { width: 24px; height: 24px; } .avatar32 { width: 32px; height: 32px; } .avatar40 { width: 40px; height: 40px; } .avatar48 { width: 48px; height: 48px; } .avatar64 { width: 64px; height: 64px; }
@@ -1412,7 +1414,7 @@ select.field, .field.picker-trigger { appearance: none; -webkit-appearance: none
 :is(.tabs, .tabbar) > :is(button, a):not([aria-selected="true"]), .sidebar > :is(button, a):not([aria-selected="true"]) { color: var(--text-muted); }
 .button.is-press { transform: scale(var(--press-m)); } .button.s.is-press { transform: scale(var(--press-s)); }
 /* Disabled: anything interactive that is not a native control takes aria-disabled. */
-[aria-disabled="true"]:where(.row, .tile, .card, .tag, .menu > *, .sidebar > *, .tabs > *, .tabbar > *, .checkbox, .radio), .field:disabled { opacity: var(--opacity-disabled); pointer-events: none; }
+[aria-disabled="true"]:where(.row, .tile, .card, .tag, .menu > *, .sidebar > *, .tabs > *, .tabbar > *, .segmented > *, .checkbox, .radio, .switch, .field, .button), .field:disabled { opacity: var(--opacity-disabled); pointer-events: none; }
 /* .button.icon also matches .icon (the glyph class). Keep its box: no clipping, so the touch hit area below can reach past it. */
 .button.icon { overflow: visible; }
 /* Touch: every button reaches --touch (44 px) for the finger, whatever it shows (32 px small, 40 px medium). */

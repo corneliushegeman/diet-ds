@@ -36,7 +36,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | Style | Use |
 |---|---|
 | `display100`–`display900` | Screen titles, the brand, big numbers. At most one display size per screen region. |
-| `title20`–`title40` | Section and card headings. |
+| `title20`–`title40` | Section and card headings; on a phone screen with a top bar, see T7. |
 | `ui12`–`ui20`, bold `ui12b`–`ui20b` | Everything else: labels, buttons, rows, values. |
 | add `para` | Body copy: sentences people read. Headings, labels and display text that wrap don't take it. |
 
@@ -48,6 +48,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | T4 | One weight change per pair: a bold label over a regular muted detail. Never bold + bold or muted + muted. |
 | T5 | Secondary text is `text-muted` at regular weight. |
 | T6 | Text of different sizes never sits side by side on one line. Stack it, label over detail. Details of one size may share a line, joined with " · ". |
+| T7 | On a phone screen with a top bar, the bar's title (`ui18b`) is the screen's title, and no heading under it is bigger: section and card headings are `ui16b`. `title20` and up stay for sheets, dialogs, empty states and wider screens; a big number (a stat, a price) may still be big. |
 
 ## 4. Surfaces
 
