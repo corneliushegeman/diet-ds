@@ -18,7 +18,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | V2 | Spacing is one of `0 2 4 8 12 16 20 24 32 40 48 64 80`. Nothing between. |
 | V3 | Text is one of the text styles in §3. Never set font size, weight, line height or letter spacing. |
 | V4 | Corner radius is one of the four roles: `control` `field` `card` `sheet`. Never a number. |
-| V5 | Settings (mode, theme (colourway), display typeface with its case and style, corners, icon style) are set once for the whole document. Never on one element. |
+| V5 | Settings (mode, theme (colourway), display typeface with its case and style, corners, icon style) are set once for the whole document. Never on one element: a card set to dark vanishes on a dark page. For contrast use `inverse` (S7). |
 
 ## 2. Colour
 
@@ -59,6 +59,7 @@ A rule that fails the lint is a bug in the design, not in the lint.
 | S4 | Only `raised` casts a shadow. Nothing else has a shadow. |
 | S5 | Dividers (`line`) run edge to edge inside a card. Never inset. |
 | S6 | A tappable card holds one block and no buttons. A card with buttons is not itself tappable. |
+| S7 | A card that has to stand out takes `inverse`: the opposite mode's colours, dark on a light page and light on a dark page. Everything inside follows. Use it for one or two things a screen is about, never a whole list. |
 
 ## 5. Layout
 
@@ -118,6 +119,7 @@ you can edit like any other. In HTML it is one class on the outer element.
 | An action | `button`: `primary` (one per region), `secondary`, `tertiary`; sizes `s` `m` `l` |
 | A line in a list | `row`: leading (icon or image) · text pair · trailing (value, chevron, switch) |
 | A group of rows or content | `card` with `row`s divided by `line`, or spaced by gap 8 |
+| A card that has to stand out, in light and dark | `card inverse` (S7) |
 | Things to browse | `grid` (2–4 columns) of `tile`s: a media area (image, or an icon on `wash`) over a text pair |
 | Text entry | `field` |
 | One of a few options | `segmented` |

@@ -32,6 +32,12 @@ const got = r.result.value;
 // A region with its own UI typeface: plain text inside it takes that typeface.
 want['serif-text'] = 'Literata';
 got['serif-text'] = (await send('Runtime.evaluate', { returnByValue: true, expression: `getComputedStyle(document.getElementById('serif-text')).fontFamily.split(',')[0].replace(/['"]/g, '')` })).result.value;
+// Inverse: the opposite mode's card colour and text, and parts inside follow. A card with a mode keeps the card fill.
+const bgs = { 'inverse-on-dark': 'rgb(244, 244, 244)', 'inverse-on-light': 'rgb(31, 31, 31)', 'card-with-mode': 'rgb(244, 244, 244)', 'inverse-on-dark-tag': 'rgba(0, 0, 0, 0.04)' };
+const cols = { 'inverse-on-dark-text': 'rgb(0, 0, 0)', 'inverse-on-light-text': 'rgb(255, 255, 255)' };
+const q = (o, prop) => send('Runtime.evaluate', { returnByValue: true, expression: `Object.fromEntries(${JSON.stringify(Object.keys(o))}.map(k => [k, getComputedStyle(document.getElementById(k)).${prop}]))` });
+Object.assign(want, bgs, cols);
+Object.assign(got, (await q(bgs, 'backgroundColor')).result.value, (await q(cols, 'color')).result.value);
 let bad = 0;
 for (const [k, v] of Object.entries(want)) { const ok = got[k] === v; if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${k}: ${got[k]}`); }
 ws.close(); closeChrome();

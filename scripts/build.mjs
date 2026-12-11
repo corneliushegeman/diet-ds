@@ -62,13 +62,20 @@ const palette = (mode, tinted) => {
     if (mode === 'dark') c.input = c.raised;
     if (mode === 'light') c.accent = `var(--accent-tinted-light, ${acc})`;
   }
-  return `  color-scheme: ${mode};\n${Object.entries(c).map(([k, v]) => `  --${k}: ${v};`).join('\n')}`;
+  return c;
 };
-w(`:root, [data-mode="system"], [data-mode="light"] {\n${palette('light', false)}\n}\n`);
-w(`[data-mode="dark"] {\n${palette('dark', false)}\n}\n`);
-w(`@media (prefers-color-scheme: dark) {\n:root:not([data-mode]), [data-mode="system"] {\n${palette('dark', false)}\n}\n}\n`);
-w(`[data-mode="tinted-light"] {\n${palette('light', true)}\n}\n`);
-w(`[data-mode="tinted-dark"] {\n${palette('dark', true)}\n}\n`);
+// A mode block sets its own colours and, as --inv-*, the opposite mode's: .inverse swaps them in.
+const block = (mode, tinted) => {
+  const c = palette(mode, tinted), o = palette(mode === 'light' ? 'dark' : 'light', tinted);
+  return [`  color-scheme: ${mode};`, ...Object.entries(c).map(([k, v]) => `  --${k}: ${v};`),
+    `  --inv-scheme: ${mode === 'light' ? 'dark' : 'light'};`, ...Object.entries(o).map(([k, v]) => `  --inv-${k}: ${v};`)].join('\n');
+};
+const roles = Object.keys(palette('light', false));
+w(`:root, [data-mode="system"], [data-mode="light"] {\n${block('light', false)}\n}\n`);
+w(`[data-mode="dark"] {\n${block('dark', false)}\n}\n`);
+w(`@media (prefers-color-scheme: dark) {\n:root:not([data-mode]), [data-mode="system"] {\n${block('dark', false)}\n}\n}\n`);
+w(`[data-mode="tinted-light"] {\n${block('light', true)}\n}\n`);
+w(`[data-mode="tinted-dark"] {\n${block('dark', true)}\n}\n`);
 
 // Palettes: presets the person picks. Inline --accent-* / --tint-* on <html> still win.
 const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
@@ -122,7 +129,12 @@ w('');
 // Base
 w(`html { background: var(--bg); color: var(--text); font-family: var(--ui-font); word-spacing: var(--word-space); -webkit-font-smoothing: antialiased; }`);
 // A region with its own mode (a light preview on a dark page) takes its own colours; inherited text would keep the outer ones.
-w(`[data-mode] { color: var(--text); } [data-mode]:not(html) { background: var(--bg); }`);
+// :where keeps it weakest, so a component that sets its own fill (a card) keeps it.
+w(`[data-mode] { color: var(--text); } :where([data-mode]:not(html)) { background: var(--bg); }`);
+// Inverse: the opposite mode's colours, for a card that has to stand out in light and dark (a dark card on a light page,
+// a light card on a dark page). Everything inside follows. Never data-mode on one element for this (RULES V5, S7).
+w(`.inverse { color-scheme: var(--inv-scheme); ${roles.map(k => `--${k}: var(--inv-${k});`).join(' ')} color: var(--text); }`);
+w(`:where(.inverse) { background: var(--surface); }`);
 w(`[data-ui-font] { font-family: var(--ui-font); word-spacing: var(--word-space); }`);
 w(`body { margin: 0; }`);
 w(`p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }`);
@@ -199,7 +211,7 @@ for (const v of t.space) {
 }
 for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); }`);
 // Roles made from others, on every region with its own mode (so a nested mode gets its own).
-w(`:root, [data-mode] { --inverse: var(--text); --on-inverse: var(--bg); ${['positive', 'warning', 'negative', 'info'].map(s => `--${s}-wash: color-mix(in oklab, var(--${s}) 14%, var(--bg));`).join(' ')} }`);
+w(`:root, [data-mode], .inverse { --inverse: var(--text); --on-inverse: var(--bg); ${['positive', 'warning', 'negative', 'info'].map(s => `--${s}-wash: color-mix(in oklab, var(--${s}) 14%, var(--bg));`).join(' ')} }`);
 for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent', 'inverse', 'positive', 'warning', 'negative', 'info', 'positive-wash', 'warning-wash', 'negative-wash', 'info-wash']) w(`.bg-${c} { background: var(--${c}); }`);
 for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'on-inverse', 'on-status', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
 w(`.t-center { text-align: center; } .t-end { text-align: end; }`);
