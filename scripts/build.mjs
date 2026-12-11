@@ -200,26 +200,34 @@ for (const v of t.size.holder.sizes) w(`.holder${v} { width: ${v}px; height: ${v
 w('');
 
 // Layout: one class per Diet Layout property, so a document and its HTML say the same thing.
-w(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
-w(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
+// The classes for what a copy of a component may change (Diet Layout's overrides: direction, gap, padding, alignment,
+// wrap, fill, corners, clip, dividers) are written last (see the end of this file), so a choice made on that copy wins
+// over the component's own layout, whichever section the component is in. Sizing classes stay here: a component's own
+// size (a sidebar's width, a holder's) wins over them.
+const layoutCss = [];
+const lw = s => layoutCss.push(s);
+lw(`/* Layout. v = column, h = row, z = layers. gap-N, p-N, px-N, py-N take a space token. */`);
+lw(`.v { display: flex; flex-direction: column; } .h { display: flex; flex-direction: row; } .z { display: grid; } .z > * { grid-area: 1 / 1; }`);
 w(`.v > *, .h > * { flex-shrink: 0; }`);
-w(`.wrap { flex-wrap: wrap; } .fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
-w(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
-w(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
+lw(`.wrap { flex-wrap: wrap; }`);
+w(`.fill { flex: 1 1 0; min-width: 0; min-height: 0; } .fill-w { align-self: stretch; width: 100%; } .hug { flex: none; }`);
+lw(`.start { align-items: flex-start; } .center { align-items: center; } .end { align-items: flex-end; } .base { align-items: baseline; }`);
+lw(`.j-center { justify-content: center; } .j-end { justify-content: flex-end; } .j-between { justify-content: space-between; }`);
 for (const v of t.space) {
-  w(`.gap-${v} { gap: ${v}px; } .p-${v} { padding: ${v}px; } .px-${v} { padding-left: ${v}px; padding-right: ${v}px; } .py-${v} { padding-top: ${v}px; padding-bottom: ${v}px; }`);
+  lw(`.gap-${v} { gap: ${v}px; } .p-${v} { padding: ${v}px; } .px-${v} { padding-left: ${v}px; padding-right: ${v}px; } .py-${v} { padding-top: ${v}px; padding-bottom: ${v}px; }`);
 }
-for (const r of t.radius.roles) w(`.r-${r} { border-radius: var(--radius-${r}); }`);
+for (const r of t.radius.roles) lw(`.r-${r} { border-radius: var(--radius-${r}); }`);
 // Roles made from others, on every region with its own mode (so a nested mode gets its own).
 w(`:root, [data-mode], .inverse { --inverse: var(--text); --on-inverse: var(--bg); ${['positive', 'warning', 'negative', 'info'].map(s => `--${s}-wash: color-mix(in oklab, var(--${s}) 14%, var(--bg));`).join(' ')} }`);
-for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent', 'inverse', 'positive', 'warning', 'negative', 'info', 'positive-wash', 'warning-wash', 'negative-wash', 'info-wash']) w(`.bg-${c} { background: var(--${c}); }`);
+for (const c of ['bg', 'surface', 'raised', 'wash', 'wash-strong', 'accent', 'inverse', 'positive', 'warning', 'negative', 'info', 'positive-wash', 'warning-wash', 'negative-wash', 'info-wash']) lw(`.bg-${c} { background: var(--${c}); }`);
 for (const c of ['text', 'text-muted', 'text-faint', 'text-off', 'on-accent', 'on-inverse', 'on-status', 'positive', 'warning', 'negative', 'info']) w(`.c-${c} { color: var(--${c}); }`);
 w(`.t-center { text-align: center; } .t-end { text-align: end; }`);
-w(`.r-small { border-radius: min(var(--radius-field), 6px); }`);
-w(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
-w(`.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }`);
-w(`.fill-h { align-self: stretch; } .r-full { border-radius: 999px; }`);
-for (const v of t.space) w(`.pt-${v} { padding-top: ${v}px; } .pr-${v} { padding-right: ${v}px; } .pb-${v} { padding-bottom: ${v}px; } .pl-${v} { padding-left: ${v}px; }`);
+lw(`.r-small { border-radius: min(var(--radius-field), 6px); }`);
+lw(`.clip { overflow: hidden; } .divided > * + * { border-top: 1px solid var(--line); }`);
+lw(`.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }`);
+w(`.fill-h { align-self: stretch; }`);
+lw(`.r-full { border-radius: 999px; }`);
+for (const v of t.space) lw(`.pt-${v} { padding-top: ${v}px; } .pr-${v} { padding-right: ${v}px; } .pb-${v} { padding-bottom: ${v}px; } .pl-${v} { padding-left: ${v}px; }`);
 const places = { 'top-left': ['start', 'start'], top: ['center', 'start'], 'top-right': ['end', 'start'], left: ['start', 'center'], center: ['center', 'center'], right: ['end', 'center'], 'bottom-left': ['start', 'end'], bottom: ['center', 'end'], 'bottom-right': ['end', 'end'], fill: ['stretch', 'stretch'] };
 for (const [k, [x, y]] of Object.entries(places)) w(`.place-${k} { justify-self: ${x}; align-self: ${y}; }`);
 for (const n of [1, 2, 3]) w(`.lines-${n} { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: ${n}; overflow: hidden; }`);
@@ -375,6 +383,9 @@ await import('./build-native.mjs');
 /* Stepper: real buttons either side of the value. */
 .stepper > .value { min-width: var(--control-s); text-align: center; }`);
 }
+
+// The override classes last, so a copy's own choice wins over its component's layout (see "Layout" above).
+appendFileSync(join(root, 'dist/diet.css'), layoutCss.join('\n') + '\n');
 
 // Behaviour for the patterns that need it, copied as ES modules.
 mkdirSync(join(root, 'dist'), { recursive: true });
